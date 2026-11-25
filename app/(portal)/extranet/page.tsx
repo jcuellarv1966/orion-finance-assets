@@ -1,0 +1,87 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { getVerifiedClaims } from "@/lib/auth/claims";
+import { formatearMoneda, formatearPorcentaje } from "@/lib/domain/intranet";
+import { createClient } from "@/lib/supabase/server";
+
+export const metadata: Metadata = { title: "Mi espacio" };
+export const dynamic = "force-dynamic";
+
+const accesos = [
+  { href: "/extranet/cartera", titulo: "Mi cartera", detalle: "Posiciones, AUM y rendimiento (UC-05)." },
+  { href: "/extranet/estados", titulo: "Estados de cuenta", detalle: "Reportes mensuales aprobados (UC-06)." },
+  { href: "/extranet/documentos", titulo: "Mis documentos", detalle: "Versiones disponibles para descarga." },
+];
+
+export default async function ExtranetPage() {
+  const claims = await getVerifiedClaims();
+  const supabase = await createClient();
+  const [{ data: clientes }, { data: resumen }, { data: estados }, { data: documentos }] =
+    await Promise.all([
+      supabase.schema("app").from("clients").select("id,code,legal_name").limit(5),
+      supabase.schema("app").from("vw_client_summary").select("aum,twr").limit(5),
+      supabase.schema("app").from("account_statements").select("id,status").eq("status", "approved").limit(50),
+      supabase.schema("app").from("documents").select("id,kind,version").limit(50),
+    ]);
+
+  const aum = (resumen ?? []).reduce((total, fila) => total + Number(fila.aum ?? 0), 0);
+  const twr = resumen?.length
+    ? (resumen ?? []).reduce((total, fila) => total + Number(fila.twr ?? 0), 0) / resumen.length
+    : 0;
+
+  return (
+    <section className="space-y-6">
+      <div className="space-y-2">
+        <p className="text-[11px] font-semibold tracking-[0.18em] text-orion uppercase">
+          WF-18 · Extranet del cliente
+        </p>
+        <h1 className="text-3xl font-bold tracking-tight text-orion-dark">
+          Hola{claims?.email ? `, ${claims.email}` : ""}
+        </h1>
+        <p className="max-w-2xl text-sm leading-6 text-ink-muted">
+          Consulta únicamente la información de tu titularidad. Cada consulta está protegida
+          por RLS sobre <span className="font-mono">client_id</span> y por sesión con MFA.
+        </p>
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-3">
+        {[
+          ["AUM propio", formatearMoneda(aum)],
+          ["Rentabilidad (TWR)", formatearPorcentaje(twr)],
+          ["Estados disponibles", String(estados?.length ?? 0)],
+          ["Documentos", String(documentos?.length ?? 0)],
+        ].slice(0, 3).map(([titulo, detalle]) => (
+          <article key={titulo} className="rounded-xl border border-line bg-white p-5">
+            <h2 className="text-xs font-bold tracking-wide text-orion uppercase">{titulo}</h2>
+            <p className="mt-2 text-2xl font-semibold text-orion-dark">{detalle}</p>
+          </article>
+        ))}
+      </div>
+
+      {clientes?.length === 0 && (
+        <p role="status" className="rounded-xl border border-line bg-amber-50 p-4 text-sm text-amber-800">
+          Tu usuario aún no tiene un cliente asociado. Contacta con administración si esperas
+          ver información de cartera.
+        </p>
+      )}
+
+      <div className="grid gap-4 sm:grid-cols-3">
+        {accesos.map((acceso) => (
+          <Link
+            key={acceso.href}
+            href={acceso.href}
+            className="rounded-xl border border-line bg-white p-5 transition-colors hover:border-orion focus-visible:outline-2 focus-visible:outline-orion"
+          >
+            <h2 className="text-sm font-bold text-orion">{acceso.titulo}</h2>
+            <p className="mt-2 text-sm text-ink-muted">{acceso.detalle}</p>
+          </Link>
+        ))}
+      </div>
+
+      <p className="text-xs text-ink-muted">
+        ORIÓN no solicita datos patrimoniales por correo ni realiza captación pública. Los
+        pagarés se liquidan por transferencia bancaria fuera de la plataforma.
+      </p>
+    </section>
+  );
+}

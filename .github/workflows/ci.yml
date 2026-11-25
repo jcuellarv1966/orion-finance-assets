@@ -1,0 +1,55 @@
+name: ORIÓN CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+
+concurrency:
+  group: orion-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  aplicacion:
+    name: Lint · Tipos · Pruebas · Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run test
+      - run: npm run build
+
+  base_de_datos:
+    name: Migraciones · RLS · pgTAP
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: supabase/postgres:17.6.1.136
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: postgres
+        ports:
+          - 54322:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -h localhost"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:54322/postgres
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar cliente psql
+        run: sudo apt-get update && sudo apt-get install -y postgresql-client
+      - name: Aplicar migraciones y verificar invariantes
+        run: bash scripts/db-test.sh
+      - name: Hook de custom access token
+        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/hooks/custom_access_token.sql
+      - name: Pruebas pgTAP
+        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/tests/base.sql

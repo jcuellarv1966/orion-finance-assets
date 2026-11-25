@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+/* Tokens de identidad ORIÓN — Manual de Identidad Visual, edición cobalto. */
+@theme {
+  --color-orion: #0047ab;
+  --color-orion-light: #6fa3e3;
+  --color-orion-dark: #00337a;
+  --color-surface: #eef1f5;
+  --color-ink-muted: #6b7787;
+  --color-line: #d5dbe3;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-surface);
+    color: #111827;
+    font-family: var(--font-sans);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-orion);
+    outline-offset: 2px;
+  }
+}
