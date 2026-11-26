@@ -1,0 +1,178 @@
+openapi: 3.0.3
+info:
+  title: ORIÓN · Integraciones S9
+  version: "1.0.0"
+  description: Contratos REST de ERP (INT-03), SUNAT (INT-04), CRM (INT-02), SAB (INT-05) y worker de cola (P-11).
+servers:
+  - url: https://orion-web-0db515-62-72-8-25.sslip.io
+paths:
+  /api/intranet/integraciones/erp:
+    post:
+      summary: Encola un evento para el ERP
+      operationId: enqueueErp
+      security:
+        - sessionCookie: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SolicitudErp"
+      responses:
+        "200":
+          description: Evento encolado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ConfirmacionCola"
+        "400":
+          description: Solicitud inválida
+        "401":
+          description: Sin sesión o rol no autorizado
+        "403":
+          description: Se requiere aal2
+  /api/intranet/integraciones/sunat:
+    post:
+      summary: Encola la emisión de un comprobante (requiere aprobación)
+      operationId: enqueueSunat
+      security:
+        - sessionCookie: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SolicitudEmision"
+      responses:
+        "200":
+          description: Evento encolado
+        "400":
+          description: Solicitud inválida o sin aprobación
+        "401":
+          description: Sin sesión o rol no autorizado
+  /api/integrations/dispatch:
+    post:
+      summary: Despacha la cola de integraciones
+      operationId: dispatchOutbox
+      security:
+        - serviceToken: []
+      responses:
+        "200":
+          description: Resultado del despacho
+        "401":
+          description: CRON_SECRET ausente o inválido
+  /api/crm/webhook:
+    post:
+      summary: Webhook entrante del CRM (firma HMAC-SHA256)
+      operationId: crmWebhook
+      parameters:
+        - name: x-orion-signature
+          in: header
+          required: true
+          schema:
+            type: string
+        - name: x-crm-event
+          in: header
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Evento almacenado
+        "401":
+          description: Firma ausente o inválida
+  /api/intranet/sab/sync:
+    post:
+      summary: Descarga y normaliza el extracto SAB (INT-05)
+      operationId: syncSab
+      security:
+        - serviceToken: []
+      responses:
+        "200":
+          description: Resultado de la sincronización
+components:
+  securitySchemes:
+    serviceToken:
+      type: http
+      scheme: bearer
+      description: CRON_SECRET para trabajos programados.
+    sessionCookie:
+      type: apiKey
+      in: cookie
+      name: sb-access-token
+      description: Sesión Supabase SSR con aal2 y rol interno.
+  schemas:
+    EventoIntegracion:
+      type: object
+      required: [event_id, type, occurred_at, source, correlation_id, data]
+      properties:
+        event_id:
+          type: string
+          format: uuid
+        type:
+          type: string
+          example: erp.sync
+        occurred_at:
+          type: string
+          format: date-time
+        source:
+          type: string
+          example: orion:intranet
+        correlation_id:
+          type: string
+        data:
+          type: object
+    SolicitudErp:
+      type: object
+      required: [flujo, entity_id, datos]
+      properties:
+        flujo:
+          type: string
+          enum: [cliente.maestro, comision.devengada, asiento.contable, activo.depreciacion, pagare.operacion]
+        entity_id:
+          type: string
+        datos:
+          type: object
+    SolicitudEmision:
+      type: object
+      required: [tipo, cliente_id, descripcion, monto, fecha, aprobado]
+      properties:
+        tipo:
+          type: string
+          enum: [factura, boleta]
+        cliente_id:
+          type: string
+        descripcion:
+          type: string
+        monto:
+          type: number
+        fecha:
+          type: string
+          format: date
+        aprobado:
+          type: boolean
+    ConfirmacionCola:
+      type: object
+      properties:
+        ok:
+          type: boolean
+        event_id:
+          type: string
+        correlation_id:
+          type: string
+        destino:
+          type: string
+          enum: [configurado, pendiente_de_credenciales]
+    ErrorIntegracion:
+      type: object
+      required: [ok, code, message, correlation_id]
+      properties:
+        ok:
+          type: boolean
+          enum: [false]
+        code:
+          type: string
+        message:
+          type: string
+        correlation_id:
+          type: string

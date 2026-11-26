@@ -1,6 +1,6 @@
 # ORIÓN · Plataforma (Sprints 0–8 · MVP)
 
-**Estado:** MVP S0 a S8 **cerrado** (`Acta_de_Cierre_MVP_S0_S8.md`) · **INT-05 (SAB) implementada y desplegada sin credenciales** (`orion-web:v9`, cron 07:30; omite la descarga hasta configurar `SAB_*`). CRM pendiente (externo). Web pública en `https://orion-web-0db515-62-72-8-25.sslip.io`.
+**Estado:** MVP S0 a S8 **cerrado** (`Acta_de_Cierre_MVP_S0_S8.md`) · **INT-05 (SAB) implementada y desplegada sin credenciales** (`orion-web:v9`, cron 07:30; omite la descarga hasta configurar `SAB_*`). CRM y SAB pendientes de credenciales; adaptadores ERP/SUNAT y gobernanza P-11 implementados en modo preparado (`docs/S9_Integration_Spec.md`). Web pública en `https://orion-web-0db515-62-72-8-25.sslip.io`.
 **Stack:** Next.js 16 App Router · React 19 · Tailwind CSS 4 · Supabase autoalojado en VPS Hostinger.
 
 ## 1. Requisitos previos

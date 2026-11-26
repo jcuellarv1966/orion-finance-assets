@@ -63,7 +63,7 @@ describe("despacharPendientes — FR-X04", () => {
     const ok = vi.fn(async () => {});
     const r = await despacharPendientes(
       g,
-      { seminar_confirmation: ok, crm_registration: ok },
+      { seminar_confirmation: ok, crm_registration: ok, erp_sync: ok, sunat_invoice: ok },
       { ahora: AHORA },
     );
     expect(r).toEqual({ procesados: 2, enviados: 2, fallidos: 0, agotados: 0 });
@@ -81,7 +81,7 @@ describe("despacharPendientes — FR-X04", () => {
     });
     const r = await despacharPendientes(
       g,
-      { seminar_confirmation: falla, crm_registration: falla },
+      { seminar_confirmation: falla, crm_registration: falla, erp_sync: falla, sunat_invoice: falla },
       { ahora: AHORA },
     );
     expect(r).toEqual({ procesados: 2, enviados: 0, fallidos: 2, agotados: 1 });
@@ -100,7 +100,7 @@ describe("despacharPendientes — FR-X04", () => {
     const ok = vi.fn(async () => {});
     const r = await despacharPendientes(
       g,
-      { seminar_confirmation: ok, crm_registration: ok },
+      { seminar_confirmation: ok, crm_registration: ok, erp_sync: ok, sunat_invoice: ok },
       { ahora: AHORA, limite: 1 },
     );
     expect(r.procesados).toBe(1);

@@ -1,6 +1,7 @@
 import type { createAdminClient } from "@/lib/supabase/admin";
 import type { CorreoSeminario } from "@/lib/integrations/mailer";
 import type { RegistroCrm } from "@/lib/integrations/crm";
+import type { EventoIntegracion } from "@/lib/integrations/governance";
 
 /**
  * FR-X04 · despacho de la cola de integraciones (S3-08 / S3-09).
@@ -10,7 +11,11 @@ import type { RegistroCrm } from "@/lib/integrations/crm";
  * nunca el evento original.
  */
 
-export type TipoMensaje = "seminar_confirmation" | "crm_registration";
+export type TipoMensaje =
+  | "seminar_confirmation"
+  | "crm_registration"
+  | "erp_sync"
+  | "sunat_invoice";
 
 export type FilaOutbox = {
   id: number;
@@ -19,6 +24,8 @@ export type FilaOutbox = {
   subject: string | null;
   payload: unknown;
   attempts: number;
+  correlation_id?: string | null;
+  event_id?: string | null;
 };
 
 export type GatewayOutbox = {
@@ -36,6 +43,8 @@ export type GatewayOutbox = {
 export type Manejadores = {
   seminar_confirmation: (fila: FilaOutbox) => Promise<void>;
   crm_registration: (fila: FilaOutbox) => Promise<void>;
+  erp_sync: (fila: FilaOutbox) => Promise<void>;
+  sunat_invoice: (fila: FilaOutbox) => Promise<void>;
 };
 
 export type ResultadoDespacho = {
@@ -135,6 +144,29 @@ export function comoRegistroCrm(fila: FilaOutbox): RegistroCrm {
   };
 }
 
+/** P-11 · valida y reconstruye el sobre común almacenado en el payload. */
+export function comoEventoIntegracion(fila: FilaOutbox): EventoIntegracion {
+  const p = objeto(fila.payload);
+  const valor = p.evento;
+  if (typeof valor !== "object" || valor === null || Array.isArray(valor)) {
+    throw new Error("Evento de integración incompleto");
+  }
+  const evento = valor as Record<string, unknown>;
+  if (
+    typeof evento.event_id !== "string" ||
+    typeof evento.type !== "string" ||
+    typeof evento.occurred_at !== "string" ||
+    typeof evento.source !== "string" ||
+    typeof evento.correlation_id !== "string" ||
+    typeof evento.data !== "object" ||
+    evento.data === null ||
+    Array.isArray(evento.data)
+  ) {
+    throw new Error("Evento de integración incompleto");
+  }
+  return evento as unknown as EventoIntegracion;
+}
+
 /** Adaptador al cliente administrador; la tabla solo es accesible por service_role. */
 export function crearGatewaySupabase(
   client: ReturnType<typeof createAdminClient>,
@@ -143,7 +175,7 @@ export function crearGatewaySupabase(
   return {
     async listarPendientes(limite, ahoraISO) {
       const { data, error } = await tabla()
-        .select("id, kind, recipient, subject, payload, attempts")
+        .select("id, kind, recipient, subject, payload, attempts, correlation_id, event_id")
         .eq("status", "pending")
         .lte("next_attempt_at", ahoraISO)
         .order("next_attempt_at", { ascending: true })

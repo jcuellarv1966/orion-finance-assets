@@ -16,7 +16,9 @@ export async function registrarEventoIntranet(params: {
     | "report.download"
     | "mandate_sign"
     | "support_ticket_create"
-    | "sab.sync";
+    | "sab.sync"
+    | "erp.enqueue"
+    | "sunat.enqueue";
   actor: string;
   entityId: string;
   entidad?: string;
@@ -38,7 +40,9 @@ export async function registrarEventoIntranet(params: {
             ? "app.sab_extract"
             : params.accion.startsWith("report.")
               ? "app.account_statements"
-              : "app.documents"),
+              : params.accion.startsWith("erp.") || params.accion.startsWith("sunat.")
+                ? "app.notification_outbox"
+                : "app.documents"),
       entity_id: params.entityId,
       ip: params.ip ?? null,
       correlation_id: params.correlationId ?? null,

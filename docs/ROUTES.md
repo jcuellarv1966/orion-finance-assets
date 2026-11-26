@@ -2,8 +2,9 @@
 
 S0 entregó la base, S1 la identidad y el SSO, S2 el modelo de datos, S3 la web
 pública, S4 la intranet base, S5 el KYC, S6 la conciliación, S7 la extranet y S8
-la firma, los pagarés y el soporte. Las zonas `(auth)` y `(portal)` siguen detrás
-de la guarda `aal2` y `noindex`.
+la firma, los pagarés y el soporte. S9 incorpora los conectores ERP/SUNAT en modo
+preparado y la gobernanza P-11. Las zonas `(auth)` y `(portal)` siguen detrás de
+la guarda `aal2` y `noindex`.
 
 | Ruta | Grupo | WF | Sprint | Estado | Consulta / bloque |
 |---|---|---|---|---|---|
@@ -23,6 +24,8 @@ de la guarda `aal2` y `noindex`.
 | `/api/intranet/sab/importar` | API | UC-09 | S6 | Implementado | `app.import_sab_extract` · roles internos + `aal2` |
 | `/api/intranet/sab/reconcile` | API | P-06 | S6 | Implementado | `app.snapshot_reconciliation` · solo `CRON_SECRET` (07:50) |
 | `/api/intranet/sab/sync` | API | INT-05 | S9 | Implementado | Descarga SFTP/HTTP + importación · cron 07:30 · sin credenciales = omite |
+| `/api/intranet/integraciones/erp` | API | INT-03 | S9 | Implementado | Encola `erp_sync` con sobre P-11 · `admin`/`operations` + `aal2` |
+| `/api/intranet/integraciones/sunat` | API | INT-04 | S9 | Implementado | Encola `sunat_invoice` con aprobación · `admin`/`compliance` + `aal2` |
 | `/intranet/documentos` | `(portal)` | WF-16/17 | S4 | Implementado | `app.documents` + matriz RACI e inventario |
 | `/api/intranet/documentos` | API | P-01/P-03 | S4 | Implementado | `app.register_document` · roles internos |
 | `/api/intranet/documentos/[id]/aprobar` | API | P-02/P-04 | S4 | Implementado | `app.approve_document` · admin/compliance/operations |
@@ -37,7 +40,7 @@ de la guarda `aal2` y `noindex`.
 | `/api/intranet/kyc/[id]/revisar` | API | UC-04 | S5 | Implementado | `app.review_kyc` · admin/compliance/operations · `aal2` |
 | `/api/health` | API | — | S0 | Implementado | Sin datos; verificación del pipeline |
 | `/api/crm/webhook` | API | INT-02 | S3 | Implementado | Firma HMAC-SHA256 |
-| `/api/integrations/dispatch` | API | INT-06 | S3 | Implementado | Worker SMTP/CRM protegido por `CRON_SECRET` |
+| `/api/integrations/dispatch` | API | INT-02/03/04/06 | S3 / S9 | Implementado | Worker SMTP, CRM, ERP y SUNAT protegido por `CRON_SECRET` |
 | `/api/reportes/[id]` | API | WF-20 | S7 | Implementado | PDF con marca de agua · `private, no-store` |
 | `app.mandates` | Tabla | S7/S8 | RLS activa | Política `mandates_client_read` y `mandates_staff_manage` |
 | `app.notifications` | Tabla | S7/S9 | RLS activa | Política `notifications_client_read` y `notifications_staff_manage` |
