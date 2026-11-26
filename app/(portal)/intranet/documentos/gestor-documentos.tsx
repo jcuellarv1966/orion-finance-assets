@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useRef, useState, type FormEvent } from "react";
+import { Check, Download, FilePlus2 } from "lucide-react";
 import { Skeleton } from "@/components/ui/Skeleton";
 import {
   KIND_DOCUMENTO,
@@ -187,8 +188,9 @@ export default function GestorDocumentos({
             <button
               type="submit"
               disabled={enviando || (!archivo && path.trim().length === 0)}
-              className="self-end rounded-lg bg-orion px-5 py-2 text-sm font-semibold text-white disabled:opacity-60"
+              className="inline-flex min-h-11 items-center gap-2 self-end rounded-lg bg-orion px-5 py-2 text-sm font-semibold text-white disabled:opacity-60"
             >
+              <FilePlus2 size={16} aria-hidden="true" />
               {enviando ? "Registrando…" : "Registrar"}
             </button>
           </div>
@@ -272,17 +274,19 @@ export default function GestorDocumentos({
                         <button
                           type="button"
                           onClick={() => void descargar(documento.id)}
-                          className="rounded-lg border border-line px-3 py-1 text-xs font-semibold text-orion"
+                          className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-line px-3 text-sm font-semibold text-orion"
                         >
+                          <Download size={15} aria-hidden="true" />
                           Descargar
                         </button>
                         <button
                           type="button"
                           onClick={() => void aprobar(documento.id)}
                           disabled={documento.aprobado}
-                          className="rounded-lg border border-line px-3 py-1 text-xs font-semibold text-orion disabled:opacity-60"
+                          className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-line px-3 text-sm font-semibold text-orion disabled:opacity-60"
                           title="La aprobación requiere un rol interno (app.approve_document)"
                         >
+                          <Check size={15} aria-hidden="true" />
                           {documento.aprobado ? "Aprobado" : "Aprobar"}
                         </button>
                       </div>

@@ -1,0 +1,95 @@
+{
+  "fecha": "2026-11-26T18:33:48.704Z",
+  "resultados": [
+    {
+      "ruta": "/",
+      "disp": "pc",
+      "axe": 0
+    },
+    {
+      "ruta": "/",
+      "disp": "tablet",
+      "axe": 0
+    },
+    {
+      "ruta": "/",
+      "disp": "movil",
+      "axe": 0
+    },
+    {
+      "ruta": "/login",
+      "disp": "pc",
+      "axe": 0
+    },
+    {
+      "ruta": "/login",
+      "disp": "tablet",
+      "axe": 0
+    },
+    {
+      "ruta": "/login",
+      "disp": "movil",
+      "axe": 0
+    },
+    {
+      "ruta": "/institucional",
+      "disp": "pc",
+      "axe": 0
+    },
+    {
+      "ruta": "/institucional",
+      "disp": "tablet",
+      "axe": 0
+    },
+    {
+      "ruta": "/institucional",
+      "disp": "movil",
+      "axe": 0
+    },
+    {
+      "ruta": "/educacion",
+      "disp": "pc",
+      "axe": 0
+    },
+    {
+      "ruta": "/educacion",
+      "disp": "tablet",
+      "axe": 0
+    },
+    {
+      "ruta": "/educacion",
+      "disp": "movil",
+      "axe": 0
+    },
+    {
+      "ruta": "/seminarios",
+      "disp": "pc",
+      "axe": 0
+    },
+    {
+      "ruta": "/seminarios",
+      "disp": "tablet",
+      "axe": 0
+    },
+    {
+      "ruta": "/seminarios",
+      "disp": "movil",
+      "axe": 0
+    },
+    {
+      "ruta": "/legal",
+      "disp": "pc",
+      "axe": 0
+    },
+    {
+      "ruta": "/legal",
+      "disp": "tablet",
+      "axe": 0
+    },
+    {
+      "ruta": "/legal",
+      "disp": "movil",
+      "axe": 0
+    }
+  ]
+}

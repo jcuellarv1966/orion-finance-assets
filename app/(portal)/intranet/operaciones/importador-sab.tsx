@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useRef, useState, type FormEvent } from "react";
+import { Upload } from "lucide-react";
 
 type Estado = { tipo: "ok" | "error"; mensaje: string };
 
@@ -77,8 +78,9 @@ export default function ImportadorSab({ sinExtracto }: { sinExtracto: boolean })
         <button
           type="submit"
           disabled={enviando || !archivo}
-          className="rounded-lg bg-orion px-5 py-2 text-sm font-semibold text-white disabled:opacity-60"
+          className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-orion px-5 py-2 text-sm font-semibold text-white disabled:opacity-60"
         >
+          <Upload size={16} aria-hidden="true" />
           {enviando ? "Importando…" : "Importar"}
         </button>
       </form>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Send } from "lucide-react";
 import { validarCrearTicket } from "@/lib/domain/soporte";
 
 export default function FormularioTicket() {
@@ -86,8 +87,9 @@ export default function FormularioTicket() {
       <button
         type="submit"
         disabled={enviando}
-        className="rounded-lg bg-orion px-5 py-2 text-sm font-semibold text-white disabled:opacity-60"
+        className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-orion px-5 py-2 text-sm font-semibold text-white disabled:opacity-60"
       >
+        <Send size={16} aria-hidden="true" />
         {enviando ? "Enviando…" : "Enviar ticket"}
       </button>
 

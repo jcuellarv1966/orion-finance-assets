@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { CalendarDays, Clock3, Users } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
@@ -56,18 +57,29 @@ export default async function SeminariosPage() {
 
   return (
     <section className="space-y-10 md:space-y-12">
-      <header className="max-w-3xl space-y-4">
-        <p className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.2em] text-orion uppercase">
-          <CalendarDays size={16} aria-hidden="true" />
-          Agenda educativa
-        </p>
-        <h1 className="text-3xl font-bold tracking-tight text-orion-dark sm:text-4xl">
-          Seminarios
-        </h1>
-        <p className="text-base leading-7 text-ink-muted md:text-lg">
-          Inscripción gratuita con nombre, correo y consentimiento. Los cupos son
-          declarados; si se completan, el registro pasa a lista de espera.
-        </p>
+      <header className="grid gap-6 md:grid-cols-[minmax(0,1fr)_280px] md:items-center">
+        <div className="max-w-3xl space-y-4">
+          <p className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.2em] text-orion uppercase">
+            <CalendarDays size={16} aria-hidden="true" />
+            Agenda educativa
+          </p>
+          <h1 className="text-3xl font-bold tracking-tight text-orion-dark sm:text-4xl">
+            Seminarios
+          </h1>
+          <p className="text-base leading-7 text-ink-muted md:text-lg">
+            Inscripción gratuita con nombre, correo y consentimiento. Los cupos son
+            declarados; si se completan, el registro pasa a lista de espera.
+          </p>
+        </div>
+        <div className="relative h-40 overflow-hidden rounded-[var(--radius-card)] shadow-[var(--shadow-card)] md:h-44">
+          <Image
+            src="/images/seminarios-orion.jpg"
+            alt="Público asistiendo a una charla educativa"
+            fill
+            sizes="(max-width: 768px) 100vw, 280px"
+            className="object-cover"
+          />
+        </div>
       </header>
 
       {agenda.length === 0 ? (

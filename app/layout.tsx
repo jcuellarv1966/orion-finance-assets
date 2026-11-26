@@ -17,6 +17,10 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_APP_URL ??
+      "https://orion-web-0db515-62-72-8-25.sslip.io",
+  ),
   title: {
     default: "ORIÓN · Gestión de Inversiones y Patrimonio",
     template: "%s · ORIÓN",

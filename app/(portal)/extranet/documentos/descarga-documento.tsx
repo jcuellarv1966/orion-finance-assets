@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Download } from "lucide-react";
 
 export default function DescargaDocumento({ id }: { id: string }) {
   const [error, setError] = useState<string | null>(null);
@@ -31,8 +32,9 @@ export default function DescargaDocumento({ id }: { id: string }) {
         type="button"
         onClick={() => void descargar()}
         disabled={cargando}
-        className="rounded-lg border border-line px-3 py-1 text-xs font-semibold text-orion disabled:opacity-60"
+        className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-line px-3 text-sm font-semibold text-orion disabled:opacity-60"
       >
+        <Download size={15} aria-hidden="true" />
         {cargando ? "Abriendo…" : "Descargar"}
       </button>
       {error && (

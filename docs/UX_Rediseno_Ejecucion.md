@@ -140,7 +140,37 @@ sin credenciales de prueba no se pudo ejecutar axe sobre ellas en este entorno. 
 verificación fue estática y de compilación, más la comprobación de que las primitivas
 y los componentes nuevos no rompen las rutas públicas.
 
-### Próximo sprint
+---
 
-**S16 · Gráficos, pulido y cierre visual** (10 pts): logo/favicon/OG, imágenes libres
-con créditos, iconos aplicados, microinteracciones y matriz final de capturas.
+## S16 · Gráficos, pulido y cierre visual
+
+**Estado:** completado · **Fecha:** 26/11/2026 · **Puntos:** 10/10.
+
+| ID | Tarea | Estado |
+|---|---|---|
+| UX-29 | Logo SVG, favicon, Open Graph y manifiesto | ✅ |
+| UX-30 | Imágenes libres versionadas y créditos actualizados | ✅ |
+| UX-31 | Iconos en acciones y estados de gestores y formularios | ✅ |
+| UX-32 | Microinteracciones sutiles con `prefers-reduced-motion` | ✅ |
+| UX-33 | Matriz final, Lighthouse/axe e informe de ejecución | ✅ |
+
+### Verificación final
+
+- `npm run verify`: lint ✅ · typecheck ✅ · **174 aprobadas + 6 omitidas** ✅ · build ✅
+  (rutas nuevas `/icon.svg`, `/manifest.webmanifest` y `/opengraph-image.png`).
+- `npm audit`: 0 vulnerabilidades.
+- `metadataBase` configurado para resolver las imágenes sociales.
+- Axe en **6 rutas × 3 formatos = 18 combinaciones**: **0 violaciones**
+  (`docs/evidencia/ui_final_audit.json`).
+- Lighthouse accessibility: **100/100** en `/` y `/login`.
+- Capturas finales en `docs/evidencia/ui-shots/s16-final/`.
+
+### Cierre del rediseño
+
+Los sprints **S12–S16** quedan completados (70/70 puntos). La interfaz cuenta con:
+sistema de diseño documentado, navegación responsive, pantallas públicas y
+autenticadas rediseñadas, feedback accesible e identidad gráfica versionada.
+
+Pendiente para el release `v1.0` (fuera de este rediseño): S11-04 (credenciales
+externas), S11-06 (aprobación de gobernanza) y S11-07 (confirmación TOTP).
+Se propone el tag **`v1.0-ui`** para marcar el cierre visual.

@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { Check } from "lucide-react";
 
 export type CierrePendiente = { id: string; period: string };
 
@@ -66,8 +67,9 @@ export default function AprobadorCierres({ cierres }: { cierres: CierrePendiente
                       type="button"
                       disabled={procesando !== null}
                       onClick={() => void aprobar(cierre.id)}
-                      className="rounded-lg bg-orion px-3 py-1 text-xs font-semibold text-white disabled:opacity-60"
+                      className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-orion px-3 text-sm font-semibold text-white disabled:opacity-60"
                     >
+                      <Check size={15} aria-hidden="true" />
                       {procesando === cierre.id ? "Aprobando…" : "Aprobar"}
                     </button>
                   </td>
