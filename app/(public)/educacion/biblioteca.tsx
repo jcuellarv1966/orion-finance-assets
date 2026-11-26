@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import {
   BookOpen,
@@ -26,13 +27,15 @@ const MATERIALES: {
   titulo: string;
   categoria: Exclude<Categoria, "Todos">;
   resumen: string;
+  imagen: string;
+  alt: string;
 }[] = [
-  { titulo: "Cómo leer un mercado", categoria: "Mercados", resumen: "Conceptos básicos de oferta, demanda y liquidez." },
-  { titulo: "Riesgo y volatilidad", categoria: "Mercados", resumen: "Diferencias entre riesgo esperado y pérdida realizada." },
-  { titulo: "Fondo de emergencia", categoria: "Ahorro", resumen: "Por qué separar liquidez antes de invertir." },
-  { titulo: "Ahorro programado", categoria: "Ahorro", resumen: "Hábitos y periodicidad en la construcción de ahorro." },
-  { titulo: "TEA y TCEA", categoria: "Glosario", resumen: "Cómo comparar tasas en productos financieros." },
-  { titulo: "Pagaré mercantil", categoria: "Glosario", resumen: "Definición, vencimiento y obligaciones del emisor." },
+  { titulo: "Cómo leer un mercado", categoria: "Mercados", resumen: "Conceptos básicos de oferta, demanda y liquidez.", imagen: "/images/mercados-orion.jpg", alt: "Gráfico de precios con velas japonesas" },
+  { titulo: "Riesgo y volatilidad", categoria: "Mercados", resumen: "Diferencias entre riesgo esperado y pérdida realizada.", imagen: "/images/cartera-orion.jpg", alt: "Panel de análisis de cartera en una pantalla" },
+  { titulo: "Fondo de emergencia", categoria: "Ahorro", resumen: "Por qué separar liquidez antes de invertir.", imagen: "/images/ahorro-orion.jpg", alt: "Plant pequeño creciendo sobre monedas" },
+  { titulo: "Ahorro programado", categoria: "Ahorro", resumen: "Hábitos y periodicidad en la construcción de ahorro.", imagen: "/images/ahorro-orion.jpg", alt: "Plant pequeño creciendo sobre monedas" },
+  { titulo: "TEA y TCEA", categoria: "Glosario", resumen: "Cómo comparar tasas en productos financieros.", imagen: "/images/glosario-orion.jpg", alt: "Persona tomando notas con una libreta" },
+  { titulo: "Pagaré mercantil", categoria: "Glosario", resumen: "Definición, vencimiento y obligaciones del emisor.", imagen: "/images/documentos-orion.jpg", alt: "Documentos financieros y calculadora sobre una mesa" },
 ];
 
 /** S3-04 · Biblioteca con categorías y filtro. S14 · chips con iconos,
@@ -79,11 +82,20 @@ export function Biblioteca() {
             const Icono = ICONOS[material.categoria];
             return (
               <Card key={material.titulo} padded={false} className="overflow-hidden">
-                <div
-                  aria-hidden="true"
-                  className="flex h-24 items-center justify-center bg-gradient-to-br from-orion-soft to-white text-orion"
-                >
-                  <Icono size={36} strokeWidth={1.5} />
+                <div className="relative h-28 overflow-hidden">
+                  <Image
+                    src={material.imagen}
+                    alt={material.alt}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="absolute bottom-2 right-2 flex h-9 w-9 items-center justify-center rounded-lg bg-white/90 text-orion shadow-sm"
+                  >
+                    <Icono size={18} strokeWidth={1.75} />
+                  </span>
                 </div>
                 <div className="p-5">
                   <Badge tone="info">{material.categoria}</Badge>

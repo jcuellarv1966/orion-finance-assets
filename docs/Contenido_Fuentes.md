@@ -30,7 +30,15 @@ Tras aplicar el script se comprobó:
 - `content.events` = 4 filas publicadas con fechas futuras y cupos > 0.
 - `content.assets` = 3 filas publicadas con rutas existentes en `public/images/`.
 - Las rutas públicas `/`, `/institucional`, `/educacion`, `/seminarios` y `/legal` devuelven HTTP 200.
-- Se desplegó `orion-web:v15` (v14 conservado para rollback) para que las nuevas
-  cabeceras con imágenes y el contenido compartan la misma versión en producción.
+- Se desplegó `orion-web:v16` (v15 y v14 conservados para rollback) con las
+  tarjetas ilustradas en portada, biblioteca, intranet y extranet.
+- `content.assets` = 11 imágenes libres registradas, todas con `alt` y en
+  `public/images/`; créditos y licencias en `docs/evidencia/creditos_imagenes.md`.
+- Se validaron las licencias de **Pexels** (`https://www.pexels.com/license/`)
+  y **Unsplash** (`https://unsplash.com/license` y FAQ oficial), que permiten
+  uso comercial sin atribución obligatoria.
 - Se confirmó en el HTML público la presencia de `hero-orion.jpg`,
-  `educacion-orion.jpg`, `seminarios-orion.jpg` y del texto «15 días hábiles».
+  `institucional-orion.jpg`, `educacion-orion.jpg`, `seminarios-orion.jpg`,
+  `mercados-orion.jpg`, `ahorro-orion.jpg` y `glosario-orion.jpg`.
+- Axe en `/` y `/educacion`: **0 violaciones**; 4 y 7 imágenes respectivamente,
+  todas con texto alternativo.

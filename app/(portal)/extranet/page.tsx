@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { FileText, TrendingUp, Wallet } from "lucide-react";
 import { StatCard } from "@/components/ui/StatCard";
@@ -10,9 +11,9 @@ export const metadata: Metadata = { title: "Mi espacio" };
 export const dynamic = "force-dynamic";
 
 const accesos = [
-  { href: "/extranet/cartera", titulo: "Mi cartera", detalle: "Posiciones, AUM y rendimiento (UC-05)." },
-  { href: "/extranet/estados", titulo: "Estados de cuenta", detalle: "Reportes mensuales aprobados (UC-06)." },
-  { href: "/extranet/documentos", titulo: "Mis documentos", detalle: "Versiones disponibles para descarga." },
+  { href: "/extranet/cartera", titulo: "Mi cartera", detalle: "Posiciones, AUM y rendimiento (UC-05).", imagen: "/images/cartera-orion.jpg", alt: "Panel de análisis de cartera" },
+  { href: "/extranet/estados", titulo: "Estados de cuenta", detalle: "Reportes mensuales aprobados (UC-06).", imagen: "/images/documentos-orion.jpg", alt: "Documentos de estados de cuenta" },
+  { href: "/extranet/documentos", titulo: "Mis documentos", detalle: "Versiones disponibles para descarga.", imagen: "/images/soporte-orion.jpg", alt: "Equipo de trabajo apoyando a un cliente" },
 ];
 
 export default async function ExtranetPage() {
@@ -77,10 +78,21 @@ export default async function ExtranetPage() {
           <Link
             key={acceso.href}
             href={acceso.href}
-            className="rounded-xl border border-line bg-white p-5 transition-colors hover:border-orion focus-visible:outline-2 focus-visible:outline-orion"
+            className="overflow-hidden rounded-[var(--radius-card)] border border-line bg-white shadow-[var(--shadow-card)] transition-shadow hover:shadow-[var(--shadow-raised)] focus-visible:outline-2 focus-visible:outline-orion"
           >
-            <h2 className="text-sm font-bold text-orion">{acceso.titulo}</h2>
-            <p className="mt-2 text-sm text-ink-muted">{acceso.detalle}</p>
+            <div className="relative h-28 overflow-hidden">
+              <Image
+                src={acceso.imagen}
+                alt={acceso.alt}
+                fill
+                sizes="(max-width: 640px) 100vw, 33vw"
+                className="object-cover"
+              />
+            </div>
+            <div className="p-5">
+              <h2 className="text-sm font-bold text-orion">{acceso.titulo}</h2>
+              <p className="mt-2 text-sm leading-6 text-ink-muted">{acceso.detalle}</p>
+            </div>
           </Link>
         ))}
       </div>

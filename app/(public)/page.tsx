@@ -11,18 +11,24 @@ const SECCIONES = [
     href: "/institucional",
     titulo: "Institucional",
     texto: "Quiénes somos, objeto social y sede en Nuevo Chimbote.",
+    imagen: "/images/institucional-orion.jpg",
+    alt: "Oficina institucional luminosa y minimalista",
     icon: <Landmark size={22} strokeWidth={1.75} />,
   },
   {
     href: "/educacion",
     titulo: "Educación",
     texto: "Material revisado sobre mercados, ahorro y glosario financiero.",
+    imagen: "/images/educacion-orion.jpg",
+    alt: "Libros y materiales de estudio sobre una mesa",
     icon: <BookOpen size={22} strokeWidth={1.75} />,
   },
   {
     href: "/seminarios",
     titulo: "Seminarios",
     texto: "Agenda educativa con inscripción y cupos declarados.",
+    imagen: "/images/seminarios-orion.jpg",
+    alt: "Público asistiendo a una charla educativa",
     icon: <CalendarDays size={22} strokeWidth={1.75} />,
   },
 ];
@@ -83,19 +89,30 @@ export default async function InicioPage() {
             href={seccion.href}
             className="rounded-[var(--radius-card)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orion"
           >
-            <Card interactive className="h-full">
-              <span
-                aria-hidden="true"
-                className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-orion-soft text-orion"
-              >
-                {seccion.icon}
-              </span>
-              <h2 className="text-lg font-semibold text-orion-dark">
-                {seccion.titulo}
-              </h2>
-              <p className="mt-2 text-sm leading-6 text-ink-muted">
-                {seccion.texto}
-              </p>
+            <Card interactive padded={false} className="h-full overflow-hidden">
+              <div className="relative h-28 overflow-hidden">
+                <Image
+                  src={seccion.imagen}
+                  alt={seccion.alt}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className="object-cover"
+                />
+              </div>
+              <div className="p-5">
+                <span
+                  aria-hidden="true"
+                  className="mb-3 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-orion-soft text-orion"
+                >
+                  {seccion.icon}
+                </span>
+                <h2 className="text-lg font-semibold text-orion-dark">
+                  {seccion.titulo}
+                </h2>
+                <p className="mt-2 text-sm leading-6 text-ink-muted">
+                  {seccion.texto}
+                </p>
+              </div>
             </Card>
           </Link>
         ))}

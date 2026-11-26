@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { TrendingUp, Users, Wallet } from "lucide-react";
 import { StatCard } from "@/components/ui/StatCard";
@@ -21,16 +22,22 @@ const accesos = [
     href: "/intranet/cumplimiento",
     titulo: "Cumplimiento",
     detalle: "Altas KYC, DJ patrimonio y aprobación con aal2 (UC-03/04).",
+    imagen: "/images/cumplimiento-orion.jpg",
+    alt: "Equipo revisando documentos de cumplimiento",
   },
   {
     href: "/intranet/operaciones",
     titulo: "Operaciones",
     detalle: "Posiciones, órdenes y conciliación diaria (WF-14).",
+    imagen: "/images/cartera-orion.jpg",
+    alt: "Panel de análisis operativo en una pantalla",
   },
   {
     href: "/intranet/documentos",
     titulo: "Gestor documental",
     detalle: "Versiones, actas, matriz RACI e inventario (P-01 a P-04).",
+    imagen: "/images/documentos-orion.jpg",
+    alt: "Documentos financieros y calculadora sobre una mesa",
   },
 ];
 
@@ -104,10 +111,21 @@ export default async function IntranetPage() {
           <Link
             key={acceso.href}
             href={acceso.href}
-            className="rounded-xl border border-line bg-white p-5 transition-colors hover:border-orion focus-visible:outline-2 focus-visible:outline-orion"
+            className="overflow-hidden rounded-[var(--radius-card)] border border-line bg-white shadow-[var(--shadow-card)] transition-shadow hover:shadow-[var(--shadow-raised)] focus-visible:outline-2 focus-visible:outline-orion"
           >
-            <h2 className="text-sm font-bold text-orion">{acceso.titulo}</h2>
-            <p className="mt-2 text-sm text-ink-muted">{acceso.detalle}</p>
+            <div className="relative h-28 overflow-hidden">
+              <Image
+                src={acceso.imagen}
+                alt={acceso.alt}
+                fill
+                sizes="(max-width: 640px) 100vw, 33vw"
+                className="object-cover"
+              />
+            </div>
+            <div className="p-5">
+              <h2 className="text-sm font-bold text-orion">{acceso.titulo}</h2>
+              <p className="mt-2 text-sm leading-6 text-ink-muted">{acceso.detalle}</p>
+            </div>
           </Link>
         ))}
       </div>

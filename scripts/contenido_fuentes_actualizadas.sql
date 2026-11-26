@@ -11,8 +11,6 @@ VALUES
 ORIÓN es una firma de gestión de inversiones y patrimonio con sede en Nuevo Chimbote, Perú. Trabajamos con disciplina, transparencia y visión de largo plazo, bajo criterios de riesgo verificables y reporte periódico a nuestros clientes.
 
 Este sitio tiene fines informativos. No realiza captación pública ni pagos en línea. El acceso a carteras, estados y documentos se ofrece únicamente en la zona autenticada, con sesión verificada y segundo factor (aal2).
-
-Fuentes: Ley N.° 29733, Ley de Protección de Datos Personales (Congreso de la República, 03/07/2011, https://www.gob.pe/institucion/congreso-de-la-republica/normas-legales/243470-29733/); Código de Protección y Defensa del Consumidor (Indecopi).
 $contenido$, now()),
   ('institucional', 'Institucional', $contenido$
 Gestión profesional de carteras, acompañamiento patrimonial y cumplimiento normativo para clientes individuales e institucionales. Nuestro objeto social es la administración de inversiones y patrimonio con criterios de riesgo verificables.
