@@ -30,6 +30,11 @@ desde este repositorio.
 - `Tutorial_ORION_Narrado_Monica_S10.mp4`: versión narrada (7,5 MB).
 - `Tutorial_ORION_S10_poster.png`: imagen de entrega.
 
+**Edición S11 (actual):** `Tutorial_ORION_S11_Interactivo.html`,
+`Tutorial_ORION_Narrado_Monica_S11.mp4` (9,0 MB, 25 capítulos / 4:56),
+`Tutorial_ORION_S11_poster.png` y `tutorial_s11_capitulos.json`.
+Detalle en `../S11_Tutorial_Interactivo.md`.
+
 > Nota histórica: el informe de S10 indica `/api/health → S8` porque S9 estaba sin
 > cerrar en ese momento. Tras la corrección de auditoría, `package.json` declara
 > `0.10.0-sprint10` y `/api/health` responde `S10`.

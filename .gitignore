@@ -10,3 +10,4 @@ next-env.d.ts
 volumes/
 .DS_Store
 npm-debug.log*
+scripts/tutorial/work_*/

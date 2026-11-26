@@ -1,0 +1,130 @@
+{
+  "duracion": 296.72,
+  "capitulos": [
+    {
+      "t": 0.0,
+      "title": "1 · Bienvenida a ORIÓN",
+      "d": "Portada pública · institución, educación, legal y seminarios"
+    },
+    {
+      "t": 13.27,
+      "title": "2 · Información institucional",
+      "d": "Objeto social y sede desde contenido publicado"
+    },
+    {
+      "t": 22.31,
+      "title": "3 · Biblioteca educativa",
+      "d": "Contenido revisado · sin recomendaciones de inversión"
+    },
+    {
+      "t": 31.56,
+      "title": "4 · Registro a seminarios",
+      "d": "Nombre, correo y consentimiento · cupo o lista de espera"
+    },
+    {
+      "t": 41.18,
+      "title": "5 · Aviso legal",
+      "d": "Aviso, privacidad y reclamaciones"
+    },
+    {
+      "t": 49.83,
+      "title": "6 · Acceso seguro",
+      "d": "Google OAuth con PKCE y verificación en servidor"
+    },
+    {
+      "t": 61.23,
+      "title": "7 · Panel de intranet",
+      "d": "Clientes, AUM, TWR y expedientes pendientes"
+    },
+    {
+      "t": 71.39,
+      "title": "8 · KYC y cumplimiento",
+      "d": "Alta KYC · GAFI y OFAC · aprobador distinto"
+    },
+    {
+      "t": 81.72,
+      "title": "9 · Operaciones y conciliación",
+      "d": "Importación CSV idempotente y conciliación diaria"
+    },
+    {
+      "t": 93.79,
+      "title": "10 · Gestor documental",
+      "d": "Versiones, aprobación y enlaces firmados"
+    },
+    {
+      "t": 103.75,
+      "title": "11 · Tesorería",
+      "d": "Vencimientos a 15 días · retención del 5 por ciento"
+    },
+    {
+      "t": 115.15,
+      "title": "12 · Extranet del cliente",
+      "d": "Autoservicio con RLS por cliente y MFA"
+    },
+    {
+      "t": 124.85,
+      "title": "13 · Mi cartera",
+      "d": "AUM, TWR compuesto y distribución por instrumento"
+    },
+    {
+      "t": 133.65,
+      "title": "14 · Estados de cuenta",
+      "d": "PDF aprobado con marca de agua y auditoría"
+    },
+    {
+      "t": 141.36,
+      "title": "15 · Documentos del cliente",
+      "d": "Enlaces firmados temporales · sin URLs públicas"
+    },
+    {
+      "t": 150.24,
+      "title": "16 · Mis pagarés",
+      "d": "Interés, retención PDT 0617 y sin botón de pago"
+    },
+    {
+      "t": 162.37,
+      "title": "17 · Firma de mandato",
+      "d": "Firma digital con MFA y registro en auditoría"
+    },
+    {
+      "t": 170.7,
+      "title": "18 · Seguridad reforzada",
+      "d": "CSP con nonce · sin unsafe-inline/eval · RLS 20/20 · MFA"
+    },
+    {
+      "t": 187.1,
+      "title": "19 · Accesibilidad verificada",
+      "d": "Lighthouse 100/100 · axe 0 violaciones · reflow 256-640 px"
+    },
+    {
+      "t": 201.97,
+      "title": "20 · Calidad automatizada",
+      "d": "12 features · 41 escenarios · 174 pruebas · 6 omitidas"
+    },
+    {
+      "t": 217.03,
+      "title": "21 · Rendimiento y entrega",
+      "d": "p95 973 ms · 0 errores · orion-web:v14 · health S10"
+    },
+    {
+      "t": 231.1,
+      "title": "22 · Operaciones S11",
+      "d": "Alertas cada 5 min · backup AES-256 · restore aislado · 22 migraciones"
+    },
+    {
+      "t": 245.97,
+      "title": "23 · Seguridad y despliegue",
+      "d": "GOTRUE_MFA_TOTP_* · auth healthy · v14 · v13 para rollback"
+    },
+    {
+      "t": 260.83,
+      "title": "24 · Lo que queda pendiente",
+      "d": "6 escenarios por credenciales · VoiceOver/NVDA · gobernanza · TOTP"
+    },
+    {
+      "t": 276.43,
+      "title": "25 · Cierre",
+      "d": "Soporte y seguimiento · gracias por usar ORIÓN"
+    }
+  ]
+}

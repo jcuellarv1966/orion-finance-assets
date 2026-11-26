@@ -6,6 +6,8 @@
 
 **Trazabilidad:** los hitos están etiquetados en Git como `s0-s8`, `s9`, `s10` y `s10-auditoria`. Las evidencias antes externas están copiadas en `docs/evidencia/`. El trabajo diferido se planifica en `docs/S11_Plan.md`, se secuencia en `docs/S11_Plan_Ejecucion.md` y su avance se registra en `docs/S11_Ejecucion.md` (S11 parcialmente ejecutado; S11-04 diferido a la espera de credenciales externas).
 
+**Tutorial:** edición S11 actualizada (`docs/S11_Tutorial_Interactivo.md`): 25 capítulos, voz Mónica, video e HTML versionados en `docs/evidencia/` y copiados en `../_Documentos_Sistema/`.
+
 **Pruebas:** `npm test` (174 pasadas + 6 omitidas por credenciales externas = 180) · `npm run test:s10` (80 pasadas + 6 omitidas = 86) · `npm run verify` (lint, tipos, pruebas y build).
 **Stack:** Next.js 16 App Router · React 19 · Tailwind CSS 4 · Supabase autoalojado en VPS Hostinger.
 
