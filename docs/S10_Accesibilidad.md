@@ -86,6 +86,8 @@ Los valores se leen directamente de `app/globals.css` en la prueba; los colores 
 
 ## Verificación
 
-- `npm test`: la suite nueva `tests/s10/accesibilidad/contraste.test.ts` pasa **24/24**. Al cierre de la auditoría, el resto del repositorio tenía fallos en `tests/s10/e2e/*.e2e.test.ts` y `tests/s10/gherkin/gherkin.test.ts`, que otro agente está escribiendo en paralelo (fuera de este alcance).
-- `npm run lint`: 0 errores (1 advertencia en `tests/s10/gherkin/steps.ts`, archivo de otro agente, fuera de este alcance).
-- `npm run typecheck`: al cierre de la auditoría hay errores `TS2345` sobre `AssuranceLevel` en `tests/s10/gherkin/steps.ts` y `tests/s10/e2e/kyc.e2e.test.ts`, también fuera del alcance de accesibilidad; los archivos de `app/` y esta prueba compilan sin errores.
+- `npm test`: la suite `tests/s10/accesibilidad/contraste.test.ts` pasa **24/24**. Estado final del repositorio: **169 pasadas + 6 omitidas** (las 6 omitidas requieren credenciales/OAuth/TOTP/SFTP reales; ver `S10_Gherkin_E2E.md`).
+- `npm run lint`: **0 errores y 0 advertencias**.
+- `npm run typecheck`: **0 errores** (`TS2345` sobre `AssuranceLevel` resueltos en el commit final de S10).
+
+Nota: las líneas anteriores describían un estado intermedio mientras las suites E2E/Gherkin se escribían en paralelo; se actualizan al estado verificado del cierre de S10.

@@ -7,7 +7,7 @@ export function GET() {
     {
       status: "ok",
       service: "orion-plataforma",
-      sprint: "S8",
+      sprint: "S10",
       environment: process.env.ORION_ENV ?? "development",
       time: new Date().toISOString(),
     },

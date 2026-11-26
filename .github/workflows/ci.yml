@@ -51,5 +51,9 @@ jobs:
         run: bash scripts/db-test.sh
       - name: Hook de custom access token
         run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/hooks/custom_access_token.sql
-      - name: Pruebas pgTAP
-        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/tests/base.sql
+      - name: Pruebas pgTAP (111 aserciones)
+        run: |
+          for archivo in supabase/tests/*.sql; do
+            echo "→ pgTAP: $archivo"
+            psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f "$archivo"
+          done

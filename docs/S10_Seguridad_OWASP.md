@@ -13,9 +13,9 @@
 | Injection | Acceso a datos vía SDK de Supabase/PostgREST; sin SQL dinámico construido en el cliente | Conforme |
 | Insecure Design | Compuertas de cumplimiento en código: KYC con GAFI/OFAC y DJ vigente, aprobador distinto, retención PDT 0617 y sin botón de pago | Conforme |
 | Security Misconfiguration | Cabeceras `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy` y HSTS confirmadas en producción. Se añadieron **CSP** y **Permissions-Policy**, publicadas en la imagen `orion-web:v13` (26/11/2026) | Conforme |
-| Vulnerable Components | `npm audit --omit=dev`: **0 vulnerabilidades**. Auditoría completa: 3 hallazgos **solo de desarrollo** (`vitest`, `@vitest/mocker`, `tinypool`) | Conforme en producción; deuda en dev |
+| Vulnerable Components | `npm audit --omit=dev`: **0 vulnerabilidades**. Auditoría completa: **0 hallazgos** tras actualizar `vitest` a `5.1.2` y regenerar el lockfile (26/11/2026) | Conforme |
 | Identification & Auth Failures | Google OAuth habilitado; 1 factor TOTP verificado en `auth.mfa_factors`; guardas `aal2` activas. Las variables `GOTRUE_MFA_TOTP_ENROLL/VERIFY_ENABLED` no aparecen explícitamente en el contenedor `auth` (depende del defaults de GoTrue v2.189) | Conforme con observación |
-| Software & Data Integrity | 4 commits en Git; CI con lint, tipos, pruebas y build; migraciones versionadas 0000–0021; sin tabla de control de migraciones en el VPS | Parcial (deuda de trazabilidad) |
+| Software & Data Integrity | 6 commits en Git (S0–S10; sin tags ni ramas adicionales); CI con lint, tipos, pruebas y build, ahora con los **111 pgTAP**; migraciones versionadas 0000–0021; sin tabla de control de migraciones en el VPS | Parcial (deuda de trazabilidad) |
 | Logging & Monitoring Failures | `audit.audit_log` con RLS de solo lectura interna; eventos `erp.enqueue`/`sunat.enqueue` con `correlation_id`; crons de dispatch/reconciliación/SAB. Sin alertas centralizadas | Parcial (S11) |
 
 ## 2. Cabeceras observadas en producción

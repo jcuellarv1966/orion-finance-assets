@@ -2,6 +2,8 @@
 
 **Estado:** MVP S0 a S8 **cerrado** (`Acta_de_Cierre_MVP_S0_S8.md`) · S9 **parcial** (CRM/SAB/ERP/SUNAT pendientes de credenciales; `docs/S9_Integration_Spec.md`) · S10 **ejecutado** con informe de calidad (`../_Documentos_Sistema/Informe_de_Ejecucion_del_Sprint_10.md`). Imagen actual: **`orion-web:v13`** (cabeceras CSP/Permissions-Policy y accesibilidad). Web pública en `https://orion-web-0db515-62-72-8-25.sslip.io`.
 
+**Versión:** desde S10, `package.json` declara `0.10.0-sprint10` y `/api/health` responde `sprint: S10`. Los documentos de despliegues anteriores conservan el valor de `sprint` vigente en su fecha; no son una contradicción.
+
 **Pruebas:** `npm test` (169 pasadas + 6 omitidas por credenciales externas) · `npm run test:s10` (75 pasadas + 6 omitidas) · `npm run verify` (lint, tipos, pruebas y build).
 **Stack:** Next.js 16 App Router · React 19 · Tailwind CSS 4 · Supabase autoalojado en VPS Hostinger.
 
@@ -312,6 +314,8 @@ BD real del VPS (reintentos, firma válida e inválida).
 El despliegue en vivo y su verificación están documentados en
 `docs/S3_Despliegue_VPS.md`. `CRON_SECRET` y `CRM_WEBHOOK_SECRET` ya están
 configurados y el worker se ejecuta cada 15 minutos mediante `crond` en el
-contenedor. Siguen pendientes la app password de Gmail y las credenciales del
-CRM; mientras tanto los mensajes quedan encolados y se reintentan.
+contenedor. El correo de confirmación (INT-06, `SMTP_PASS`) quedó verificado con envío
+real; siguen pendientes únicamente las credenciales del CRM
+(`CRM_API_URL` / `CRM_API_TOKEN`). Mientras tanto, los eventos CRM quedan
+encolados en `app.notification_outbox` y se reintentan.
 # orion-finance-assets
