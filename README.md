@@ -1,6 +1,6 @@
-# ORIÓN · Plataforma (Sprint 3)
+# ORIÓN · Plataforma (Sprints 0–8 · MVP)
 
-**Estado:** S0 a S8 completados · **INT-05 (SAB) implementada y desplegada sin credenciales** (`orion-web:v9`, cron 07:30; omite la descarga hasta configurar `SAB_*`). CRM pendiente (externo). Web pública en `https://orion-web-0db515-62-72-8-25.sslip.io`.
+**Estado:** MVP S0 a S8 **cerrado** (`Acta_de_Cierre_MVP_S0_S8.md`) · **INT-05 (SAB) implementada y desplegada sin credenciales** (`orion-web:v9`, cron 07:30; omite la descarga hasta configurar `SAB_*`). CRM pendiente (externo). Web pública en `https://orion-web-0db515-62-72-8-25.sslip.io`.
 **Stack:** Next.js 16 App Router · React 19 · Tailwind CSS 4 · Supabase autoalojado en VPS Hostinger.
 
 ## 1. Requisitos previos
@@ -282,8 +282,9 @@ el terminal del contenedor `db`, como se hizo en S2.
 - Verificación: pgTAP S2 24/24 y S3 13/13; `npm run verify` en verde
   (28 pruebas, 15 rutas).
 
-Pendiente del Sprint 3 (S3-08 a S3-12): correo de confirmación y CRM (INT-02),
-indexación pública (`robots` sigue en `noindex`) y publicación del Next.js.
+Cerrado del Sprint 3: correo de confirmación verificado con envío real,
+indexación pública activa y Next.js publicado. CRM (INT-02) sigue pendiente de
+credenciales externas (`CRM_API_URL` / `CRM_API_TOKEN`).
 
 Cierre documental: `../_Documentos_Sistema/Informe_de_Ejecucion_del_Sprint_3_v1_2.pdf`
 y su versión editable `Informe_de_Ejecucion_del_Sprint_3.md`. Los generadores

@@ -11,12 +11,6 @@ const NO_STORE = {
   Pragma: "no-cache",
 };
 
-type ResultadoCrearTicket = {
-  ok: boolean;
-  id?: string;
-  error?: string;
-};
-
 /** UC-11: Crear ticket de soporte desde la extranet del cliente. */
 export async function POST(request: Request) {
   const claims = await getVerifiedClaims();

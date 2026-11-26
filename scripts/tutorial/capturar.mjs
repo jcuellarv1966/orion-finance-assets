@@ -1,37 +1,7 @@
 import fs from 'node:fs';
-import crypto from 'node:crypto';
 import { chromium } from 'playwright';
 
-const env = {};
-for (const l of fs.readFileSync('.env.local', 'utf8').split(/\r?\n/)) {
-  if (!l || l.startsWith('#') || !l.includes('=')) continue;
-  const i = l.indexOf('=');
-  env[l.slice(0, i).trim()] = l.slice(i + 1).trim();
-}
-const sub = 'f95faa75-cb3f-442a-bfb7-c260c74090bd';
-const now = Math.floor(Date.now() / 1000);
-const header = Buffer.from(JSON.stringify({ alg: 'HS256', typ: 'JWT' })).toString('base64url');
-const payload = Buffer.from(JSON.stringify({
-  aud: 'authenticated',
-  iss: env.NEXT_PUBLIC_SUPABASE_URL.replace(/\/$/, '') + '/auth/v1',
-  role: 'authenticated',
-  sub,
-  exp: now + 14400,
-  iat: now,
-  aal: 'aal2',
-  app_role: 'admin',
-  client_id: '22222222-2222-4222-8222-222222222222',
-  email: 'jcuellarv1966@gmail.com',
-})).toString('base64url');
-const sig = crypto.createHmac('sha256', env.JWT_SECRET).update(`${header}.${payload}`).digest('base64url');
-const jwt = `${header}.${payload}.${sig}`;
-const sesion = {
-  access_token: jwt,
-  token_type: 'bearer',
-  expires_in: 14400,
-  refresh_token: 'demo-refresh',
-  user: { id: sub, aud: 'authenticated', role: 'authenticated', email: 'jcuellarv1966@gmail.com', app_metadata: { role: 'admin' } },
-};
+// La sesión se toma de cookies.json; no se genera un JWT en este script.
 const cookiesSesion = JSON.parse(fs.readFileSync('scripts/tutorial/cookies.json', 'utf8'));
 
 const rutas = [

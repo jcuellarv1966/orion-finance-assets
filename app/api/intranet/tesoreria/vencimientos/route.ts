@@ -11,7 +11,7 @@ const NO_STORE = {
 };
 
 /** UC-12: Tesorería - Consultar pagarés por vencer (últimos 15 días). */
-export async function GET(request: Request) {
+export async function GET() {
   const claims = await getVerifiedClaims();
   if (!claims) {
     return NextResponse.json({ ok: false, message: "Sin sesión." }, { status: 401, headers: NO_STORE });

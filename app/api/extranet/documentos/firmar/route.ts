@@ -10,12 +10,6 @@ const NO_STORE = {
   Pragma: "no-cache",
 };
 
-type ResultadoFirma = {
-  ok: boolean;
-  id?: string;
-  error?: string;
-};
-
 /** UC-08: Firma digital de mandato desde la extranet del cliente. */
 export async function POST(request: Request) {
   const claims = await getVerifiedClaims();

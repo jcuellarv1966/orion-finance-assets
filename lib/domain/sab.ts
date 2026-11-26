@@ -17,21 +17,61 @@ const MAX_FILAS = 5000;
 
 function valor(campos: string[], indice: number | undefined): string {
   if (indice === undefined) return "";
-  return (campos[indice] ?? "").trim().replace(/^"|"$/g, "");
+  return (campos[indice] ?? "").trim();
+}
+
+/** Divide el CSV en registros respetando comillas, comas y saltos de línea internos (RFC 4180). */
+function registrosCsv(texto: string): string[][] {
+  const registros: string[][] = [];
+  let campos: string[] = [];
+  let campo = "";
+  let enComillas = false;
+  const normalizado = texto.replace(/\r\n?/g, "\n");
+
+  for (let i = 0; i < normalizado.length; i += 1) {
+    const caracter = normalizado[i];
+
+    if (caracter === '"') {
+      if (enComillas && normalizado[i + 1] === '"') {
+        campo += '"';
+        i += 1;
+      } else if (enComillas) {
+        enComillas = false;
+      } else if (campo.trim() === "") {
+        enComillas = true;
+      } else {
+        campo += caracter;
+      }
+      continue;
+    }
+    if (!enComillas && caracter === ",") {
+      campos.push(campo);
+      campo = "";
+      continue;
+    }
+    if (!enComillas && caracter === "\n") {
+      campos.push(campo);
+      if (campos.some((parte) => parte.trim() !== "")) registros.push(campos);
+      campos = [];
+      campo = "";
+      continue;
+    }
+    campo += caracter;
+  }
+
+  campos.push(campo);
+  if (campos.some((parte) => parte.trim() !== "")) registros.push(campos);
+  return registros;
 }
 
 export function parsearCsvSab(texto: string): ResultadoCsv {
-  const lineas = texto
-    .replace(/\r\n?/g, "\n")
-    .split("\n")
-    .map((linea) => linea.trim())
-    .filter(Boolean);
+  const registros = registrosCsv(texto);
 
-  if (lineas.length < 2) {
+  if (registros.length < 2) {
     return { ok: false, error: "empty_csv", message: "El archivo está vacío." };
   }
 
-  const nombres = lineas[0].split(",").map((nombre) => nombre.trim().toLowerCase());
+  const nombres = registros[0].map((nombre) => nombre.trim().toLowerCase());
   if (!CABECERA.every((nombre) => nombres.includes(nombre))) {
     return {
       ok: false,
@@ -44,8 +84,7 @@ export function parsearCsvSab(texto: string): ResultadoCsv {
   for (const nombre of nombres) indices[nombre] = nombres.indexOf(nombre);
 
   const filas: FilaSab[] = [];
-  for (const linea of lineas.slice(1)) {
-    const campos = linea.split(",").map((campo) => campo.trim());
+  for (const campos of registros.slice(1)) {
     const clientCode = valor(campos, indices.client_code).toUpperCase();
     const instrument = valor(campos, indices.instrument);
     const marketValue = Number(valor(campos, indices.market_value));

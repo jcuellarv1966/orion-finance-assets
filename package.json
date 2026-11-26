@@ -1,6 +1,6 @@
 {
   "name": "orion-plataforma",
-  "version": "0.3.0-sprint3",
+  "version": "0.8.0-sprint8",
   "private": true,
   "description": "Plataforma ORIÓN — Next.js App Router + Supabase autoalojado",
   "engines": {

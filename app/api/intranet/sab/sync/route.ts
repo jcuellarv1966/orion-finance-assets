@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { registrarEventoIntranet } from "@/lib/intranet/audit";
-import { leerConfigSab, sabConfigurado, sincronizarSab } from "@/lib/integrations/sab";
+import { leerConfigSab, sincronizarSab } from "@/lib/integrations/sab";
 import { createAdminClient } from "@/lib/supabase/admin";
 
 export const dynamic = "force-dynamic";

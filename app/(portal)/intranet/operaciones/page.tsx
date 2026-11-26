@@ -37,8 +37,6 @@ type FilaTwr = {
   observaciones: number;
 };
 
-type FilaCierre = { id: string; period: string; status: string };
-
 type FilaLog = {
   client_id: string;
   difference: number | string;

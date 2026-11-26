@@ -1,8 +1,9 @@
 # Mapa de rutas (App Router)
 
 S0 entregó la base, S1 la identidad y el SSO, S2 el modelo de datos, S3 la web
-pública y S4 la intranet base. Las zonas `(auth)` y `(portal)` siguen detrás de
-la guarda `aal2` y `noindex`.
+pública, S4 la intranet base, S5 el KYC, S6 la conciliación, S7 la extranet y S8
+la firma, los pagarés y el soporte. Las zonas `(auth)` y `(portal)` siguen detrás
+de la guarda `aal2` y `noindex`.
 
 | Ruta | Grupo | WF | Sprint | Estado | Consulta / bloque |
 |---|---|---|---|---|---|
@@ -34,9 +35,6 @@ la guarda `aal2` y `noindex`.
 | `/intranet/cumplimiento` | `(portal)` | WF-15 | S5 | Implementado | `app.vw_pending_kyc` + `app.clients` · `aal2` |
 | `/api/intranet/kyc` | API | UC-03 | S5 | Implementado | `app.submit_kyc` + evidencia DJ en Storage |
 | `/api/intranet/kyc/[id]/revisar` | API | UC-04 | S5 | Implementado | `app.review_kyc` · admin/compliance/operations · `aal2` |
-| `/extranet/cartera` | `(portal)` | WF-18/19 | S7 | Reservado | Vista de posiciones del cliente |
-| `/extranet/estados` | `(portal)` | WF-21 | S7 | Reservado | Route Handler PDF |
-| `/extranet/pagares` | `(portal)` | WF-22 | S8 | Reservado | `app.pagares` |
 | `/api/health` | API | — | S0 | Implementado | Sin datos; verificación del pipeline |
 | `/api/crm/webhook` | API | INT-02 | S3 | Implementado | Firma HMAC-SHA256 |
 | `/api/integrations/dispatch` | API | INT-06 | S3 | Implementado | Worker SMTP/CRM protegido por `CRON_SECRET` |
