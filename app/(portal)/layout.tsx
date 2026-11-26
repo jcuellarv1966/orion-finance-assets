@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getVerifiedClaims } from "@/lib/auth/claims";
+import { PortalBreadcrumbs } from "@/components/layout/PortalBreadcrumbs";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { robots: { index: false, follow: false } };
@@ -15,7 +16,10 @@ export default async function PortalLayout({
   if (claims.aal !== "aal2") redirect("/mfa?next=/portal");
 
   return (
-    <main id="contenido-principal" className="space-y-6">
+    <main
+      id="contenido-principal"
+      className="mx-auto w-full max-w-7xl space-y-6 px-4 py-8 md:px-6 xl:px-8"
+    >
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-white px-5 py-3">
         <div className="flex items-center gap-3">
           <span className="text-sm font-bold tracking-[0.2em] text-orion">ORIÓN</span>
@@ -35,6 +39,7 @@ export default async function PortalLayout({
           </Link>
         </div>
       </div>
+      <PortalBreadcrumbs />
       {children}
     </main>
   );

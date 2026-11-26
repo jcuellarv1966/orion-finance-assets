@@ -11,7 +11,7 @@
         "Seminarios"
       ],
       "textosPequenos": 0,
-      "botonesPequenos": 10,
+      "botonesPequenos": 1,
       "imagenesSinAlt": 0,
       "contenedoresScroll": 1
     },
@@ -37,7 +37,7 @@
         "Sede"
       ],
       "textosPequenos": 0,
-      "botonesPequenos": 10,
+      "botonesPequenos": 1,
       "imagenesSinAlt": 0,
       "contenedoresScroll": 1
     },
@@ -55,7 +55,7 @@
         "Pagaré mercantil"
       ],
       "textosPequenos": 6,
-      "botonesPequenos": 10,
+      "botonesPequenos": 1,
       "imagenesSinAlt": 0,
       "contenedoresScroll": 1
     }
@@ -72,7 +72,7 @@
         "Seminarios"
       ],
       "textosPequenos": 0,
-      "botonesPequenos": 10,
+      "botonesPequenos": 1,
       "imagenesSinAlt": 0,
       "contenedoresScroll": 1
     },
@@ -98,7 +98,7 @@
         "Sede"
       ],
       "textosPequenos": 0,
-      "botonesPequenos": 10,
+      "botonesPequenos": 1,
       "imagenesSinAlt": 0,
       "contenedoresScroll": 1
     },
@@ -116,7 +116,7 @@
         "Pagaré mercantil"
       ],
       "textosPequenos": 6,
-      "botonesPequenos": 10,
+      "botonesPequenos": 1,
       "imagenesSinAlt": 0,
       "contenedoresScroll": 1
     }
@@ -133,7 +133,7 @@
         "Seminarios"
       ],
       "textosPequenos": 0,
-      "botonesPequenos": 10,
+      "botonesPequenos": 1,
       "imagenesSinAlt": 0,
       "contenedoresScroll": 1
     },
@@ -159,7 +159,7 @@
         "Sede"
       ],
       "textosPequenos": 0,
-      "botonesPequenos": 10,
+      "botonesPequenos": 1,
       "imagenesSinAlt": 0,
       "contenedoresScroll": 1
     },
@@ -177,7 +177,7 @@
         "Pagaré mercantil"
       ],
       "textosPequenos": 6,
-      "botonesPequenos": 10,
+      "botonesPequenos": 1,
       "imagenesSinAlt": 0,
       "contenedoresScroll": 1
     }
