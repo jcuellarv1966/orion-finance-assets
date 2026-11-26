@@ -11,7 +11,7 @@
 | Servicio | **ORION Web Frontend** (`orion-web-dokploy-130poi`) |
 | applicationId | `7P-KMf_yHoBEi5bVNBHmo` |
 | Proveedor | Docker (imagen local) |
-| Imagen | `localhost:5000/orion-web:v17` |
+| Imagen | `localhost:5000/orion-web:v19` |
 | Contenedor Dokploy | `orion-web-dokploy-130poi.1.*` (Up) |
 | Dominio | `https://orion-frontend-0db515-62-72-8-25.sslip.io` |
 | HTTPS | **Sí** · Let's Encrypt (válido hasta 24/02/2027); HTTP redirige a HTTPS |
@@ -34,7 +34,27 @@
 - `GET https://orion-frontend-0db515-62-72-8-25.sslip.io/` → **200**; HTTP → 301 a HTTPS.
 - `GET https://orion-web-0db515-62-72-8-25.sslip.io/` → **200** (contenedor standalone).
 - `GET /api/health` → `{"status":"ok","service":"orion-plataforma","sprint":"S10","environment":"production"}`.
-- Contenedores Dokploy y standalone activos con imagen `orion-web:v17`.
+- Contenedores Dokploy y standalone activos con imagen `orion-web:v19`.
+
+### Incidente resuelto: redirect post-login a `localhost`
+
+Tras el login, `/auth/callback` redirigía a `https://localhost:3000/extranet`,
+causando `ERR_SSL_PROTOCOL_ERROR`. Causa: los Route Handlers construían la URL
+con `request.url`, que detrás de Traefik queda como `localhost:3000`, y
+`NEXT_PUBLIC_APP_URL` estaba congelado en el build desde `.env.local`
+(`http://127.0.0.1:3000`).
+
+Corrección:
+- Nuevo helper `lib/url.ts` con `APP_BASE_URL` (variable **solo de servidor**,
+  NO se inlina en el build) y fallback a `x-forwarded-host`.
+- `app/auth/callback/route.ts` y `app/auth/logout/route.ts` usan `urlPublica()`.
+- `.dockerignore` excluye `.env.local` para no hornear configuración local.
+- `APP_BASE_URL` configurado en runtime: `https://orion-web-...` en el
+  contenedor standalone y `https://orion-frontend-...` en la app Dokploy.
+
+Verificado: `GET /auth/callback?code=bad&next=/extranet` devuelve 303 a
+`https://orion-web-.../login?error=...` y
+`https://orion-frontend-.../login?error=...` respectivamente, sin localhost.
 
 ### Incidente resuelto: PKCE en el login
 

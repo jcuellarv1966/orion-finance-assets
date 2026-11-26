@@ -2,11 +2,12 @@ import { NextResponse, type NextRequest } from "next/server";
 import { createRedirectClient } from "@/lib/supabase/callback";
 import { destinoPorRol, safeNextPath } from "@/lib/auth/redirect";
 import { registrarEventoAuth } from "@/lib/auth/audit";
+import { urlPublica } from "@/lib/url";
 
 export const dynamic = "force-dynamic";
 
 function irA(request: NextRequest, ruta: string): NextResponse {
-  return NextResponse.redirect(new URL(ruta, request.url), 303);
+  return NextResponse.redirect(urlPublica(request, ruta), 303);
 }
 
 /** UC-01 · intercambia el código PKCE por una sesión y enruta según app_metadata. */

@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createRedirectClient } from "@/lib/supabase/callback";
 import { registrarEventoAuth } from "@/lib/auth/audit";
+import { urlPublica } from "@/lib/url";
 
 export const dynamic = "force-dynamic";
 
@@ -20,6 +21,6 @@ export async function GET(request: NextRequest) {
   });
 
   return withCookies(
-    NextResponse.redirect(new URL("/login?logout=1", request.url), 303),
+    NextResponse.redirect(urlPublica(request, "/login?logout=1"), 303),
   );
 }

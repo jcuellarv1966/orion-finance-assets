@@ -1,6 +1,6 @@
 # ORIÓN · Plataforma (Sprints 0–10)
 
-**Estado:** MVP S0 a S8 **cerrado** (`Acta_de_Cierre_MVP_S0_S8.md`) · S9 **parcial** (CRM/SAB/ERP/SUNAT pendientes de credenciales; `docs/S9_Integration_Spec.md`) · S10 **ejecutado** con informe de calidad (`docs/evidencia/Informe_de_Ejecucion_del_Sprint_10.md`) · S11 **parcialmente ejecutado** (`docs/S11_Ejecucion.md`). Imagen actual: **`orion-web:v17`** (CSP con nonce, accesibilidad, rediseño S12–S16, contenido validado, tarjetas ilustradas y login con HTTPS corregido; `v16` y versiones anteriores conservadas para rollback). Web pública en `https://orion-web-0db515-62-72-8-25.sslip.io`.
+**Estado:** MVP S0 a S8 **cerrado** (`Acta_de_Cierre_MVP_S0_S8.md`) · S9 **parcial** (CRM/SAB/ERP/SUNAT pendientes de credenciales; `docs/S9_Integration_Spec.md`) · S10 **ejecutado** con informe de calidad (`docs/evidencia/Informe_de_Ejecucion_del_Sprint_10.md`) · S11 **parcialmente ejecutado** (`docs/S11_Ejecucion.md`). Imagen actual: **`orion-web:v19`** (CSP con nonce, accesibilidad, rediseño S12–S16, contenido validado, tarjetas ilustradas, OAuth con dominios permitidos y redirects post-login corregidos; versiones anteriores conservadas para rollback). Web pública en `https://orion-web-0db515-62-72-8-25.sslip.io`.
 
 **Versión:** desde S10, `package.json` declara `0.10.0-sprint10` y `/api/health` responde `sprint: S10`. Los documentos de despliegues anteriores conservan el valor de `sprint` vigente en su fecha; no son una contradicción.
 
