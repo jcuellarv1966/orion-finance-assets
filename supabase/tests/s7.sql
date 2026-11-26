@@ -6,12 +6,16 @@ select has_table('app', 'account_statements', 'app.account_statements');
 select has_column('app', 'account_statements', 'period', 'columna period');
 select has_column('app', 'account_statements', 'approved_at', 'columna approved_at');
 select has_function('app', 'approve_statement', array['uuid'], 'app.approve_statement');
-select is(
+select ok(
   (select count(*) from pg_policies
     where schemaname = 'app' and tablename = 'mandates'
-      and policyname = 'mandates_read_scoped')::int,
-  1,
-  'política RLS de mandatos activa'
+      and policyname in ('mandates_client_read', 'mandates_staff_manage')) = 2
+  and not exists (
+    select 1 from pg_policies
+    where schemaname = 'app' and tablename = 'mandates'
+      and policyname = 'mandates_read_scoped'
+  ),
+  'políticas RLS de mandatos vigentes (sin la obsoleta mandates_read_scoped)'
 );
 select is(
   (select count(*) from pg_tables

@@ -20,7 +20,7 @@ select is(
   (select count(*) from pg_class c
     join pg_namespace n on n.oid = c.relnamespace
     where n.nspname = 'audit' and c.relname = 'audit_log'
-      and has_table_privilege('anon', c.oid, 'SELECT')),
+      and has_table_privilege('anon', c.oid, 'SELECT'))::int,
   0,
   'anon sin SELECT en auditoría'
 );
