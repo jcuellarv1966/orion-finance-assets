@@ -76,7 +76,41 @@ Seguimiento de los sprints **S12–S16** definidos en `docs/UX_Rediseno_Sprints.
   lateral puede evaluarse en S15.
 - La imagen se descargó y versionó localmente; no se usa hotlinking.
 
+---
+
+## S14 · Pantallas públicas y autenticación
+
+**Estado:** completado · **Fecha:** 26/11/2026 · **Puntos:** 16/16.
+
+| ID | Tarea | Estado |
+|---|---|---|
+| UX-16 | Inicio e institucional con `Card`, iconos y jerarquía clara | ✅ |
+| UX-17 | Educación con chips con iconos, miniaturas y grid `sm:grid-cols-2 lg:grid-cols-3` | ✅ |
+| UX-18 | Seminarios con fecha destacada, badge de cupo y tarjeta compacta | ✅ |
+| UX-19 | Legal con tabla de contenidos lateral en PC y tipografía legible | ✅ |
+| UX-20 | Login y MFA con iconos de proveedor/campo/error y `role="status"` consistente | ✅ |
+| UX-21 | `EmptyState` y validación visual en rutas públicas | ✅ |
+
+### Verificación
+
+- `npm run verify`: lint ✅ · typecheck ✅ · **174 aprobadas + 6 omitidas** ✅ · build ✅.
+- Axe en 6 rutas (`/`, `/login`, `/institucional`, `/educacion`, `/seminarios`, `/legal`)
+  en PC y móvil: **0 violaciones** en las 12 combinaciones.
+- Lighthouse accessibility: **100/100** en `/` y `/login`.
+- Capturas de revisión en `docs/evidencia/ui-shots/s14/` (6 rutas × PC y móvil).
+- Se ajustó `tests/s10/accesibilidad/contraste.test.ts` para aceptar el
+  componente `<Label>` del sistema visual además de `<label>` nativo.
+
+### Notas
+
+- Las primitivas de `components/ui/` se usan por primera vez en pantallas reales.
+- El formulario de seminarios conserva `role="status"` y `aria-live="polite"`;
+  el de login conserva `role="alert"` y ahora muestra iconografía.
+- Durante la captura inicial se detectó un conflicto entre el servidor de
+  desarrollo y `next start` por compartir `.next`; se recapturó todo contra el
+  servidor de desarrollo activo.
+
 ### Próximo sprint
 
-**S14 · Pantallas públicas y autenticación** (16 pts): inicio, institucional,
-educación, seminarios, legal, login/MFA y `EmptyState`.
+**S15 · Pantallas autenticadas y feedback** (18 pts): KPIs, `Tabs` en operaciones,
+modal KYC, extranet, `DataTable` móvil, `Modal`/`Toast`/`Skeleton` globales.

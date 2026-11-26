@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { BookOpen, CalendarDays } from "lucide-react";
+import { BookOpen, CalendarDays, Landmark } from "lucide-react";
+import { Card } from "@/components/ui/Card";
 import { leerPagina } from "@/lib/content/pages";
 
 export const dynamic = "force-dynamic";
@@ -10,16 +11,19 @@ const SECCIONES = [
     href: "/institucional",
     titulo: "Institucional",
     texto: "Quiénes somos, objeto social y sede en Nuevo Chimbote.",
+    icon: <Landmark size={22} strokeWidth={1.75} />,
   },
   {
     href: "/educacion",
     titulo: "Educación",
     texto: "Material revisado sobre mercados, ahorro y glosario financiero.",
+    icon: <BookOpen size={22} strokeWidth={1.75} />,
   },
   {
     href: "/seminarios",
     titulo: "Seminarios",
     texto: "Agenda educativa con inscripción y cupos declarados.",
+    icon: <CalendarDays size={22} strokeWidth={1.75} />,
   },
 ];
 
@@ -77,14 +81,22 @@ export default async function InicioPage() {
           <Link
             key={seccion.href}
             href={seccion.href}
-            className="rounded-[var(--radius-card)] border border-line bg-white p-6 shadow-[var(--shadow-card)] transition-shadow hover:shadow-[var(--shadow-raised)]"
+            className="rounded-[var(--radius-card)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orion"
           >
-            <h2 className="text-lg font-semibold text-orion-dark">
-              {seccion.titulo}
-            </h2>
-            <p className="mt-2 text-sm leading-6 text-ink-muted">
-              {seccion.texto}
-            </p>
+            <Card interactive className="h-full">
+              <span
+                aria-hidden="true"
+                className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-orion-soft text-orion"
+              >
+                {seccion.icon}
+              </span>
+              <h2 className="text-lg font-semibold text-orion-dark">
+                {seccion.titulo}
+              </h2>
+              <p className="mt-2 text-sm leading-6 text-ink-muted">
+                {seccion.texto}
+              </p>
+            </Card>
           </Link>
         ))}
       </div>

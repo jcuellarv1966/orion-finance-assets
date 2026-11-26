@@ -2,10 +2,25 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { AlertCircle, KeyRound, LockKeyhole, Mail, ShieldCheck } from "lucide-react";
+import { Button } from "@/components/ui/Button";
+import { Input, Label } from "@/components/ui/Input";
 import { createClient } from "@/lib/supabase/client";
 
 type Props = { next: string };
 
+function IconoGoogle() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+      <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
+      <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" />
+      <path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.52 2.56 10.78l7.97-6.19z" />
+      <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.82l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.89l-7.97 6.19C6.51 42.62 14.62 48 24 48z" />
+    </svg>
+  );
+}
+
+/** S3-01 / S14 · Acceso institucional con iconos y estados accesibles. */
 export function LoginForm({ next }: Props) {
   const router = useRouter();
   const [cargando, setCargando] = useState(false);
@@ -72,7 +87,8 @@ export function LoginForm({ next }: Props) {
   return (
     <div className="space-y-6">
       <div>
-        <p className="text-[11px] font-semibold tracking-[0.18em] text-orion uppercase">
+        <p className="inline-flex items-center gap-2 text-sm font-semibold tracking-[0.18em] text-orion uppercase">
+          <ShieldCheck size={16} aria-hidden="true" />
           Acceso institucional
         </p>
         <h1 className="mt-2 text-2xl font-bold text-orion-dark">Ingresar a ORIÓN</h1>
@@ -81,64 +97,84 @@ export function LoginForm({ next }: Props) {
         </p>
       </div>
 
-      <button
-        type="button"
+      <Button
         onClick={ingresarConGoogle}
         disabled={cargando}
-        className="flex w-full items-center justify-center gap-3 rounded-lg border border-orion bg-orion px-4 py-3 text-sm font-semibold text-white transition hover:bg-orion-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orion disabled:opacity-60"
+        icon={<IconoGoogle />}
+        className="w-full"
       >
-        <span aria-hidden className="text-base font-bold">G</span>
         {cargando ? "Conectando…" : "Ingresar con Google"}
-      </button>
+      </Button>
 
-      <div className="flex items-center gap-3 text-[11px] text-ink-muted">
+      <div className="flex items-center gap-3 text-sm text-ink-muted">
         <span className="h-px flex-1 bg-line" />
         o con tu correo corporativo
         <span className="h-px flex-1 bg-line" />
       </div>
 
       <form onSubmit={ingresarConCorreo} className="space-y-4">
-        <label className="block text-xs font-medium text-orion">
-          Correo
-          <input
-            type="email"
-            required
-            autoComplete="email"
-            value={correo}
-            onChange={(e) => setCorreo(e.target.value)}
-            className="mt-1.5 w-full rounded-lg border border-line bg-white px-3 py-2.5 text-sm text-gray-900 focus:border-orion"
-          />
-        </label>
-        <label className="block text-xs font-medium text-orion">
-          Contraseña
-          <input
-            type="password"
-            required
-            autoComplete="current-password"
-            value={clave}
-            onChange={(e) => setClave(e.target.value)}
-            className="mt-1.5 w-full rounded-lg border border-line bg-white px-3 py-2.5 text-sm text-gray-900 focus:border-orion"
-          />
-        </label>
-        <button
-          type="submit"
-          disabled={cargando}
-          className="w-full rounded-lg border border-line bg-white px-4 py-2.5 text-sm font-semibold text-orion transition hover:border-orion disabled:opacity-60"
-        >
+        <div>
+          <Label htmlFor="login-correo">Correo</Label>
+          <div className="relative">
+            <Mail
+              size={18}
+              aria-hidden="true"
+              className="pointer-events-none absolute left-3 top-3.5 text-ink-muted"
+            />
+            <Input
+              id="login-correo"
+              type="email"
+              required
+              autoComplete="email"
+              value={correo}
+              onChange={(e) => setCorreo(e.target.value)}
+              className="pl-10"
+              placeholder="nombre@correo.com"
+            />
+          </div>
+        </div>
+        <div>
+          <Label htmlFor="login-clave">Contraseña</Label>
+          <div className="relative">
+            <LockKeyhole
+              size={18}
+              aria-hidden="true"
+              className="pointer-events-none absolute left-3 top-3.5 text-ink-muted"
+            />
+            <Input
+              id="login-clave"
+              type="password"
+              required
+              autoComplete="current-password"
+              value={clave}
+              onChange={(e) => setClave(e.target.value)}
+              className="pl-10"
+              placeholder="••••••••"
+            />
+          </div>
+        </div>
+        <Button type="submit" variant="secondary" disabled={cargando} className="w-full">
           Ingresar
-        </button>
+        </Button>
       </form>
 
       {error && (
-        <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-xs text-red-700">
-          {error}
-          {detalle && (
-            <span className="mt-1 block break-words opacity-80">Detalle: {detalle}</span>
-          )}
+        <p
+          role="alert"
+          className="flex items-start gap-2 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700"
+        >
+          <AlertCircle size={16} aria-hidden="true" className="mt-0.5 shrink-0" />
+          <span>
+            {error}
+            {detalle && (
+              <span className="mt-1 block break-words opacity-80">Detalle: {detalle}</span>
+            )}
+          </span>
         </p>
       )}
 
-      <p className="border-t border-line pt-4 text-[11px] leading-5 text-ink-muted">
+      <p className="flex items-start gap-2 border-t border-line pt-4 text-sm leading-6 text-ink-muted">
+        <KeyRound size={16} aria-hidden="true" className="mt-1 shrink-0" />
         ¿Olvidaste tu contraseña? Solicítala a administración. Si tu cuenta no
         está aprovisionada, contacta al administrador antes de intentar ingresar.
       </p>

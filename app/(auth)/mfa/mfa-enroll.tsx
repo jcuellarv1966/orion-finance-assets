@@ -3,6 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+import { AlertCircle, ShieldCheck } from "lucide-react";
+import { Button } from "@/components/ui/Button";
+import { Input, Label } from "@/components/ui/Input";
 import { createClient } from "@/lib/supabase/client";
 
 type Factor = { id: string; friendly_name?: string };
@@ -98,7 +101,8 @@ export function MfaEnroll({ next }: Props) {
   return (
     <div className="space-y-5">
       <div>
-        <p className="text-[11px] font-semibold tracking-[0.18em] text-orion uppercase">
+        <p className="inline-flex items-center gap-2 text-sm font-semibold tracking-[0.18em] text-orion uppercase">
+          <ShieldCheck size={16} aria-hidden="true" />
           Paso 1 de 2 · Verificación en dos pasos
         </p>
         <h1 className="mt-2 text-2xl font-bold text-orion-dark">Activa tu segundo factor</h1>
@@ -120,7 +124,7 @@ export function MfaEnroll({ next }: Props) {
             unoptimized
             className="h-40 w-40 rounded-lg bg-white object-contain"
           />
-          <code className="break-all text-center text-[11px] text-ink-muted">
+          <code className="break-all text-center text-sm text-ink-muted">
             {enroll?.totp?.secret}
           </code>
         </div>
@@ -128,9 +132,10 @@ export function MfaEnroll({ next }: Props) {
 
       {factor && (
         <form onSubmit={verificar} className="space-y-4">
-          <label className="block text-xs font-medium text-orion">
-            Código de verificación
-            <input
+          <div>
+            <Label htmlFor="mfa-enroll-codigo">Código de verificación</Label>
+            <Input
+              id="mfa-enroll-codigo"
               inputMode="numeric"
               autoComplete="one-time-code"
               pattern="[0-9]{6}"
@@ -138,22 +143,22 @@ export function MfaEnroll({ next }: Props) {
               required
               value={code}
               onChange={(e) => setCode(e.target.value)}
-              className="mt-1.5 w-full rounded-lg border border-line bg-white px-3 py-2.5 text-center text-lg tracking-[0.4em] text-gray-900 focus:border-orion"
+              className="text-center text-lg tracking-[0.4em]"
               placeholder="000000"
             />
-          </label>
-          <button
-            type="submit"
-            disabled={cargando}
-            className="w-full rounded-lg bg-orion px-4 py-3 text-sm font-semibold text-white transition hover:bg-orion-dark disabled:opacity-60"
-          >
+          </div>
+          <Button type="submit" disabled={cargando} className="w-full">
             Confirmar y continuar
-          </button>
+          </Button>
         </form>
       )}
 
       {error && (
-        <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-xs text-red-700">
+        <p
+          role="alert"
+          className="flex items-start gap-2 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700"
+        >
+          <AlertCircle size={16} aria-hidden="true" className="mt-0.5 shrink-0" />
           {error}
         </p>
       )}

@@ -2,6 +2,9 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { AlertCircle, ShieldCheck } from "lucide-react";
+import { Button } from "@/components/ui/Button";
+import { Input, Label } from "@/components/ui/Input";
 import { createClient } from "@/lib/supabase/client";
 
 type Props = { factorId: string; next: string };
@@ -40,7 +43,8 @@ export function MfaChallenge({ factorId, next }: Props) {
   return (
     <div className="space-y-5">
       <div>
-        <p className="text-[11px] font-semibold tracking-[0.18em] text-orion uppercase">
+        <p className="inline-flex items-center gap-2 text-sm font-semibold tracking-[0.18em] text-orion uppercase">
+          <ShieldCheck size={16} aria-hidden="true" />
           Paso 2 de 2 · Verificación en dos pasos
         </p>
         <h1 className="mt-2 text-2xl font-bold text-orion-dark">Confirma tu identidad</h1>
@@ -51,9 +55,10 @@ export function MfaChallenge({ factorId, next }: Props) {
       </div>
 
       <form onSubmit={verificar} className="space-y-4">
-        <label className="block text-xs font-medium text-orion">
-          Código TOTP
-          <input
+        <div>
+          <Label htmlFor="mfa-codigo">Código TOTP</Label>
+          <Input
+            id="mfa-codigo"
             inputMode="numeric"
             autoComplete="one-time-code"
             pattern="[0-9]{6}"
@@ -61,21 +66,21 @@ export function MfaChallenge({ factorId, next }: Props) {
             required
             value={code}
             onChange={(e) => setCode(e.target.value)}
-            className="mt-1.5 w-full rounded-lg border border-line bg-white px-3 py-2.5 text-center text-lg tracking-[0.4em] text-gray-900 focus:border-orion"
+            className="text-center text-lg tracking-[0.4em]"
             placeholder="000000"
           />
-        </label>
-        <button
-          type="submit"
-          disabled={cargando}
-          className="w-full rounded-lg bg-orion px-4 py-3 text-sm font-semibold text-white transition hover:bg-orion-dark disabled:opacity-60"
-        >
+        </div>
+        <Button type="submit" disabled={cargando} className="w-full">
           Verificar y continuar
-        </button>
+        </Button>
       </form>
 
       {error && (
-        <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-xs text-red-700">
+        <p
+          role="alert"
+          className="flex items-start gap-2 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700"
+        >
+          <AlertCircle size={16} aria-hidden="true" className="mt-0.5 shrink-0" />
           {error}
         </p>
       )}

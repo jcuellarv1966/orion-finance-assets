@@ -146,7 +146,7 @@ describe("S10 · verificaciones estáticas sobre app/", () => {
     const formularios = tsx.filter((ruta) => (fuentes.get(ruta) ?? "").includes("<form"));
     expect(formularios.length).toBeGreaterThan(0);
     for (const ruta of formularios) {
-      expect(fuentes.get(ruta), deApp(ruta)).toMatch(/<label[\s>]/);
+      expect(fuentes.get(ruta), deApp(ruta)).toMatch(/<(?:label|Label)[\s>]/);
     }
   });
 
