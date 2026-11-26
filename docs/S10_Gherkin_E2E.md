@@ -90,8 +90,8 @@ npm test
 
 ### Resultados verificados
 
-- `npm run test:s10`: **6 archivos, 75 pruebas pasadas, 6 omitidas** (81 en total).
+- `npm run test:s10`: **7 archivos, 80 pruebas pasadas, 6 omitidas** (86 en total).
   De esas, 42 pertenecen a `gherkin.test.ts` (1 de inventario + 41 casos: 35 ejecutados,
-  6 omitidos) y 10 a los E2E; el resto son pruebas S10 preexistentes de accesibilidad y reglas.
-- `npm test`: **28 archivos, 169 pruebas pasadas, 6 omitidas** (175 en total).
+  6 omitidos), 10 a los E2E y 29 a accesibilidad (24 de contraste + 5 de `wcag2.test.ts`).
+- `npm test`: **29 archivos, 174 pruebas pasadas, 6 omitidas** (180 en total).
 - `npx tsc --noEmit`: sin errores.

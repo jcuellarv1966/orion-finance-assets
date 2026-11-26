@@ -1,12 +1,12 @@
 # ORIÓN · Plataforma (Sprints 0–10)
 
-**Estado:** MVP S0 a S8 **cerrado** (`Acta_de_Cierre_MVP_S0_S8.md`) · S9 **parcial** (CRM/SAB/ERP/SUNAT pendientes de credenciales; `docs/S9_Integration_Spec.md`) · S10 **ejecutado** con informe de calidad (`docs/evidencia/Informe_de_Ejecucion_del_Sprint_10.md`). Imagen actual: **`orion-web:v13`** (cabeceras CSP/Permissions-Policy y accesibilidad). Web pública en `https://orion-web-0db515-62-72-8-25.sslip.io`.
+**Estado:** MVP S0 a S8 **cerrado** (`Acta_de_Cierre_MVP_S0_S8.md`) · S9 **parcial** (CRM/SAB/ERP/SUNAT pendientes de credenciales; `docs/S9_Integration_Spec.md`) · S10 **ejecutado** con informe de calidad (`docs/evidencia/Informe_de_Ejecucion_del_Sprint_10.md`) · S11 **parcialmente ejecutado** (`docs/S11_Ejecucion.md`). Imagen actual: **`orion-web:v14`** (CSP con nonce, accesibilidad y cambios de S10 desplegados; `v13` conservada para rollback). Web pública en `https://orion-web-0db515-62-72-8-25.sslip.io`.
 
 **Versión:** desde S10, `package.json` declara `0.10.0-sprint10` y `/api/health` responde `sprint: S10`. Los documentos de despliegues anteriores conservan el valor de `sprint` vigente en su fecha; no son una contradicción.
 
 **Trazabilidad:** los hitos están etiquetados en Git como `s0-s8`, `s9`, `s10` y `s10-auditoria`. Las evidencias antes externas están copiadas en `docs/evidencia/`. El trabajo diferido se planifica en `docs/S11_Plan.md`, se secuencia en `docs/S11_Plan_Ejecucion.md` y su avance se registra en `docs/S11_Ejecucion.md` (S11 parcialmente ejecutado; S11-04 diferido a la espera de credenciales externas).
 
-**Pruebas:** `npm test` (169 pasadas + 6 omitidas por credenciales externas) · `npm run test:s10` (75 pasadas + 6 omitidas) · `npm run verify` (lint, tipos, pruebas y build).
+**Pruebas:** `npm test` (174 pasadas + 6 omitidas por credenciales externas = 180) · `npm run test:s10` (80 pasadas + 6 omitidas = 86) · `npm run verify` (lint, tipos, pruebas y build).
 **Stack:** Next.js 16 App Router · React 19 · Tailwind CSS 4 · Supabase autoalojado en VPS Hostinger.
 
 ## 1. Requisitos previos

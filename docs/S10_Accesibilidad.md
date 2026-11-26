@@ -90,7 +90,7 @@ Las verificaciones estáticas adicionales viven en `tests/s10/accesibilidad/wcag
 
 ## Verificación
 
-- `npm test`: la suite `tests/s10/accesibilidad/contraste.test.ts` pasa **24/24**. Estado final del repositorio: **169 pasadas + 6 omitidas** (las 6 omitidas requieren credenciales/OAuth/TOTP/SFTP reales; ver `S10_Gherkin_E2E.md`).
+- `npm test`: la suite `tests/s10/accesibilidad/contraste.test.ts` pasa **24/24** y la nueva `wcag2.test.ts` pasa **5/5**. Estado final del repositorio: **174 pasadas + 6 omitidas** (180; las 6 omitidas requieren credenciales/OAuth/TOTP/SFTP reales; ver `S10_Gherkin_E2E.md`).
 - `npm run lint`: **0 errores y 0 advertencias**.
 - `npm run typecheck`: **0 errores** (`TS2345` sobre `AssuranceLevel` resueltos en el commit final de S10).
 
