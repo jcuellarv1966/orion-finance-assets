@@ -1,8 +1,10 @@
 # ORIÓN · Plataforma (Sprints 0–10)
 
-**Estado:** MVP S0 a S8 **cerrado** (`Acta_de_Cierre_MVP_S0_S8.md`) · S9 **parcial** (CRM/SAB/ERP/SUNAT pendientes de credenciales; `docs/S9_Integration_Spec.md`) · S10 **ejecutado** con informe de calidad (`../_Documentos_Sistema/Informe_de_Ejecucion_del_Sprint_10.md`). Imagen actual: **`orion-web:v13`** (cabeceras CSP/Permissions-Policy y accesibilidad). Web pública en `https://orion-web-0db515-62-72-8-25.sslip.io`.
+**Estado:** MVP S0 a S8 **cerrado** (`Acta_de_Cierre_MVP_S0_S8.md`) · S9 **parcial** (CRM/SAB/ERP/SUNAT pendientes de credenciales; `docs/S9_Integration_Spec.md`) · S10 **ejecutado** con informe de calidad (`docs/evidencia/Informe_de_Ejecucion_del_Sprint_10.md`). Imagen actual: **`orion-web:v13`** (cabeceras CSP/Permissions-Policy y accesibilidad). Web pública en `https://orion-web-0db515-62-72-8-25.sslip.io`.
 
 **Versión:** desde S10, `package.json` declara `0.10.0-sprint10` y `/api/health` responde `sprint: S10`. Los documentos de despliegues anteriores conservan el valor de `sprint` vigente en su fecha; no son una contradicción.
+
+**Trazabilidad:** los hitos están etiquetados en Git como `s0-s8`, `s9`, `s10` y `s10-auditoria`. Las evidencias antes externas están copiadas en `docs/evidencia/`. El trabajo diferido se planifica en `docs/S11_Plan.md` (S11 aún no ejecutado).
 
 **Pruebas:** `npm test` (169 pasadas + 6 omitidas por credenciales externas) · `npm run test:s10` (75 pasadas + 6 omitidas) · `npm run verify` (lint, tipos, pruebas y build).
 **Stack:** Next.js 16 App Router · React 19 · Tailwind CSS 4 · Supabase autoalojado en VPS Hostinger.
@@ -94,16 +96,16 @@ Rutas de Sprint 8 (firma, pagarés y soporte):
 | `/intranet/tesoreria` | Gestión de vencimientos de pagaré (UC-12) |
 
 > Migración `0018_s8_support_tickets.sql` aplicada en el VPS con pgTAP 7/7.
-> Detalle en `../_Documentos_Sistema/Informe_de_Ejecucion_del_Sprint_8.md`.
+> Detalle en `docs/evidencia/Informe_de_Ejecucion_del_Sprint_8.md`.
 
 > Migración `0016_s7_extranet.sql` aplicada con pgTAP 8/8. Detalle en
-> `../_Documentos_Sistema/Informe_de_Ejecucion_del_Sprint_7.md`.
+> `docs/evidencia/Informe_de_Ejecucion_del_Sprint_7.md`.
 
 > Migración `0015_s6_pms.sql` aplicada en el VPS con pgTAP 9/9. Detalle en
-> `../_Documentos_Sistema/Informe_de_Ejecucion_del_Sprint_6.md`.
+> `docs/evidencia/Informe_de_Ejecucion_del_Sprint_6.md`.
 
 > Migración `0014_s5_kyc.sql` aplicada en el VPS con pgTAP 8/8. Detalle en
-> `../_Documentos_Sistema/Informe_de_Ejecucion_del_Sprint_5.md`.
+> `docs/evidencia/Informe_de_Ejecucion_del_Sprint_5.md`.
 | `POST /api/intranet/documentos/upload` | Subida al bucket privado + registro atómico |
 | `GET /api/intranet/documentos/[id]/url` | Enlace firmado de descarga (1 hora) |
 
@@ -111,7 +113,7 @@ Rutas de Sprint 8 (firma, pagarés y soporte):
 > gestor documental. Verificada en local y **aplicada en el VPS** (pgTAP S4 10/10).
 > El bucket privado `orion-documents` ya fue creado vía Storage API (subida,
 > descarga con enlace firmado y limpieza probados). Detalle en
-> `docs/S4_Despliegue_VPS.md` y `../_Documentos_Sistema/Informe_de_Ejecucion_del_Sprint_4.md`.
+> `docs/S4_Despliegue_VPS.md` y `docs/evidencia/Informe_de_Ejecucion_del_Sprint_4.md`.
 
 ## 3. Despliegue en el VPS (Hostinger)
 
@@ -290,7 +292,7 @@ Cerrado del Sprint 3: correo de confirmación verificado con envío real,
 indexación pública activa y Next.js publicado. CRM (INT-02) sigue pendiente de
 credenciales externas (`CRM_API_URL` / `CRM_API_TOKEN`).
 
-Cierre documental: `../_Documentos_Sistema/Informe_de_Ejecucion_del_Sprint_3_v1_2.pdf`
+Cierre documental: `docs/evidencia/Informe_de_Ejecucion_del_Sprint_3_v1_2.pdf`
 y su versión editable `Informe_de_Ejecucion_del_Sprint_3.md`. Los generadores
 reproducibles son `generate_informe_sprint3.py` (v1.0),
 `generate_informe_sprint3_v1_1.py` (v1.1) y `generate_informe_sprint3_v1_2.py`

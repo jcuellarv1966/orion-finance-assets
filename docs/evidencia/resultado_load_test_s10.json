@@ -1,0 +1,16 @@
+{
+  "sprint": "S10",
+  "fecha": "2026-11-26",
+  "fuente": "scripts/s10_load_test.mjs",
+  "objetivo": "servidor local (npm start), no produccion",
+  "clientes": 83,
+  "concurrencia": 26,
+  "rutas": 6,
+  "limite_ms": 3000,
+  "errores": 0,
+  "p50_ms": 235,
+  "p95_ms": 973,
+  "max_ms": 1056,
+  "resultado": "OK",
+  "nota": "Los reportes autenticados requieren sesion real; se midio la guarda /extranet/estados junto con rutas publicas y /api/health."
+}

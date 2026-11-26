@@ -3,7 +3,7 @@
 **Fecha:** 25 de noviembre de 2026
 **Cambio a aplicar:** migración `0020_s5_dj_vigencia.sql` + pgTAP S5 ampliado (10 pruebas)
 **Artefacto:** `scripts/auditoria_s0_s8_full.sql` (migración + pgTAP en un solo archivo, sin datos residuales)
-**Estado:** aplicado y verificado en Postgres local y en el **VPS el 25/11/2026** (pgTAP 10/10, trigger activo, 0 filas de prueba; health `S8`, `/` 200, `/intranet` 303). Registro de evidencia en `../_Documentos_Sistema/Acta_de_Cierre_MVP_S0_S8.md` §6.
+**Estado:** aplicado y verificado en Postgres local y en el **VPS el 25/11/2026** (pgTAP 10/10, trigger activo, 0 filas de prueba; health `S8`, `/` 200, `/intranet` 303). Registro de evidencia en `evidencia/Acta_de_Cierre_MVP_S0_S8.md` §6.
 
 ## 1. Requisito de acceso
 

@@ -66,20 +66,24 @@ Los valores se leen directamente de `app/globals.css` en la prueba; los colores 
 
 - [x] **1.3.1 Info and Relationships (A)**: `<label>` en todos los formularios, `<caption>` + `scope="col"` en las 16 declaraciones de tabla (17 tablas en runtime), jerarquía `h1 → h2` sin saltos.
 - [x] **1.4.3 Contrast (Minimum) (AA)**: 12 pares de texto normal ≥4.5:1 y 2 pares de texto grande ≥3:1, calculados desde los tokens reales.
+- [x] **1.4.10 Reflow / 1.4.4 Resize Text (AA)**: viewport `width=device-width, initialScale=1`, sin `user-scalable=no` ni `maximum-scale`.
+- [x] **1.4.12 Text Spacing / Motion (AAA → buen práctica)**: regla `@media (prefers-reduced-motion: reduce)` que desactiva animaciones y `scroll-behavior: smooth`.
 - [x] **1.4.11 Non-text Contrast (AA)**: bordes de campos y anillo de foco ≥3:1.
 - [x] **2.4.1 Bypass Blocks (A)**: skip link presente y apuntando a los tres layouts.
 - [x] **2.4.7 Focus Visible (AA)**: `:focus-visible` global con anillo cobalto; ausencia de `outline-none` verificada en todos los TSX.
+- [x] **2.5.8 Target Size (Minimum) (AA)**: `min-width`/`min-height: 24px` en botones, `[role=button]` y campos de formulario (excepción de enlaces en texto).
 - [x] **3.1.1 Language of Page (A)**: `lang="es"` en el layout raíz.
 - [x] **3.3.1 Error Identification / 4.1.3 Status Messages (A/AA)**: `role="alert"`, `role="status"` y `aria-live="polite"` en mensajes de estado y error.
 - [x] **4.1.2 Name, Role, Value (A)**: `aria-label` en checkboxes GAFI/OFAC, `aria-pressed` en filtros, `aria-live` en formularios, `role="group"` en el filtro de la biblioteca.
+
+Las verificaciones estáticas adicionales viven en `tests/s10/accesibilidad/wcag2.test.ts` (5 pruebas) y se ejecutan con `npm test`.
 
 ### Pendiente de validación manual con navegador
 
 - [ ] Ejecutar **axe DevTools/Lighthouse** en cada ruta (público, login, MFA, intranet y extranet), incluyendo estados vacíos y de error. No se añadió `@axe-core/playwright` ni un DOM de prueba para no introducir dependencias.
 - [ ] Recorrido solo con teclado: orden de tabulación, que el skip link aparezca al enfocarlo y que ningún control quede inalcanzable (SC 2.1.1).
 - [ ] **2.4.11 Focus Not Obscured (Minimum)**: comprobar que el anillo no quede tapado por cabeceras o contenedores con `overflow-x-auto`.
-- [ ] **2.5.8 Target Size (Minimum)**: medir los botones compactos de las tablas (`py-1`, `text-xs`) en dispositivo táctil.
-- [ ] Zoom al 200 % y 400 % (SC 1.4.4, 1.4.10) y modo de alto contraste/forced-colors del sistema.
+- [ ] Comprobación visual del zoom al 200 % y 400 % y del modo forced-colors (el bloqueo de zoom ya está descartado por código).
 - [ ] Lectores de pantalla (VoiceOver/NVDA): anuncio de `caption` de tablas, mensajes `aria-live` y etiquetas de los campos de carga de archivos.
 - [ ] `prefers-reduced-motion`: `html { scroll-behavior: smooth; }` sigue activo sin consulta de movimiento reducido (SC 2.3.3 es AAA, pero conviene revisarlo).
 - [ ] Revisar el foco en el botón primario cobalto: el anillo se dibuja con offset sobre la tarjeta blanca; verificar visualmente que no se confunde con el borde del botón.

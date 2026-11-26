@@ -1,7 +1,7 @@
 # ORIÓN · Tutorial interactivo del Sprint 10
 
-**Archivo:** `_Documentos_Sistema/Tutorial_ORION_S10_Interactivo.html`
-**Video asociado:** `_Documentos_Sistema/Tutorial_ORION_Narrado_Monica_S10.mp4`
+**Archivo:** `evidencia/Tutorial_ORION_S10_Interactivo.html`
+**Video asociado:** `evidencia/Tutorial_ORION_Narrado_Monica_S10.mp4`
 **Fecha:** 26 de noviembre de 2026
 
 El archivo HTML es **autónomo**: no requiere servidor ni dependencias externas. Se abre directamente en un navegador y reproduce el video narrado de 22 capítulos con elementos interactivos y animaciones.

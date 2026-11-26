@@ -3,8 +3,9 @@
 Sprint 10 — calidad y seguridad. Alcance: **solo** Gherkin y pruebas E2E/integración.
 Fuente de los escenarios: los casos de uso UC-01…UC-12 documentados en
 `../_Documentos_Sistema/` (casos principales y alternos más relevantes, redacción en
-español). No se conserva un archivo intermedio `uc_gherkin.txt`: los escenarios
-viven directamente en los `*.feature` de este directorio.
+español), con copias de los informes de ejecución en `evidencia/`. No se conserva
+un archivo intermedio `uc_gherkin.txt`: los escenarios viven directamente en los
+`*.feature` de este directorio.
 
 No se añadieron dependencias. El runner usa únicamente TypeScript + Vitest (ya instalados).
 

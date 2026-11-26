@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ORIÓN · Tutorial interactivo Sprint 10</title>
+<style>
+  :root{
+    --navy:#0b1f3a; --navy-2:#11294a; --cobalt:#0047ab; --cobalt-2:#1a6fe0;
+    --celeste:#78c8ff; --hielo:#eef1f5; --blanco:#fff; --texto:#1b2b42;
+    --muted:#52647d; --borde:#c7d3e2; --ok:#0d7a4f; --error:#b3261e;
+    --radio:18px; --sombra:0 18px 45px rgba(11,31,58,.18);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--hielo);color:var(--texto);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}
+  a{color:var(--cobalt)}
+  :focus-visible{outline:3px solid var(--celeste);outline-offset:3px;border-radius:6px}
+  .saltar{position:absolute;left:-9999px;top:0;background:var(--cobalt);color:#fff;padding:.7rem 1rem;z-index:50}
+  .saltar:focus{left:1rem;top:1rem}
+  header{background:linear-gradient(135deg,var(--navy),var(--cobalt));color:#fff;padding:1.6rem clamp(1rem,4vw,3rem)}
+  .cabecera{max-width:1320px;margin:0 auto;display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between}
+  .marca{font-weight:800;letter-spacing:.14em;font-size:1.35rem}
+  .marca span{font-weight:400;opacity:.8;font-size:.85rem;letter-spacing:.02em;margin-left:.6rem}
+  .etiqueta{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);
+    padding:.35rem .8rem;border-radius:999px;font-size:.8rem;font-weight:700}
+  h1{font-size:clamp(1.6rem,3vw,2.4rem);margin:.6rem 0 .2rem;max-width:1320px;margin-inline:auto;padding-inline:clamp(1rem,4vw,3rem)}
+  .bajada{max-width:1320px;margin:.2rem auto 1.4rem;color:#dbe8f7;padding-inline:clamp(1rem,4vw,3rem)}
+  main{max-width:1320px;margin:0 auto;padding:1.6rem clamp(1rem,4vw,3rem) 3rem}
+  .rejilla{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,1fr);gap:1.4rem;align-items:start}
+  @media (max-width:980px){.rejilla{grid-template-columns:1fr}}
+  .tarjeta{background:#fff;border:1px solid var(--borde);border-radius:var(--radio);box-shadow:var(--sombra);padding:1rem}
+  .escena{position:relative;overflow:hidden;border-radius:14px;background:#000}
+  video{width:100%;display:block;aspect-ratio:16/9;background:#000}
+  .escena::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(115deg,transparent 40%,rgba(120,200,255,.09) 50%,transparent 60%);
+    background-size:250% 100%;animation:brillo 7s linear infinite}
+  @keyframes brillo{0%{background-position:150% 0}100%{background-position:-100% 0}}
+  .barra{height:9px;background:#dbe4f0;border-radius:99px;margin:.9rem 0 .4rem;overflow:hidden}
+  .barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cobalt),var(--celeste));
+    border-radius:99px;transition:width .25s linear}
+  .controles{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.7rem}
+  button{font:inherit;cursor:pointer}
+  .btn{background:var(--cobalt);color:#fff;border:0;border-radius:10px;padding:.6rem .95rem;font-weight:700;transition:transform .15s,background .15s}
+  .btn:hover{background:var(--cobalt-2);transform:translateY(-2px)}
+  .btn.secundario{background:#e8eef7;color:var(--navy);border:1px solid var(--borde)}
+  .btn.secundario:hover{background:#d8e5f6}
+  .tiempo{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.9rem;margin-left:auto;align-self:center}
+  h2{font-size:1.15rem;margin:0 0 .7rem;color:var(--navy)}
+  h3{font-size:1rem;margin:0 0 .5rem}
+  .capitulos{list-style:none;margin:0;padding:0;max-height:410px;overflow:auto}
+  .capitulos li+li{margin-top:.35rem}
+  .capitulo{width:100%;text-align:left;background:#f7f9fc;border:1px solid var(--borde);border-left:4px solid transparent;
+    border-radius:10px;padding:.5rem .7rem;display:flex;gap:.7rem;align-items:center;transition:.18s}
+  .capitulo:hover{background:#eef4fc;transform:translateX(3px)}
+  .capitulo.activo{background:#e6f0ff;border-left-color:var(--cobalt);font-weight:700}
+  .capitulo .n{font-variant-numeric:tabular-nums;background:var(--navy);color:#fff;border-radius:7px;
+    min-width:2rem;text-align:center;padding:.15rem .3rem;font-size:.8rem}
+  .capitulo .t{flex:1;font-size:.9rem}
+  .capitulo .s{color:var(--muted);font-size:.78rem;font-variant-numeric:tabular-nums}
+  .capitulo.s10 .t::after{content:" S10";color:var(--cobalt);font-size:.7rem;font-weight:800}
+  .metricas{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem;margin-top:.7rem}
+  @media (max-width:520px){.metricas{grid-template-columns:repeat(2,1fr)}}
+  .metrica{background:linear-gradient(150deg,var(--navy-2),var(--cobalt));color:#fff;border-radius:12px;
+    padding:.7rem .6rem;text-align:center;opacity:0;transform:translateY(14px);animation:entrar .55s forwards;
+    animation-delay:calc(var(--i) * 90ms)}
+  @keyframes entrar{to{opacity:1;transform:none}}
+  .metrica strong{display:block;font-size:1.5rem;line-height:1.1;font-variant-numeric:tabular-nums}
+  .metrica small{display:block;font-size:.68rem;opacity:.86;margin-top:.2rem}
+  .pulso{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--celeste);margin-right:.35rem;animation:latido 1.6s ease-in-out infinite}
+  @keyframes latido{50%{transform:scale(1.6);opacity:.5}}
+  .flujo{display:flex;align-items:center;gap:.25rem;flex-wrap:wrap;margin:.4rem 0 .8rem}
+  .nodo{background:#e8eef7;border:1px solid var(--borde);border-radius:99px;padding:.3rem .55rem;font-size:.75rem;
+    color:var(--muted);transition:.3s}
+  .nodo.activo{background:var(--cobalt);color:#fff;border-color:var(--cobalt);box-shadow:0 0 0 4px rgba(0,71,171,.15)}
+  .flecha{color:var(--cobalt);animation:mover 1.8s ease-in-out infinite}
+  @keyframes mover{50%{transform:translateX(4px)}}
+  details{margin-top:.6rem;border-top:1px solid var(--borde);padding-top:.6rem}
+  summary{cursor:pointer;font-weight:700;color:var(--navy)}
+  .transcripcion{margin:0;padding-left:1.1rem;font-size:.86rem;color:var(--muted)}
+  .transcripcion li{margin:.25rem 0}
+  .quiz{margin-top:1.2rem}
+  .pregunta{font-weight:700;margin:.4rem 0 .6rem}
+  .opciones{display:grid;gap:.4rem}
+  .opcion{text-align:left;background:#f7f9fc;border:1px solid var(--borde);border-radius:9px;padding:.5rem .7rem}
+  .opcion:hover{background:#eef4fc}
+  .opcion.correcta{background:#e4f6ec;border-color:var(--ok);color:#075c3a}
+  .opcion.errada{background:#fdecea;border-color:var(--error);color:#8b1a14}
+  .feedback{min-height:1.5rem;margin:.5rem 0;font-weight:600}
+  .pie{max-width:1320px;margin:0 auto;padding:0 clamp(1rem,4vw,3rem) 2rem;color:var(--muted);font-size:.85rem}
+  .pie a{margin-right:1rem}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    .metrica{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+<a class="saltar" href="#principal">Saltar al contenido principal</a>
+<header>
+  <div class="cabecera">
+    <div><div class="marca">ORIÓN <span>Gestión de Inversiones y Patrimonio</span></div>
+      <h1>Tutorial interactivo · Sprint 10</h1>
+      <p class="bajada">Calidad y seguridad: ve el recorrido, salta a cualquier capítulo y comprueba lo aprendido.</p>
+    </div>
+    <span class="etiqueta"><span class="pulso"></span>SPRINT 10 · v13</span>
+  </div>
+</header>
+
+<main id="principal">
+  <div class="rejilla">
+    <section class="tarjeta" aria-labelledby="titulo-video">
+      <h2 id="titulo-video"><span class="pulso"></span>Video tutorial narrado (22 capítulos, 4:05)</h2>
+      <div class="escena" id="escena">
+        <video id="video" src="Tutorial_ORION_Narrado_Monica_S10.mp4"
+               poster="Tutorial_ORION_S10_poster.png" controls playsinline preload="metadata"></video>
+      </div>
+      <div class="barra" aria-hidden="true"><i id="progreso"></i></div>
+      <div class="controles">
+        <button class="btn" id="irS10" type="button">Ver bloque S10 (desde 2:52)</button>
+        <button class="btn secundario" id="reiniciar" type="button">Reiniciar</button>
+        <button class="btn secundario" id="pantalla" type="button">Pantalla completa</button>
+        <span class="tiempo" id="tiempo">0:00 / 4:05</span>
+      </div>
+
+      <h2 style="margin-top:1.2rem">Recorrido animado del Sprint 10</h2>
+      <div class="flujo" id="flujo" aria-label="Fases del Sprint 10">
+        <span class="nodo" data-paso="0">Seguridad</span><span class="flecha">➜</span>
+        <span class="nodo" data-paso="1">RLS</span><span class="flecha">➜</span>
+        <span class="nodo" data-paso="2">Gherkin</span><span class="flecha">➜</span>
+        <span class="nodo" data-paso="3">Accesibilidad</span><span class="flecha">➜</span>
+        <span class="nodo" data-paso="4">Carga</span><span class="flecha">➜</span>
+        <span class="nodo" data-paso="5">Entrega v13</span>
+      </div>
+
+      <div class="metricas" aria-label="Métricas verificadas del Sprint 10">
+        <div class="metrica" style="--i:0"><strong data-valor="169">0</strong><small>pruebas en verde</small></div>
+        <div class="metrica" style="--i:1"><strong data-valor="111">0</strong><small>pgTAP en el VPS</small></div>
+        <div class="metrica" style="--i:2"><strong data-valor="24">0</strong><small>pruebas WCAG 2.2</small></div>
+        <div class="metrica" style="--i:3"><strong data-valor="20" data-sufijo="/20">0</strong><small>tablas con RLS</small></div>
+        <div class="metrica" style="--i:4"><strong data-valor="973">0</strong><small>ms p95 de carga</small></div>
+        <div class="metrica" style="--i:5"><strong data-valor="12">0</strong><small>features Gherkin</small></div>
+      </div>
+
+      <details>
+        <summary>Transcripción de los 22 capítulos</summary>
+        <ol class="transcripcion" id="transcripcion"></ol>
+      </details>
+    </section>
+
+    <aside>
+      <section class="tarjeta" aria-labelledby="titulo-capitulos">
+        <h2 id="titulo-capitulos">Capítulos</h2>
+        <ol class="capitulos" id="capitulos"></ol>
+      </section>
+
+      <section class="tarjeta quiz" aria-labelledby="titulo-quiz">
+        <h2 id="titulo-quiz">Comprueba lo aprendido</h2>
+        <p class="pregunta" id="pregunta"></p>
+        <div class="opciones" id="opciones"></div>
+        <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+        <button class="btn secundario" id="nuevoQuiz" type="button">Reiniciar cuestionario</button>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<div class="pie">
+  <a href="Informe_de_Ejecucion_del_Sprint_10.md">Informe de ejecución S10</a>
+  <a href="../_Aplicacion_ORION/docs/S10_Seguridad_OWASP.md">Revisión OWASP</a>
+  <a href="../_Aplicacion_ORION/docs/S10_Accesibilidad.md">Accesibilidad</a>
+  <a href="../_Aplicacion_ORION/docs/S10_Gherkin_E2E.md">Gherkin y E2E</a>
+</div>
+
+<script>
+const capitulos = [
+  {t:0.0,title:'1 · Bienvenida a ORIÓN',d:'Portada pública: institución, educación, legal y seminarios.'},
+  {t:13.0,title:'2 · Información institucional',d:'Contenido aprobado por la institución.'},
+  {t:22.4,title:'3 · Biblioteca educativa',d:'Material revisado por Cumplimiento, sin recomendaciones de inversión.'},
+  {t:31.9,title:'4 · Registro a seminarios',d:'Nombre, correo y consentimiento; cupo o lista de espera.'},
+  {t:41.9,title:'5 · Aviso legal',d:'Aviso, privacidad y reclamaciones.'},
+  {t:50.8,title:'6 · Acceso seguro',d:'Google OAuth con PKCE y verificación en servidor.'},
+  {t:61.8,title:'7 · Panel de intranet',d:'Clientes, AUM, TWR y expedientes pendientes.'},
+  {t:72.3,title:'8 · KYC y cumplimiento',d:'GAFI/OFAC, DJ vigente y aprobador distinto.'},
+  {t:83.0,title:'9 · Operaciones y conciliación',d:'CSV idempotente y conciliación diaria.'},
+  {t:94.5,title:'10 · Gestor documental',d:'Versiones, aprobación y enlaces firmados.'},
+  {t:104.8,title:'11 · Tesorería',d:'Vencimientos a 15 días y retención PDT 0617.'},
+  {t:115.6,title:'12 · Extranet del cliente',d:'Autoservicio con RLS por cliente y MFA.'},
+  {t:125.6,title:'13 · Mi cartera',d:'AUM, TWR compuesto y distribución por instrumento.'},
+  {t:134.7,title:'14 · Estados de cuenta',d:'PDF aprobado con marca de agua y auditoría.'},
+  {t:142.7,title:'15 · Documentos del cliente',d:'Enlaces temporales sin URLs públicas.'},
+  {t:151.9,title:'16 · Mis pagarés',d:'Interés, retención y sin botón de pago.'},
+  {t:163.6,title:'17 · Firma de mandato',d:'Firma digital con segundo factor y auditoría.'},
+  {t:172.2,title:'18 · Seguridad reforzada',d:'OWASP 2025, CSP, Permissions-Policy y RLS en 20/20 tablas.'},
+  {t:188.1,title:'19 · Accesibilidad',d:'WCAG 2.2: contraste, foco, skip link y 24 pruebas.'},
+  {t:202.9,title:'20 · Calidad automatizada',d:'12 features, 41 escenarios, 10 pruebas E2E y reglas al 100%.'},
+  {t:215.8,title:'21 · Rendimiento y entrega',d:'p95 973 ms, 0 errores e imagen orion-web:v13.'},
+  {t:229.0,title:'22 · Cierre',d:'Soporte y siguiente paso: Sprint 11.'}
+];
+
+const video = document.getElementById('video');
+const progreso = document.getElementById('progreso');
+const tiempo = document.getElementById('tiempo');
+const lista = document.getElementById('capitulos');
+const transcripcion = document.getElementById('transcripcion');
+const nodos = [...document.querySelectorAll('.nodo')];
+const fmt = s => `${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+
+capitulos.forEach((c,i) => {
+  const li = document.createElement('li');
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'capitulo' + (i >= 17 && i <= 20 ? ' s10' : '');
+  b.setAttribute('aria-label', `Ir al capítulo ${c.title} en ${fmt(c.t)}`);
+  b.innerHTML = `<span class="n">${i+1}</span><span class="t"></span><span class="s">${fmt(c.t)}</span>`;
+  b.querySelector('.t').textContent = c.title.replace(/^\d+ · /,'');
+  b.addEventListener('click', () => { video.currentTime = c.t; video.play().catch(()=>{}); });
+  li.appendChild(b); lista.appendChild(li);
+  const op = document.createElement('li');
+  op.textContent = `${fmt(c.t)} · ${c.title}. ${c.d}`;
+  transcripcion.appendChild(op);
+});
+
+const botones = [...lista.querySelectorAll('.capitulo')];
+video.addEventListener('timeupdate', () => {
+  const t = video.currentTime || 0;
+  progreso.style.width = `${Math.min(100, t / 245.26 * 100)}%`;
+  tiempo.textContent = `${fmt(t)} / 4:05`;
+  let activo = 0;
+  capitulos.forEach((c,i) => { if (t >= c.t) activo = i; });
+  botones.forEach((b,i) => {
+    b.classList.toggle('activo', i === activo);
+    if (i === activo) b.setAttribute('aria-current','true'); else b.removeAttribute('aria-current');
+  });
+  const fase = t < 172.2 ? -1 : t < 188.1 ? 0 : t < 202.9 ? 1 : t < 215.8 ? 2 : t < 229 ? 3 : 4;
+  nodos.forEach((n,i) => n.classList.toggle('activo', i === fase || (fase === 4 && i === 5)));
+});
+
+document.getElementById('irS10').addEventListener('click', () => {
+  video.currentTime = 172.2; video.play().catch(()=>{});
+});
+document.getElementById('reiniciar').addEventListener('click', () => {
+  video.pause(); video.currentTime = 0;
+});
+document.getElementById('pantalla').addEventListener('click', () => {
+  const e = document.getElementById('escena');
+  if (document.fullscreenElement) document.exitFullscreen(); else e.requestFullscreen?.();
+});
+
+const observador = new IntersectionObserver(entradas => {
+  entradas.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target, destino = Number(el.dataset.valor), sufijo = el.dataset.sufijo || '';
+    const inicio = performance.now();
+    const paso = ahora => {
+      const k = Math.min(1, (ahora - inicio) / 1100);
+      el.textContent = Math.round(destino * (1 - Math.pow(1 - k, 3))) + sufijo;
+      if (k < 1) requestAnimationFrame(paso);
+    };
+    requestAnimationFrame(paso); observador.unobserve(el);
+  });
+}, {threshold:.5});
+document.querySelectorAll('[data-valor]').forEach(el => observador.observe(el));
+
+const preguntas = [
+  {q:'¿Cuántas tablas tienen RLS activo según la revisión de S10?', o:['10 de 20','20 de 20','Solo 5 vistas'], c:1},
+  {q:'¿Cuál fue la latencia p95 de la prueba de carga?', o:['973 ms','3 000 ms','105 ms'], c:0},
+  {q:'¿Cuántos escenarios Gherkin se ejecutaron?', o:['41','35','6'], c:1},
+  {q:'¿Qué cabecera se añadió para limitar cámaras, micrófonos y pagos?', o:['HSTS','Permissions-Policy','Referrer-Policy'], c:1}
+];
+let indice = 0, aciertos = 0;
+const pregunta = document.getElementById('pregunta');
+const opciones = document.getElementById('opciones');
+const feedback = document.getElementById('feedback');
+function pintarPregunta(){
+  if (indice >= preguntas.length){
+    pregunta.textContent = `Resultado: ${aciertos} de ${preguntas.length} aciertos`;
+    opciones.innerHTML = ''; feedback.textContent = 'Pulsa «Reiniciar cuestionario» para volver a intentarlo.';
+    return;
+  }
+  const p = preguntas[indice];
+  pregunta.textContent = `${indice+1}. ${p.q}`;
+  opciones.innerHTML = '';
+  p.o.forEach((texto,i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'opcion'; b.textContent = texto;
+    b.addEventListener('click', () => {
+      [...opciones.children].forEach((x,j) => {
+        x.classList.toggle('correcta', j === p.c);
+        x.disabled = true;
+        if (j === i && i !== p.c) x.classList.add('errada');
+      });
+      if (i === p.c) aciertos++;
+      feedback.textContent = i === p.c ? 'Correcto.' : `Correcto: ${p.o[p.c]}.`;
+      indice++;
+      setTimeout(pintarPregunta, 1300);
+    });
+    opciones.appendChild(b);
+  });
+}
+document.getElementById('nuevoQuiz').addEventListener('click', () => {
+  indice = 0; aciertos = 0; feedback.textContent = ''; pintarPregunta();
+});
+pintarPregunta();
+</script>
+</body>
+</html>

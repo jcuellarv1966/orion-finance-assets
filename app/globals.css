@@ -29,6 +29,35 @@
   }
 }
 
+/* SC 2.5.8 · Objetivos interactivos de al menos 24×24 px (los enlaces dentro
+ * de texto quedan exentos según la excepción del criterio). */
+button,
+[role="button"] {
+  min-width: 24px;
+  min-height: 24px;
+}
+
+form input:not([type="hidden"]),
+form select,
+form textarea {
+  min-height: 24px;
+}
+
+/* SC 1.4.12 · El usuario puede desactivar animaciones y transiciones. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 /* SC 1.4.11 · Fuera de capas para prevalecer sobre las utilidades de Tailwind:
  * el borde que delimita un campo debe alcanzar 3:1 sobre su fondo. */
 form input:not([type="checkbox"]):not([type="file"]),
