@@ -51,6 +51,30 @@ Solución aplicada:
    instancias. Verificado: `secure=true`, `crypto.subtle=true` y sin alertas al
    pulsar «Ingresar con Google» en los tres dominios.
 
+### Incidente resuelto: el login volvía al gateway de Supabase
+
+Después de autenticarse con Google, el navegador caía en el dominio de Supabase
+(gateway/base de datos) en lugar del frontend. Causa: `GOTRUE_URI_ALLOW_LIST`
+solo incluía `https://orionfinanceassets-supabase-...sslip.io/**` y
+`http://localhost:3000/**`, por lo que GoTrue rechazaba el `redirect_to` del
+frontend y usaba `GOTRUE_SITE_URL`.
+
+Corrección aplicada en el compose del stack Supabase del VPS:
+
+```
+GOTRUE_URI_ALLOW_LIST:
+  https://orionfinanceassets-supabase-0db515-62-72-8-25.sslip.io/**,
+  http://localhost:3000/**,
+  https://orion-web-0db515-62-72-8-25.sslip.io/**,
+  https://orion-frontend-0db515-62-72-8-25.sslip.io/**
+```
+
+Tras recrear el contenedor `auth`, la llamada a
+`/auth/v1/authorize?provider=google&redirect_to=<frontend>/auth/callback`
+devuelve **302 a Google** con el `redirect_to` del frontend preservado, en lugar
+de rechazarlo. Este valor también quedó documentado en `.env.example`
+(`ADDITIONAL_REDIRECT_URLS`).
+
 ## Notas operativas
 
 - Para actualizar el frontend: construir la nueva imagen en el VPS, hacer
