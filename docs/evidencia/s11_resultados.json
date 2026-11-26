@@ -22,13 +22,15 @@
       "avisos_no_fatales": ["vault.secrets", "log_min_messages"]
     },
     "S11-03": {
-      "estado": "parcial",
+      "estado": "casi completado",
       "lighthouse": "docs/evidencia/lighthouse_accesibilidad_s11.json",
-      "pendiente": ["recorrido solo teclado", "foco no obscurecido", "zoom visual 200/400%", "VoiceOver/NVDA", "forced-colors"]
+      "playwright_chrome_axe": "docs/evidencia/s11_accesibilidad_manual.json",
+      "verificado": ["axe WCAG2.0/2.1/2.2 en 3 rutas", "recorrido Tab con foco visible y sin obscurecimiento", "reflow 640/320/256 px", "forced-colors activo sin violaciones"],
+      "pendiente": ["VoiceOver/NVDA: escucha real de caption, aria-live y etiquetas"]
     },
     "S11-04": {
       "estado": "diferido",
-      "motivo": "credenciales CRM/SAB/ERP/SUNAT y Google OAuth/TOTP no proporcionadas",
+      "motivo": "CRM_API_URL y CRM_API_TOKEN vacíos en el VPS; SAB/ERP/SUNAT ausentes; Google OAuth sí habilitado; 1 factor TOTP verified",
       "tests_omitidos": 6
     },
     "S11-05": {
@@ -45,7 +47,8 @@
       "estado": "parcial",
       "variables": {"GOTRUE_MFA_TOTP_ENROLL_ENABLED": "true", "GOTRUE_MFA_TOTP_VERIFY_ENABLED": "true"},
       "contenedor": "orionfinanceassets-supabase-zvjo8o-auth-1 (healthy)",
-      "pendiente": "borrar cuenta antigua y enrolar nuevo TOTP con el usuario real"
+      "factores_en_bd": {"totp_verificados": 1, "usuarios": 1},
+      "pendiente": "confirmar con el usuario si el factor actual corresponde a su app autenticadora; de lo contrario borrarlo y enrolar uno nuevo"
     },
     "S11-08": {"estado": "no solicitado"}
   },

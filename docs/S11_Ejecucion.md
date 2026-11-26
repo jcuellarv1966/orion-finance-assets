@@ -8,11 +8,11 @@
 |---|---|---|
 | S11-01 | Logging y alertas centralizados | **Completado** |
 | S11-02 | Backups cifrados y prueba de restauración | **Completado** |
-| S11-03 | Validación manual de accesibilidad | **Parcial** (Lighthouse 100/100 en 3 rutas; 5 ítems manuales siguen) |
-| S11-04 | Credenciales externas y 6 escenarios Gherkin | **Diferido** (sin credenciales CRM/SAB/ERP/SUNAT/OAuth/TOTP) |
+| S11-03 | Validación de accesibilidad | **Casi completado** (Lighthouse 100/100 + axe/teclado/reflow/forced-colors en 3 rutas; falta solo VoiceOver/NVDA) |
+| S11-04 | Credenciales externas y 6 escenarios Gherkin | **Diferido** (CRM_API_URL/TOKEN vacíos; SAB/ERP/SUNAT ausentes; OAuth sí, 1 TOTP verified) |
 | S11-05 | Tabla de control de migraciones | **Completado** |
 | S11-06 | Gobernanza de seguridad | **Borradores** en `docs/gobernanza/`, pendientes de aprobación |
-| S11-07 | Variables MFA y re-enrol TOTP | **Parcial** (variables fijadas; re-enrol requiere usuario real) |
+| S11-07 | Variables MFA y re-enrol TOTP | **Parcial** (variables fijadas; existe 1 factor TOTP verificado; falta confirmación del usuario) |
 | S11-08 | Cobertura de ramas `lib/domain` | No solicitada por QA |
 
 Evidencia machine-readable: `docs/evidencia/s11_resultados.json`.
@@ -45,7 +45,16 @@ Lighthouse 12 (solo categoría *accessibility*, 27/11/2026) sobre producción:
 | `/login` | 100 | 0 |
 | `/institucional` | 100 | 0 |
 
-Detalle: `docs/evidencia/lighthouse_accesibilidad_s11.json`. Siguen pendientes el recorrido con teclado, foco no obscurecido, zoom visual 200/400 %, lectores de pantalla y `forced-colors` (requieren sesión interactiva).
+Detalle: `docs/evidencia/lighthouse_accesibilidad_s11.json`.
+
+Se añadió `scripts/s11_accesibilidad_manual.mjs` (Playwright con Chrome real + axe-core). Resultado en `docs/evidencia/s11_accesibilidad_manual.json`, en las 3 rutas:
+
+- axe WCAG 2.0/2.1/2.2: **0 violaciones**.
+- Recorrido con `Tab`: 11–12 elementos, **0 sin contorno**, **0 obscurecidos**, skip link activo en el primer Tab.
+- Reflow sin desplazamiento horizontal a 640, 320 y 256 px (aproximación de zoom 200/400 %).
+- `forced-colors: active`: **0 violaciones** y 0 errores JS.
+
+Sigue pendiente únicamente la escucha real con lector de pantalla (VoiceOver/NVDA) de `caption`, `aria-live` y etiquetas de carga de archivos.
 
 ## 5. S11-07 · MFA
 

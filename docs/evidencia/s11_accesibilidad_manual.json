@@ -1,0 +1,75 @@
+{
+  "fecha": "2026-11-26T15:50:45.083Z",
+  "herramienta": "Playwright + Chrome + axe-core",
+  "resultados": [
+    {
+      "ruta": "/",
+      "axe": {
+        "violaciones": 0,
+        "ids": []
+      },
+      "teclado": {
+        "elementos": 12,
+        "sinContorno": 0,
+        "obscurados": 0,
+        "skipLinkPrimerTab": true
+      },
+      "reflow": {
+        "256": true,
+        "320": true,
+        "640": true
+      },
+      "forcedColors": {
+        "violaciones": 0,
+        "ids": []
+      },
+      "erroresJs": []
+    },
+    {
+      "ruta": "/login",
+      "axe": {
+        "violaciones": 0,
+        "ids": []
+      },
+      "teclado": {
+        "elementos": 11,
+        "sinContorno": 0,
+        "obscurados": 0,
+        "skipLinkPrimerTab": true
+      },
+      "reflow": {
+        "256": true,
+        "320": true,
+        "640": true
+      },
+      "forcedColors": {
+        "violaciones": 0,
+        "ids": []
+      },
+      "erroresJs": []
+    },
+    {
+      "ruta": "/institucional",
+      "axe": {
+        "violaciones": 0,
+        "ids": []
+      },
+      "teclado": {
+        "elementos": 11,
+        "sinContorno": 0,
+        "obscurados": 0,
+        "skipLinkPrimerTab": true
+      },
+      "reflow": {
+        "256": true,
+        "320": true,
+        "640": true
+      },
+      "forcedColors": {
+        "violaciones": 0,
+        "ids": []
+      },
+      "erroresJs": []
+    }
+  ]
+}
