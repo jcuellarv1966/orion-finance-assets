@@ -11,10 +11,10 @@
 | Servicio | **ORION Web Frontend** (`orion-web-dokploy-130poi`) |
 | applicationId | `7P-KMf_yHoBEi5bVNBHmo` |
 | Proveedor | Docker (imagen local) |
-| Imagen | `localhost:5000/orion-web:v16` |
+| Imagen | `localhost:5000/orion-web:v17` |
 | Contenedor Dokploy | `orion-web-dokploy-130poi.1.*` (Up) |
-| Dominio | `http://orion-frontend-0db515-62-72-8-25.sslip.io` |
-| HTTPS | No (certificado `none`, HTTP en puerto 80 → contenedor 3000) |
+| Dominio | `https://orion-frontend-0db515-62-72-8-25.sslip.io` |
+| HTTPS | **Sí** · Let's Encrypt (válido hasta 24/02/2027); HTTP redirige a HTTPS |
 | Webhook de deploy | `http://62.72.8.25:3000/api/deploy/d4goSN-pU9T2TL9p4IJ2w` |
 
 ## Pasos realizados
@@ -31,9 +31,25 @@
 
 ## Verificación
 
-- `GET http://orion-frontend-0db515-62-72-8-25.sslip.io/` → **200**.
+- `GET https://orion-frontend-0db515-62-72-8-25.sslip.io/` → **200**; HTTP → 301 a HTTPS.
+- `GET https://orion-web-0db515-62-72-8-25.sslip.io/` → **200** (contenedor standalone).
 - `GET /api/health` → `{"status":"ok","service":"orion-plataforma","sprint":"S10","environment":"production"}`.
-- Contenedor Dokploy activo con imagen `localhost:5000/orion-web:v16`.
+- Contenedores Dokploy y standalone activos con imagen `orion-web:v17`.
+
+### Incidente resuelto: PKCE en el login
+
+Al abrir el login por el dominio HTTP de Dokploy, `window.isSecureContext` era
+`false` y `crypto.subtle` no existía, por lo que el botón de Google mostraba el
+mensaje «Abre esta página en http://localhost:3000/login…».
+
+Solución aplicada:
+1. Se habilitó **HTTPS** en el dominio de Dokploy; Traefik emitió certificado de
+   Let's Encrypt y HTTP ahora redirige a HTTPS.
+2. Se actualizó el mensaje de error para indicar correctamente que se requiere
+   **HTTPS o localhost** (`app/(auth)/login/login-form.tsx`).
+3. Se publicó `orion-web:v17` en el registry local y se redeployaron ambas
+   instancias. Verificado: `secure=true`, `crypto.subtle=true` y sin alertas al
+   pulsar «Ingresar con Google» en los tres dominios.
 
 ## Notas operativas
 

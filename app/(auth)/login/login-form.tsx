@@ -37,7 +37,9 @@ export function LoginForm({ next }: Props) {
     // El flujo PKCE calcula el code_challenge con crypto.subtle, disponible
     // solo en contextos seguros. La IP de red del `next dev` no lo es.
     if (!window.isSecureContext || !window.crypto?.subtle) {
-      setError("Abre esta página en http://localhost:3000/login. La IP de red no permite PKCE.");
+      setError(
+        "El acceso con Google requiere un contexto seguro. Abre esta página con HTTPS (o en http://localhost:3000) para continuar.",
+      );
       setCargando(false);
       return;
     }
