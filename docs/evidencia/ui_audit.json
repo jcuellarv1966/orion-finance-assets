@@ -1,0 +1,185 @@
+{
+  "pc": {
+    "inicio": {
+      "scrollW": 1440,
+      "clientW": 1440,
+      "footer": true,
+      "headings": [
+        "ORIÓN · Gestión de Inversiones y Patrimo",
+        "Institucional",
+        "Educación",
+        "Seminarios"
+      ],
+      "textosPequenos": 0,
+      "botonesPequenos": 10,
+      "imagenesSinAlt": 0,
+      "contenedoresScroll": 1
+    },
+    "login": {
+      "scrollW": 1440,
+      "clientW": 1440,
+      "footer": false,
+      "headings": [
+        "Ingresar a ORIÓN"
+      ],
+      "textosPequenos": 4,
+      "botonesPequenos": 1,
+      "imagenesSinAlt": 0,
+      "contenedoresScroll": 1
+    },
+    "institucional": {
+      "scrollW": 1440,
+      "clientW": 1440,
+      "footer": true,
+      "headings": [
+        "Institucional",
+        "Objeto social",
+        "Sede"
+      ],
+      "textosPequenos": 0,
+      "botonesPequenos": 10,
+      "imagenesSinAlt": 0,
+      "contenedoresScroll": 1
+    },
+    "educacion": {
+      "scrollW": 1440,
+      "clientW": 1440,
+      "footer": true,
+      "headings": [
+        "Aprende antes de invertir",
+        "Cómo leer un mercado",
+        "Riesgo y volatilidad",
+        "Fondo de emergencia",
+        "Ahorro programado",
+        "TEA y TCEA",
+        "Pagaré mercantil"
+      ],
+      "textosPequenos": 6,
+      "botonesPequenos": 10,
+      "imagenesSinAlt": 0,
+      "contenedoresScroll": 1
+    }
+  },
+  "tablet": {
+    "inicio": {
+      "scrollW": 820,
+      "clientW": 820,
+      "footer": true,
+      "headings": [
+        "ORIÓN · Gestión de Inversiones y Patrimo",
+        "Institucional",
+        "Educación",
+        "Seminarios"
+      ],
+      "textosPequenos": 0,
+      "botonesPequenos": 10,
+      "imagenesSinAlt": 0,
+      "contenedoresScroll": 1
+    },
+    "login": {
+      "scrollW": 820,
+      "clientW": 820,
+      "footer": false,
+      "headings": [
+        "Ingresar a ORIÓN"
+      ],
+      "textosPequenos": 4,
+      "botonesPequenos": 1,
+      "imagenesSinAlt": 0,
+      "contenedoresScroll": 1
+    },
+    "institucional": {
+      "scrollW": 820,
+      "clientW": 820,
+      "footer": true,
+      "headings": [
+        "Institucional",
+        "Objeto social",
+        "Sede"
+      ],
+      "textosPequenos": 0,
+      "botonesPequenos": 10,
+      "imagenesSinAlt": 0,
+      "contenedoresScroll": 1
+    },
+    "educacion": {
+      "scrollW": 820,
+      "clientW": 820,
+      "footer": true,
+      "headings": [
+        "Aprende antes de invertir",
+        "Cómo leer un mercado",
+        "Riesgo y volatilidad",
+        "Fondo de emergencia",
+        "Ahorro programado",
+        "TEA y TCEA",
+        "Pagaré mercantil"
+      ],
+      "textosPequenos": 6,
+      "botonesPequenos": 10,
+      "imagenesSinAlt": 0,
+      "contenedoresScroll": 1
+    }
+  },
+  "movil": {
+    "inicio": {
+      "scrollW": 390,
+      "clientW": 390,
+      "footer": true,
+      "headings": [
+        "ORIÓN · Gestión de Inversiones y Patrimo",
+        "Institucional",
+        "Educación",
+        "Seminarios"
+      ],
+      "textosPequenos": 0,
+      "botonesPequenos": 10,
+      "imagenesSinAlt": 0,
+      "contenedoresScroll": 1
+    },
+    "login": {
+      "scrollW": 390,
+      "clientW": 390,
+      "footer": false,
+      "headings": [
+        "Ingresar a ORIÓN"
+      ],
+      "textosPequenos": 4,
+      "botonesPequenos": 1,
+      "imagenesSinAlt": 0,
+      "contenedoresScroll": 1
+    },
+    "institucional": {
+      "scrollW": 390,
+      "clientW": 390,
+      "footer": true,
+      "headings": [
+        "Institucional",
+        "Objeto social",
+        "Sede"
+      ],
+      "textosPequenos": 0,
+      "botonesPequenos": 10,
+      "imagenesSinAlt": 0,
+      "contenedoresScroll": 1
+    },
+    "educacion": {
+      "scrollW": 390,
+      "clientW": 390,
+      "footer": true,
+      "headings": [
+        "Aprende antes de invertir",
+        "Cómo leer un mercado",
+        "Riesgo y volatilidad",
+        "Fondo de emergencia",
+        "Ahorro programado",
+        "TEA y TCEA",
+        "Pagaré mercantil"
+      ],
+      "textosPequenos": 6,
+      "botonesPequenos": 10,
+      "imagenesSinAlt": 0,
+      "contenedoresScroll": 1
+    }
+  }
+}
