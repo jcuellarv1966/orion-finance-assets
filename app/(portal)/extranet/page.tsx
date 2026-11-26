@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { FileText, TrendingUp, Wallet } from "lucide-react";
+import { StatCard } from "@/components/ui/StatCard";
 import { getVerifiedClaims } from "@/lib/auth/claims";
 import { formatearMoneda, formatearPorcentaje } from "@/lib/domain/intranet";
 import { createClient } from "@/lib/supabase/server";
@@ -45,17 +47,22 @@ export default async function ExtranetPage() {
       </div>
 
       <div className="grid gap-4 sm:grid-cols-3">
-        {[
-          ["AUM propio", formatearMoneda(aum)],
-          ["Rentabilidad (TWR)", formatearPorcentaje(twr)],
-          ["Estados disponibles", String(estados?.length ?? 0)],
-          ["Documentos", String(documentos?.length ?? 0)],
-        ].slice(0, 3).map(([titulo, detalle]) => (
-          <article key={titulo} className="rounded-xl border border-line bg-white p-5">
-            <h2 className="text-xs font-bold tracking-wide text-orion uppercase">{titulo}</h2>
-            <p className="mt-2 text-2xl font-semibold text-orion-dark">{detalle}</p>
-          </article>
-        ))}
+        <StatCard
+          label="AUM propio"
+          value={formatearMoneda(aum)}
+          icon={<Wallet size={22} strokeWidth={1.75} />}
+        />
+        <StatCard
+          label="Rentabilidad (TWR)"
+          value={formatearPorcentaje(twr)}
+          icon={<TrendingUp size={22} strokeWidth={1.75} />}
+        />
+        <StatCard
+          label="Estados disponibles"
+          value={String(estados?.length ?? 0)}
+          hint={`${documentos?.length ?? 0} documentos a tu disposición`}
+          icon={<FileText size={22} strokeWidth={1.75} />}
+        />
       </div>
 
       {clientes?.length === 0 && (

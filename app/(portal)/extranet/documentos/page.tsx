@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DataTable } from "@/components/ui/DataTable";
 import { etiquetaKind } from "@/lib/domain/documentos";
 import { createClient } from "@/lib/supabase/server";
 import DescargaDocumento from "./descarga-documento";
@@ -30,7 +31,7 @@ export default async function DocumentosClientePage() {
   return (
     <section className="space-y-6">
       <div className="space-y-2">
-        <p className="text-[11px] font-semibold tracking-[0.18em] text-orion uppercase">
+        <p className="text-sm font-semibold tracking-[0.18em] text-orion uppercase">
           WF-21 · Mis documentos
         </p>
         <h1 className="text-3xl font-bold tracking-tight text-orion-dark">Mis documentos</h1>
@@ -47,37 +48,21 @@ export default async function DocumentosClientePage() {
       )}
 
       <div className="overflow-hidden rounded-xl border border-line bg-white">
-        <table className="w-full text-left text-sm">
-            <caption className="sr-only">Documentos disponibles para el cliente</caption>
-          <thead className="bg-surface text-[11px] uppercase tracking-wide text-ink-muted">
-            <tr>
-              <th scope="col" className="px-5 py-3 font-semibold">Tipo</th>
-              <th scope="col" className="px-5 py-3 font-semibold">Ruta</th>
-              <th scope="col" className="px-5 py-3 font-semibold">Versión</th>
-              <th scope="col" className="px-5 py-3 font-semibold">Acción</th>
-            </tr>
-          </thead>
-          <tbody>
-            {documentos.length === 0 ? (
-              <tr>
-                <td colSpan={4} className="px-5 py-8 text-center text-ink-muted">
-                  Sin documentos disponibles para tu cliente.
-                </td>
-              </tr>
-            ) : (
-              documentos.map((documento) => (
-                <tr key={documento.id} className="border-t border-line">
-                  <td className="px-5 py-3">{etiquetaKind(documento.kind)}</td>
-                  <td className="px-5 py-3 font-mono text-xs text-ink-muted">{documento.path}</td>
-                  <td className="px-5 py-3">v{documento.version}</td>
-                  <td className="px-5 py-3">
-                    <DescargaDocumento id={documento.id} />
-                  </td>
-                </tr>
-              ))
-            )}
-          </tbody>
-        </table>
+        <DataTable
+          caption="Documentos disponibles para el cliente"
+          vacio="Sin documentos disponibles para tu cliente."
+          filas={documentos}
+          columnas={[
+            { clave: "tipo", etiqueta: "Tipo", celda: (d) => etiquetaKind(d.kind) },
+            { clave: "ruta", etiqueta: "Ruta", celda: (d) => <span className="font-mono text-xs">{d.path}</span> },
+            { clave: "version", etiqueta: "Versión", celda: (d) => `v${d.version}` },
+            {
+              clave: "accion",
+              etiqueta: "Acción",
+              celda: (d) => <DescargaDocumento id={d.id} />,
+            },
+          ]}
+        />
       </div>
     </section>
   );

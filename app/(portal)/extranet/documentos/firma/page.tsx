@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BotonFirmar } from "@/components/extranet/BotonFirmar";
 import { createClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = { title: "Firmar mandato" };
@@ -41,16 +42,7 @@ function renderFilaMandato(mandato: FilaMandato) {
             Ya firmado
           </span>
         ) : (
-          <button
-            type="button"
-            className="rounded-lg border border-line px-3 py-1 text-xs font-semibold text-orion hover:bg-orion hover:text-white transition-colors"
-            onClick={() => {
-              // En una implementación real, esto abriría un modal de firma digital
-              alert("Funcionalidad de firma digital: se abriría el modal de firma con certificado digital.");
-            }}
-          >
-            Firmar ahora
-          </button>
+          <BotonFirmar tipo={mandato.type} />
         )}
       </td>
     </tr>

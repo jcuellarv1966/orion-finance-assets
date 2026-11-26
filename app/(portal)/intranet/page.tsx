@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { TrendingUp, Users, Wallet } from "lucide-react";
+import { StatCard } from "@/components/ui/StatCard";
 import {
   diasDesde,
   etiquetaKyc,
@@ -80,16 +82,21 @@ export default async function IntranetPage() {
       )}
 
       <div className="grid gap-4 sm:grid-cols-3">
-        {[
-          ["Clientes", String(kpis.clientes)],
-          ["AUM consolidado", formatearMoneda(kpis.aum)],
-          ["TWR medio", formatearPorcentaje(kpis.twr)],
-        ].map(([titulo, detalle]) => (
-          <article key={titulo} className="rounded-xl border border-line bg-white p-5">
-            <h2 className="text-xs font-bold tracking-wide text-orion uppercase">{titulo}</h2>
-            <p className="mt-2 text-2xl font-semibold text-orion-dark">{detalle}</p>
-          </article>
-        ))}
+        <StatCard
+          label="Clientes"
+          value={String(kpis.clientes)}
+          icon={<Users size={22} strokeWidth={1.75} />}
+        />
+        <StatCard
+          label="AUM consolidado"
+          value={formatearMoneda(kpis.aum)}
+          icon={<Wallet size={22} strokeWidth={1.75} />}
+        />
+        <StatCard
+          label="TWR medio"
+          value={formatearPorcentaje(kpis.twr)}
+          icon={<TrendingUp size={22} strokeWidth={1.75} />}
+        />
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">

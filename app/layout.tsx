@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
+import { ToastProvider } from "@/components/ui/ToastProvider";
 import "./globals.css";
 
 /** S12 · Inter autohospedada por next/font; variable consumida en globals.css. */
@@ -38,6 +39,7 @@ export default function RootLayout({
           Saltar al contenido principal
         </a>
         {children}
+        <ToastProvider />
       </body>
     </html>
   );

@@ -2,6 +2,8 @@
 
 import { useRouter } from "next/navigation";
 import { useRef, useState, type FormEvent } from "react";
+import { Button } from "@/components/ui/Button";
+import { Modal } from "@/components/ui/Modal";
 import {
   djVigente,
   etiquetaEstadoKyc,
@@ -33,6 +35,9 @@ export default function GestorKyc({
   const [enviando, setEnviando] = useState<string | null>(null);
   const [listas, setListas] = useState<Record<string, { gafi: boolean; ofac: boolean }>>({});
   const [razones, setRazones] = useState<Record<string, string>>({});
+  const [revision, setRevision] = useState<{ id: string; accion: "approve" | "reject" } | null>(null);
+
+  const expedienteEnRevision = expedientes.find((e) => e.kyc_id === revision?.id);
 
   async function enviar(evento: FormEvent<HTMLFormElement>) {
     evento.preventDefault();
@@ -294,7 +299,7 @@ export default function GestorKyc({
                           <button
                             type="button"
                             disabled={enviando !== null || !marca.gafi || !marca.ofac || !vigente}
-                            onClick={() => void revisar(expediente.kyc_id, "approve")}
+                            onClick={() => setRevision({ id: expediente.kyc_id, accion: "approve" })}
                             className="rounded-lg bg-orion px-3 py-1 text-xs font-semibold text-white disabled:opacity-60"
                           >
                             Aprobar
@@ -302,7 +307,7 @@ export default function GestorKyc({
                           <button
                             type="button"
                             disabled={enviando !== null || !(razones[expediente.kyc_id] ?? "").trim()}
-                            onClick={() => void revisar(expediente.kyc_id, "reject")}
+                            onClick={() => setRevision({ id: expediente.kyc_id, accion: "reject" })}
                             className="rounded-lg border border-line px-3 py-1 text-xs font-semibold text-orion disabled:opacity-60"
                           >
                             Rechazar
@@ -317,6 +322,44 @@ export default function GestorKyc({
           </table>
         </div>
       </div>
+
+      <Modal
+        open={revision !== null}
+        onClose={() => setRevision(null)}
+        title={revision?.accion === "approve" ? "Confirmar aprobación" : "Confirmar rechazo"}
+        footer={
+          <>
+            <Button
+              variant="secondary"
+              onClick={() => setRevision(null)}
+            >
+              Cancelar
+            </Button>
+            <Button
+              variant={revision?.accion === "approve" ? "primary" : "secondary"}
+              disabled={enviando !== null}
+              onClick={() => {
+                if (!revision) return;
+                void revisar(revision.id, revision.accion);
+                setRevision(null);
+              }}
+            >
+              {revision?.accion === "approve" ? "Aprobar KYC" : "Rechazar KYC"}
+            </Button>
+          </>
+        }
+      >
+        <p>
+          Cliente: <strong>{expedienteEnRevision?.code ?? "—"}</strong> ·{" "}
+          {expedienteEnRevision?.legal_name ?? "—"}
+        </p>
+        <p>
+          La operación se registrará en auditoría con tu sesión y segundo factor.
+          {revision?.accion === "reject"
+            ? " El motivo de rechazo quedará asociado al expediente."
+            : " Verifica GAFI/OFAC y la vigencia de la declaración jurada."}
+        </p>
+      </Modal>
     </section>
   );
 }

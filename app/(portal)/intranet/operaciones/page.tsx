@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { AlertTriangle, ClipboardList, TrendingUp, Wallet } from "lucide-react";
+import { StatCard } from "@/components/ui/StatCard";
+import { Tabs } from "@/components/ui/Tabs";
 import { esDiferenciaCritica, formatearMoneda } from "@/lib/domain/intranet";
 import { formatearTwr } from "@/lib/domain/sab";
 import { createClient } from "@/lib/supabase/server";
@@ -120,24 +123,39 @@ export default async function OperacionesPage() {
         </p>
       )}
 
-      <div className="grid gap-4 sm:grid-cols-4">
-        {[
-          ["Órdenes visibles", String(filasOrdenes.length)],
-          ["Posiciones visibles", String(filasPosiciones.length)],
-          ["Diferencias críticas", String(criticas)],
-          ["Bloqueos (últimos)", String(bloqueos)],
-        ].map(([titulo, detalle]) => (
-          <article key={titulo} className="rounded-xl border border-line bg-white p-5">
-            <h2 className="text-xs font-bold tracking-wide text-orion uppercase">{titulo}</h2>
-            <p className="mt-2 text-2xl font-semibold text-orion-dark">{detalle}</p>
-          </article>
-        ))}
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <StatCard
+          label="Órdenes visibles"
+          value={String(filasOrdenes.length)}
+          icon={<ClipboardList size={22} strokeWidth={1.75} />}
+        />
+        <StatCard
+          label="Posiciones visibles"
+          value={String(filasPosiciones.length)}
+          icon={<Wallet size={22} strokeWidth={1.75} />}
+        />
+        <StatCard
+          label="Diferencias críticas"
+          value={String(criticas)}
+          icon={<AlertTriangle size={22} strokeWidth={1.75} />}
+        />
+        <StatCard
+          label="Bloqueos (últimos)"
+          value={String(bloqueos)}
+          icon={<TrendingUp size={22} strokeWidth={1.75} />}
+        />
       </div>
 
       <ImportadorSab sinExtracto={sinExtracto} />
 
       <AprobadorCierres cierres={filasCierres} />
 
+      <Tabs items={
+        [
+          {
+            label: "Conciliación",
+            content: (
+              <>
       <div className="overflow-hidden rounded-xl border border-line bg-white">
         <h2 className="border-b border-line px-5 py-4 text-sm font-bold text-orion-dark">
           Conciliación diaria (PMS vs SAB)
@@ -184,7 +202,13 @@ export default async function OperacionesPage() {
           </table>
         </div>
       </div>
-
+              </>
+            ),
+          },
+          {
+            label: "TWR y snapshots",
+            content: (
+              <>
       <div className="grid gap-4 lg:grid-cols-2">
         <div className="overflow-hidden rounded-xl border border-line bg-white">
           <h2 className="border-b border-line px-5 py-4 text-sm font-bold text-orion-dark">
@@ -268,7 +292,13 @@ export default async function OperacionesPage() {
           </table>
         </div>
       </div>
-
+              </>
+            ),
+          },
+          {
+            label: "Órdenes y posiciones",
+            content: (
+              <>
       <div className="grid gap-4 lg:grid-cols-2">
         {[
           {
@@ -326,6 +356,11 @@ export default async function OperacionesPage() {
           </div>
         ))}
       </div>
+              </>
+            ),
+          },
+        ]
+      } />
     </section>
   );
 }

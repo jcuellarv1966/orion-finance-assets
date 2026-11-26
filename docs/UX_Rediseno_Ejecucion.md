@@ -110,7 +110,37 @@ Seguimiento de los sprints **S12–S16** definidos en `docs/UX_Rediseno_Sprints.
   desarrollo y `next start` por compartir `.next`; se recapturó todo contra el
   servidor de desarrollo activo.
 
+---
+
+## S15 · Pantallas autenticadas y feedback
+
+**Estado:** completado · **Fecha:** 26/11/2026 · **Puntos:** 18/18.
+
+| ID | Tarea | Estado |
+|---|---|---|
+| UX-22 | `StatCard` en KPIs de intranet, operaciones, extranet y cartera | ✅ |
+| UX-23 | `Tabs` para las 5 tablas de operaciones (3 grupos) | ✅ |
+| UX-24 | Modal de confirmación en la revisión KYC | ✅ |
+| UX-25 | Gestor documental con `Skeleton` durante el registro | ✅ |
+| UX-26 | Extranet con componentes comunes (`StatCard`, `DataTable`, `Card`) | ✅ |
+| UX-27 | `DataTable` con vista tarjeta en móvil para pagarés, estados y documentos | ✅ |
+| UX-28 | `Modal` de firma, `ToastProvider` y `Skeleton` global | ✅ |
+
+### Verificación
+
+- `npm run verify`: lint ✅ · typecheck ✅ · **174 aprobadas + 6 omitidas** ✅ · build ✅.
+- 0 llamadas `window.alert()` en código ejecutable (solo queda una mención en un comentario).
+- Axe en `/` y `/login`: **0 violaciones**; 0 errores JavaScript con el `ToastProvider` montado.
+- `npm audit`: 0 vulnerabilidades.
+
+### Limitación
+
+Las rutas autenticadas (`/intranet/**`, `/extranet/**`) requieren una sesión con `aal2`;
+sin credenciales de prueba no se pudo ejecutar axe sobre ellas en este entorno. La
+verificación fue estática y de compilación, más la comprobación de que las primitivas
+y los componentes nuevos no rompen las rutas públicas.
+
 ### Próximo sprint
 
-**S15 · Pantallas autenticadas y feedback** (18 pts): KPIs, `Tabs` en operaciones,
-modal KYC, extranet, `DataTable` móvil, `Modal`/`Toast`/`Skeleton` globales.
+**S16 · Gráficos, pulido y cierre visual** (10 pts): logo/favicon/OG, imágenes libres
+con créditos, iconos aplicados, microinteracciones y matriz final de capturas.

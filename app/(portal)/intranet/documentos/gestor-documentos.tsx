@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useRef, useState, type FormEvent } from "react";
+import { Skeleton } from "@/components/ui/Skeleton";
 import {
   KIND_DOCUMENTO,
   etiquetaKind,
@@ -141,6 +142,13 @@ export default function GestorDocumentos({
           ruta, se usa <span className="font-mono">documentos/&lt;nombre&gt;</span>. La versión
           se asigna en la base de datos con bloqueo de fila.
         </p>
+
+        {enviando ? (
+          <div className="mt-4 space-y-2" aria-hidden="true">
+            <Skeleton className="h-4 w-48" />
+            <Skeleton className="h-10 w-full" />
+          </div>
+        ) : null}
 
         <form onSubmit={registrar} className="mt-4 space-y-4">
           <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_auto]">

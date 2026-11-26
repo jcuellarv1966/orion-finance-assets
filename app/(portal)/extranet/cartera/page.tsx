@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Layers3, TrendingUp, Wallet } from "lucide-react";
+import { StatCard } from "@/components/ui/StatCard";
 import { getVerifiedClaims } from "@/lib/auth/claims";
 import { formatearMoneda } from "@/lib/domain/intranet";
 import {
@@ -45,16 +47,21 @@ export default async function CarteraPage() {
       </div>
 
       <div className="grid gap-4 sm:grid-cols-3">
-        {[
-          ["AUM", formatearMoneda(resumen?.aum ?? 0)],
-          ["Rentabilidad 12M (TWR)", formatearTwr(twr?.twr ?? resumen?.twr ?? 0)],
-          ["Instrumentos", String(distribucion.length)],
-        ].map(([titulo, detalle]) => (
-          <article key={titulo} className="rounded-xl border border-line bg-white p-5">
-            <h2 className="text-xs font-bold tracking-wide text-orion uppercase">{titulo}</h2>
-            <p className="mt-2 text-2xl font-semibold text-orion-dark">{detalle}</p>
-          </article>
-        ))}
+        <StatCard
+          label="AUM"
+          value={formatearMoneda(resumen?.aum ?? 0)}
+          icon={<Wallet size={22} strokeWidth={1.75} />}
+        />
+        <StatCard
+          label="Rentabilidad 12M (TWR)"
+          value={formatearTwr(twr?.twr ?? resumen?.twr ?? 0)}
+          icon={<TrendingUp size={22} strokeWidth={1.75} />}
+        />
+        <StatCard
+          label="Instrumentos"
+          value={String(distribucion.length)}
+          icon={<Layers3 size={22} strokeWidth={1.75} />}
+        />
       </div>
 
       {filas.length === 0 && (

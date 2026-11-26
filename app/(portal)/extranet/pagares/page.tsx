@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DataTable } from "@/components/ui/DataTable";
 import { createClient } from "@/lib/supabase/server";
 import { formatearMoneda } from "@/lib/domain/intranet";
 import { calcularPagare } from "@/lib/domain/pagare";
@@ -16,44 +17,14 @@ type FilaPagare = {
   status: string;
 };
 
-function renderFilaPagare(pagare: FilaPagare) {
+function datosPagare(pagare: FilaPagare) {
   const calculo = calcularPagare({
     principal: Number(pagare.principal),
     tea: Number(pagare.tea),
   });
   const fecha = new Date(pagare.due_date);
-  const hoy = new Date();
-  const dias = Math.ceil((fecha.getTime() - hoy.getTime()) / (1000 * 60 * 60 * 24));
-  const claseEstado =
-    pagare.status === "approved"
-      ? "bg-emerald-50 text-emerald-700"
-      : pagare.status === "rejected"
-      ? "bg-red-50 text-red-700"
-      : "bg-slate-100 text-ink-muted";
-  const claseVencimiento = dias <= 15 ? "text-red-700 font-semibold" : "text-ink-muted";
-
-  return (
-    <tr key={pagare.id} className="border-t border-line">
-      <td className="px-5 py-3 font-medium text-orion-dark">{pagare.serial}</td>
-      <td className="px-5 py-3">{formatearMoneda(pagare.principal)}</td>
-      <td className="px-5 py-3 text-ink-muted">
-        {(Number(pagare.tea) * 100).toFixed(2)}%
-      </td>
-      <td className="px-5 py-3">{formatearMoneda(calculo.interesBruto)}</td>
-      <td className="px-5 py-3">{formatearMoneda(calculo.retencionIr)}</td>
-      <td className="px-5 py-3 font-semibold">{formatearMoneda(calculo.totalAPagar)}</td>
-      <td className={"px-5 py-3 " + claseVencimiento}>
-        {fecha.toLocaleDateString("es-PE")} ({dias} días)
-      </td>
-      <td className="px-5 py-3">
-        <span
-          className={"rounded-full px-3 py-1 text-[11px] font-medium " + claseEstado}
-        >
-          {pagare.status}
-        </span>
-      </td>
-    </tr>
-  );
+  const dias = Math.ceil((fecha.getTime() - Date.now()) / (1000 * 60 * 60 * 24));
+  return { calculo, fecha, dias };
 }
 
 export default async function PagaresPage() {
@@ -70,7 +41,7 @@ export default async function PagaresPage() {
   return (
     <section className="space-y-6">
       <div className="space-y-2">
-        <p className="text-[11px] font-semibold tracking-[0.18em] text-orion uppercase">
+        <p className="text-sm font-semibold tracking-[0.18em] text-orion uppercase">
           WF-22 · Extranet / Pagarés
         </p>
         <h1 className="text-3xl font-bold tracking-tight text-orion-dark">
@@ -89,35 +60,51 @@ export default async function PagaresPage() {
       )}
 
       <div className="overflow-hidden rounded-xl border border-line bg-white">
-        <table className="w-full text-left text-sm">
-            <caption className="sr-only">Pagarés del cliente</caption>
-          <thead className="bg-surface text-[11px] uppercase tracking-wide text-ink-muted">
-            <tr>
-              <th scope="col" className="px-5 py-3 font-semibold">Serial</th>
-              <th scope="col" className="px-5 py-3 font-semibold">Principal</th>
-              <th scope="col" className="px-5 py-3 font-semibold">TEA</th>
-              <th scope="col" className="px-5 py-3 font-semibold">Interés bruto</th>
-              <th scope="col" className="px-5 py-3 font-semibold">Retención 5%</th>
-              <th scope="col" className="px-5 py-3 font-semibold">Total a pagar</th>
-              <th scope="col" className="px-5 py-3 font-semibold">Vence</th>
-              <th scope="col" className="px-5 py-3 font-semibold">Estado</th>
-            </tr>
-          </thead>
-          <tbody>
-            {filas.length === 0 ? (
-              <tr className="border-t border-line">
-                <td colSpan={8} className="px-5 py-8 text-center text-ink-muted">
-                  No tienes pagarés registrados o no tienes acceso según RLS.
-                </td>
-              </tr>
-            ) : (
-              filas.map(renderFilaPagare)
-            )}
-          </tbody>
-        </table>
+        <DataTable
+          caption="Pagarés del cliente"
+          vacio="No tienes pagarés registrados o no tienes acceso según RLS."
+          filas={filas}
+          columnas={[
+            { clave: "serial", etiqueta: "Serial", celda: (p) => p.serial },
+            { clave: "principal", etiqueta: "Principal", celda: (p) => formatearMoneda(p.principal) },
+            { clave: "tea", etiqueta: "TEA", celda: (p) => `${(Number(p.tea) * 100).toFixed(2)}%` },
+            {
+              clave: "bruto",
+              etiqueta: "Interés bruto",
+              celda: (p) => formatearMoneda(datosPagare(p).calculo.interesBruto),
+            },
+            {
+              clave: "retencion",
+              etiqueta: "Retención 5%",
+              celda: (p) => formatearMoneda(datosPagare(p).calculo.retencionIr),
+            },
+            {
+              clave: "total",
+              etiqueta: "Total a pagar",
+              celda: (p) => formatearMoneda(datosPagare(p).calculo.totalAPagar),
+            },
+            {
+              clave: "vence",
+              etiqueta: "Vence",
+              celda: (p) => {
+                const { fecha, dias } = datosPagare(p);
+                return (
+                  <span className={dias <= 15 ? "font-semibold text-red-700" : ""}>
+                    {fecha.toLocaleDateString("es-PE")} ({dias} días)
+                  </span>
+                );
+              },
+            },
+            {
+              clave: "estado",
+              etiqueta: "Estado",
+              celda: (p) => <span className="rounded-full bg-surface px-3 py-1 text-xs">{p.status}</span>,
+            },
+          ]}
+        />
       </div>
 
-      <p className="text-xs text-ink-muted">
+      <p className="text-sm text-ink-muted">
         El interés bruto = Principal × TEA. La retención = Interés bruto × 5% (PDT 0617).
         El total a pagar = Principal + Interés bruto − Retención. Los pagarés se liquidan por
         transferencia bancaria fuera de la plataforma; no existe botón de pago en ORIÓN.
