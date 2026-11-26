@@ -43,10 +43,11 @@ export default function AprobadorCierres({ cierres }: { cierres: CierrePendiente
       </p>
       <div className="mt-4 overflow-x-auto">
         <table className="w-full text-left text-sm">
+            <caption className="sr-only">Cierres pendientes de aprobación</caption>
           <thead className="bg-surface text-[11px] uppercase tracking-wide text-ink-muted">
             <tr>
-              <th className="px-4 py-3 font-semibold">Periodo</th>
-              <th className="px-4 py-3 font-semibold">Acción</th>
+              <th scope="col" className="px-4 py-3 font-semibold">Periodo</th>
+              <th scope="col" className="px-4 py-3 font-semibold">Acción</th>
             </tr>
           </thead>
           <tbody>

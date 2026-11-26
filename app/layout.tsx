@@ -15,8 +15,16 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es-PE">
-      <body className="min-h-dvh antialiased">{children}</body>
+    <html lang="es">
+      <body className="min-h-dvh antialiased">
+        <a
+          href="#contenido-principal"
+          className="sr-only focus-visible:fixed focus-visible:left-4 focus-visible:top-4 focus-visible:z-50 focus-visible:not-sr-only focus-visible:rounded-lg focus-visible:bg-orion focus-visible:px-4 focus-visible:py-2 focus-visible:text-sm focus-visible:font-semibold focus-visible:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orion"
+        >
+          Saltar al contenido principal
+        </a>
+        {children}
+      </body>
     </html>
   );
 }

@@ -90,16 +90,17 @@ export default async function PagaresPage() {
 
       <div className="overflow-hidden rounded-xl border border-line bg-white">
         <table className="w-full text-left text-sm">
+            <caption className="sr-only">Pagarés del cliente</caption>
           <thead className="bg-surface text-[11px] uppercase tracking-wide text-ink-muted">
             <tr>
-              <th className="px-5 py-3 font-semibold">Serial</th>
-              <th className="px-5 py-3 font-semibold">Principal</th>
-              <th className="px-5 py-3 font-semibold">TEA</th>
-              <th className="px-5 py-3 font-semibold">Interés bruto</th>
-              <th className="px-5 py-3 font-semibold">Retención 5%</th>
-              <th className="px-5 py-3 font-semibold">Total a pagar</th>
-              <th className="px-5 py-3 font-semibold">Vence</th>
-              <th className="px-5 py-3 font-semibold">Estado</th>
+              <th scope="col" className="px-5 py-3 font-semibold">Serial</th>
+              <th scope="col" className="px-5 py-3 font-semibold">Principal</th>
+              <th scope="col" className="px-5 py-3 font-semibold">TEA</th>
+              <th scope="col" className="px-5 py-3 font-semibold">Interés bruto</th>
+              <th scope="col" className="px-5 py-3 font-semibold">Retención 5%</th>
+              <th scope="col" className="px-5 py-3 font-semibold">Total a pagar</th>
+              <th scope="col" className="px-5 py-3 font-semibold">Vence</th>
+              <th scope="col" className="px-5 py-3 font-semibold">Estado</th>
             </tr>
           </thead>
           <tbody>

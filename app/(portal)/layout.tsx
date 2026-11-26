@@ -15,7 +15,7 @@ export default async function PortalLayout({
   if (claims.aal !== "aal2") redirect("/mfa?next=/portal");
 
   return (
-    <main className="space-y-6">
+    <main id="contenido-principal" className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-white px-5 py-3">
         <div className="flex items-center gap-3">
           <span className="text-sm font-bold tracking-[0.2em] text-orion">ORIÓN</span>

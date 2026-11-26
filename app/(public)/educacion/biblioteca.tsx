@@ -47,7 +47,7 @@ export function Biblioteca() {
             <p className="text-[11px] font-semibold tracking-wide text-orion uppercase">
               {material.categoria}
             </p>
-            <h3 className="mt-2 text-base font-semibold text-orion-dark">{material.titulo}</h3>
+            <h2 className="mt-2 text-base font-semibold text-orion-dark">{material.titulo}</h2>
             <p className="mt-2 text-sm leading-6 text-ink-muted">{material.resumen}</p>
           </article>
         ))}

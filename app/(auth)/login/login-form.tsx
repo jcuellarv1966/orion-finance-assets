@@ -106,7 +106,7 @@ export function LoginForm({ next }: Props) {
             autoComplete="email"
             value={correo}
             onChange={(e) => setCorreo(e.target.value)}
-            className="mt-1.5 w-full rounded-lg border border-line bg-white px-3 py-2.5 text-sm text-gray-900 outline-none focus:border-orion"
+            className="mt-1.5 w-full rounded-lg border border-line bg-white px-3 py-2.5 text-sm text-gray-900 focus:border-orion"
           />
         </label>
         <label className="block text-xs font-medium text-orion">
@@ -117,7 +117,7 @@ export function LoginForm({ next }: Props) {
             autoComplete="current-password"
             value={clave}
             onChange={(e) => setClave(e.target.value)}
-            className="mt-1.5 w-full rounded-lg border border-line bg-white px-3 py-2.5 text-sm text-gray-900 outline-none focus:border-orion"
+            className="mt-1.5 w-full rounded-lg border border-line bg-white px-3 py-2.5 text-sm text-gray-900 focus:border-orion"
           />
         </label>
         <button

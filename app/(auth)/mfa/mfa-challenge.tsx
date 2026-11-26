@@ -61,7 +61,7 @@ export function MfaChallenge({ factorId, next }: Props) {
             required
             value={code}
             onChange={(e) => setCode(e.target.value)}
-            className="mt-1.5 w-full rounded-lg border border-line bg-white px-3 py-2.5 text-center text-lg tracking-[0.4em] text-gray-900 outline-none focus:border-orion"
+            className="mt-1.5 w-full rounded-lg border border-line bg-white px-3 py-2.5 text-center text-lg tracking-[0.4em] text-gray-900 focus:border-orion"
             placeholder="000000"
           />
         </label>

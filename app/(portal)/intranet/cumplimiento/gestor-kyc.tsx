@@ -207,14 +207,15 @@ export default function GestorKyc({
         </h2>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
+            <caption className="sr-only">Expedientes KYC pendientes de revisión</caption>
             <thead className="bg-surface text-[11px] uppercase tracking-wide text-ink-muted">
               <tr>
-                <th className="px-5 py-3 font-semibold">Cliente</th>
-                <th className="px-5 py-3 font-semibold">DJ</th>
-                <th className="px-5 py-3 font-semibold">GAFI</th>
-                <th className="px-5 py-3 font-semibold">OFAC</th>
-                <th className="px-5 py-3 font-semibold">Motivo de rechazo</th>
-                <th className="px-5 py-3 font-semibold">Acciones</th>
+                <th scope="col" className="px-5 py-3 font-semibold">Cliente</th>
+                <th scope="col" className="px-5 py-3 font-semibold">DJ</th>
+                <th scope="col" className="px-5 py-3 font-semibold">GAFI</th>
+                <th scope="col" className="px-5 py-3 font-semibold">OFAC</th>
+                <th scope="col" className="px-5 py-3 font-semibold">Motivo de rechazo</th>
+                <th scope="col" className="px-5 py-3 font-semibold">Acciones</th>
               </tr>
             </thead>
             <tbody>

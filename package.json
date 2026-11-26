@@ -13,6 +13,7 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "test:s10": "vitest run tests/s10",
     "test:watch": "vitest",
     "db:migrate": "bash scripts/db-apply.sh",
     "db:test": "bash scripts/db-test.sh",

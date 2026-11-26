@@ -45,7 +45,9 @@ export default function PublicLayout({
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-6 py-12">{children}</main>
+      <main id="contenido-principal" className="mx-auto w-full max-w-6xl flex-1 px-6 py-12">
+        {children}
+      </main>
 
       <footer className="border-t border-line bg-white">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-6 text-xs text-ink-muted">

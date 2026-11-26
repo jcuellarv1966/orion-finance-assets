@@ -114,11 +114,12 @@ export default async function IntranetPage() {
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
+            <caption className="sr-only">Expedientes KYC pendientes</caption>
             <thead className="bg-surface text-[11px] uppercase tracking-wide text-ink-muted">
               <tr>
-                <th className="px-5 py-3 font-semibold">Cliente</th>
-                <th className="px-5 py-3 font-semibold">Estado</th>
-                <th className="px-5 py-3 font-semibold">Días en cola</th>
+                <th scope="col" className="px-5 py-3 font-semibold">Cliente</th>
+                <th scope="col" className="px-5 py-3 font-semibold">Estado</th>
+                <th scope="col" className="px-5 py-3 font-semibold">Días en cola</th>
               </tr>
             </thead>
             <tbody>

@@ -144,12 +144,13 @@ export default async function OperacionesPage() {
         </h2>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
+            <caption className="sr-only">Conciliación diaria PMS versus SAB</caption>
             <thead className="bg-surface text-[11px] uppercase tracking-wide text-ink-muted">
               <tr>
-                <th className="px-5 py-3 font-semibold">Cliente</th>
-                <th className="px-5 py-3 font-semibold">PMS</th>
-                <th className="px-5 py-3 font-semibold">SAB</th>
-                <th className="px-5 py-3 font-semibold">Diferencia</th>
+                <th scope="col" className="px-5 py-3 font-semibold">Cliente</th>
+                <th scope="col" className="px-5 py-3 font-semibold">PMS</th>
+                <th scope="col" className="px-5 py-3 font-semibold">SAB</th>
+                <th scope="col" className="px-5 py-3 font-semibold">Diferencia</th>
               </tr>
             </thead>
             <tbody>
@@ -190,11 +191,12 @@ export default async function OperacionesPage() {
             TWR compuesto ∏(1+r) − 1
           </h2>
           <table className="w-full text-left text-sm">
+            <caption className="sr-only">TWR compuesto por cliente</caption>
             <thead className="bg-surface text-[11px] uppercase tracking-wide text-ink-muted">
               <tr>
-                <th className="px-5 py-3 font-semibold">Cliente</th>
-                <th className="px-5 py-3 font-semibold">TWR</th>
-                <th className="px-5 py-3 font-semibold">Observaciones</th>
+                <th scope="col" className="px-5 py-3 font-semibold">Cliente</th>
+                <th scope="col" className="px-5 py-3 font-semibold">TWR</th>
+                <th scope="col" className="px-5 py-3 font-semibold">Observaciones</th>
               </tr>
             </thead>
             <tbody>
@@ -224,12 +226,13 @@ export default async function OperacionesPage() {
             Conciliaciones programadas
           </h2>
           <table className="w-full text-left text-sm">
+            <caption className="sr-only">Conciliaciones programadas</caption>
             <thead className="bg-surface text-[11px] uppercase tracking-wide text-ink-muted">
               <tr>
-                <th className="px-5 py-3 font-semibold">Fecha</th>
-                <th className="px-5 py-3 font-semibold">Cliente</th>
-                <th className="px-5 py-3 font-semibold">Diferencia</th>
-                <th className="px-5 py-3 font-semibold">Estado</th>
+                <th scope="col" className="px-5 py-3 font-semibold">Fecha</th>
+                <th scope="col" className="px-5 py-3 font-semibold">Cliente</th>
+                <th scope="col" className="px-5 py-3 font-semibold">Diferencia</th>
+                <th scope="col" className="px-5 py-3 font-semibold">Estado</th>
               </tr>
             </thead>
             <tbody>
@@ -290,10 +293,11 @@ export default async function OperacionesPage() {
               {bloque.titulo}
             </h2>
             <table className="w-full text-left text-sm">
+              <caption className="sr-only">{bloque.titulo}</caption>
               <thead className="bg-surface text-[11px] uppercase tracking-wide text-ink-muted">
                 <tr>
                   {bloque.columnas.map((columna) => (
-                    <th key={columna} className="px-5 py-3 font-semibold">
+                    <th scope="col" key={columna} className="px-5 py-3 font-semibold">
                       {columna}
                     </th>
                   ))}

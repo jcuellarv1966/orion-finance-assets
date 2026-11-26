@@ -111,14 +111,15 @@ export default async function TesoreriaPage() {
 
       <div className="overflow-hidden rounded-xl border border-line bg-white">
         <table className="w-full text-left text-sm">
+            <caption className="sr-only">Vencimientos de pagarés</caption>
           <thead className="bg-surface text-[11px] uppercase tracking-wide text-ink-muted">
             <tr>
-              <th className="px-5 py-3 font-semibold">Serial</th>
-              <th className="px-5 py-3 font-semibold">Cliente</th>
-              <th className="px-5 py-3 font-semibold">Principal</th>
-              <th className="px-5 py-3 font-semibold">Retención 5%</th>
-              <th className="px-5 py-3 font-semibold">Vence</th>
-              <th className="px-5 py-3 font-semibold">Estado</th>
+              <th scope="col" className="px-5 py-3 font-semibold">Serial</th>
+              <th scope="col" className="px-5 py-3 font-semibold">Cliente</th>
+              <th scope="col" className="px-5 py-3 font-semibold">Principal</th>
+              <th scope="col" className="px-5 py-3 font-semibold">Retención 5%</th>
+              <th scope="col" className="px-5 py-3 font-semibold">Vence</th>
+              <th scope="col" className="px-5 py-3 font-semibold">Estado</th>
             </tr>
           </thead>
           <tbody>

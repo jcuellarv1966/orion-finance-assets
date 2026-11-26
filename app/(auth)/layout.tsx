@@ -8,7 +8,7 @@ export default function AuthLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <main className="flex min-h-[70vh] items-center justify-center py-6">
+    <main id="contenido-principal" className="flex min-h-[70vh] items-center justify-center py-6">
       <div className="w-full max-w-md">
         <div className="mb-8 text-center">
           <Link

@@ -43,13 +43,14 @@ export default async function DocumentosPage() {
         </h2>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
+            <caption className="sr-only">Matriz RACI</caption>
             <thead className="bg-surface text-[11px] uppercase tracking-wide text-ink-muted">
               <tr>
-                <th className="px-5 py-3 font-semibold">Proceso</th>
-                <th className="px-5 py-3 font-semibold">Responsable</th>
-                <th className="px-5 py-3 font-semibold">Aprobador</th>
-                <th className="px-5 py-3 font-semibold">Consultado</th>
-                <th className="px-5 py-3 font-semibold">Informado</th>
+                <th scope="col" className="px-5 py-3 font-semibold">Proceso</th>
+                <th scope="col" className="px-5 py-3 font-semibold">Responsable</th>
+                <th scope="col" className="px-5 py-3 font-semibold">Aprobador</th>
+                <th scope="col" className="px-5 py-3 font-semibold">Consultado</th>
+                <th scope="col" className="px-5 py-3 font-semibold">Informado</th>
               </tr>
             </thead>
             <tbody>
@@ -73,11 +74,12 @@ export default async function DocumentosPage() {
         </h2>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
+            <caption className="sr-only">Inventario operativo</caption>
             <thead className="bg-surface text-[11px] uppercase tracking-wide text-ink-muted">
               <tr>
-                <th className="px-5 py-3 font-semibold">Objeto</th>
-                <th className="px-5 py-3 font-semibold">Propósito</th>
-                <th className="px-5 py-3 font-semibold">Acceso</th>
+                <th scope="col" className="px-5 py-3 font-semibold">Objeto</th>
+                <th scope="col" className="px-5 py-3 font-semibold">Propósito</th>
+                <th scope="col" className="px-5 py-3 font-semibold">Acceso</th>
               </tr>
             </thead>
             <tbody>

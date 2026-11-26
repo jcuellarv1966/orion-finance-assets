@@ -97,11 +97,12 @@ export default async function CarteraPage() {
             Detalle de posiciones
           </h2>
           <table className="w-full text-left text-sm">
+            <caption className="sr-only">Detalle de posiciones de la cartera</caption>
             <thead className="bg-surface text-[11px] uppercase tracking-wide text-ink-muted">
               <tr>
-                <th className="px-5 py-3 font-semibold">Instrumento</th>
-                <th className="px-5 py-3 font-semibold">Valor</th>
-                <th className="px-5 py-3 font-semibold">Captura</th>
+                <th scope="col" className="px-5 py-3 font-semibold">Instrumento</th>
+                <th scope="col" className="px-5 py-3 font-semibold">Valor</th>
+                <th scope="col" className="px-5 py-3 font-semibold">Captura</th>
               </tr>
             </thead>
             <tbody>

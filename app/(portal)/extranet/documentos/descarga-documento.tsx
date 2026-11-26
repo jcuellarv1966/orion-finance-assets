@@ -35,7 +35,11 @@ export default function DescargaDocumento({ id }: { id: string }) {
       >
         {cargando ? "Abriendo…" : "Descargar"}
       </button>
-      {error && <span className="text-[11px] text-red-700">{error}</span>}
+      {error && (
+        <span role="alert" className="text-[11px] text-red-700">
+          {error}
+        </span>
+      )}
     </div>
   );
 }

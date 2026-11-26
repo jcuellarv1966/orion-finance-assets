@@ -31,10 +31,22 @@ await context.addCookies(cookiesSesion.map((c) => ({
   name: c.name, value: c.value, url: 'http://127.0.0.1:3000',
 })));
 const page = await context.newPage();
+// /login debe capturarse sin sesión: con un JWT autenticado la guarda redirige a /portal.
+const paginaPublica = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
 for (const [nombre, ruta] of rutas) {
-  const respuesta = await page.goto('http://127.0.0.1:3000' + ruta, { waitUntil: 'networkidle' });
-  await page.waitForTimeout(350);
-  await page.screenshot({ path: `scripts/tutorial/screens/${nombre}.png`, fullPage: false });
-  console.log(nombre, respuesta.status(), new URL(page.url()).pathname);
+  const destino = ruta === '/login' ? paginaPublica : page;
+  // El cliente Supabase limpia la cookie al cargar cada pantalla; se reinyecta.
+  if (ruta !== '/login') {
+    await context.addCookies(cookiesSesion.map((c) => ({
+      name: c.name, value: c.value, url: 'http://127.0.0.1:3000',
+    })));
+  }
+  const respuesta = await destino.goto('http://127.0.0.1:3000' + ruta, {
+    waitUntil: 'domcontentloaded',
+    timeout: 20000,
+  });
+  await destino.waitForTimeout(700);
+  await destino.screenshot({ path: `scripts/tutorial/screens/${nombre}.png`, fullPage: false });
+  console.log(nombre, respuesta?.status(), new URL(destino.url()).pathname);
 }
 await browser.close();

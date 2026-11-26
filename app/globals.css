@@ -3,11 +3,12 @@
 /* Tokens de identidad ORIÓN — Manual de Identidad Visual, edición cobalto. */
 @theme {
   --color-orion: #0047ab;
-  --color-orion-light: #6fa3e3;
+  --color-orion-light: #6fa3e3; /* Solo sobre cobalto oscuro: 4.57:1 sobre --color-orion-dark. */
   --color-orion-dark: #00337a;
   --color-surface: #eef1f5;
-  --color-ink-muted: #6b7787;
-  --color-line: #d5dbe3;
+  --color-ink-muted: #5b6675; /* 5.83:1 sobre blanco y 5.15:1 sobre surface (SC 1.4.3). */
+  --color-field-border: #7e8b9b; /* 3.47:1 sobre blanco (SC 1.4.11, límites de campos). */
+  --color-line: #d5dbe3; /* Decorativo: no usar para delimitar campos interactivos. */
   --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
@@ -26,4 +27,18 @@
     outline: 2px solid var(--color-orion);
     outline-offset: 2px;
   }
+}
+
+/* SC 1.4.11 · Fuera de capas para prevalecer sobre las utilidades de Tailwind:
+ * el borde que delimita un campo debe alcanzar 3:1 sobre su fondo. */
+form input:not([type="checkbox"]):not([type="file"]),
+form select,
+form textarea {
+  border-color: var(--color-field-border);
+}
+
+form input:focus-visible,
+form select:focus-visible,
+form textarea:focus-visible {
+  border-color: var(--color-orion);
 }

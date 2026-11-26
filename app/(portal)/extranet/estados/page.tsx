@@ -40,11 +40,12 @@ export default async function EstadosPage() {
 
       <div className="overflow-hidden rounded-xl border border-line bg-white">
         <table className="w-full text-left text-sm">
+            <caption className="sr-only">Estados de cuenta aprobados</caption>
           <thead className="bg-surface text-[11px] uppercase tracking-wide text-ink-muted">
             <tr>
-              <th className="px-5 py-3 font-semibold">Periodo</th>
-              <th className="px-5 py-3 font-semibold">Aprobado</th>
-              <th className="px-5 py-3 font-semibold">Acción</th>
+              <th scope="col" className="px-5 py-3 font-semibold">Periodo</th>
+              <th scope="col" className="px-5 py-3 font-semibold">Aprobado</th>
+              <th scope="col" className="px-5 py-3 font-semibold">Acción</th>
             </tr>
           </thead>
           <tbody>

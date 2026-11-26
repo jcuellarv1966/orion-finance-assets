@@ -48,12 +48,13 @@ export default async function DocumentosClientePage() {
 
       <div className="overflow-hidden rounded-xl border border-line bg-white">
         <table className="w-full text-left text-sm">
+            <caption className="sr-only">Documentos disponibles para el cliente</caption>
           <thead className="bg-surface text-[11px] uppercase tracking-wide text-ink-muted">
             <tr>
-              <th className="px-5 py-3 font-semibold">Tipo</th>
-              <th className="px-5 py-3 font-semibold">Ruta</th>
-              <th className="px-5 py-3 font-semibold">Versión</th>
-              <th className="px-5 py-3 font-semibold">Acción</th>
+              <th scope="col" className="px-5 py-3 font-semibold">Tipo</th>
+              <th scope="col" className="px-5 py-3 font-semibold">Ruta</th>
+              <th scope="col" className="px-5 py-3 font-semibold">Versión</th>
+              <th scope="col" className="px-5 py-3 font-semibold">Acción</th>
             </tr>
           </thead>
           <tbody>
