@@ -19,7 +19,8 @@ de ser una mención sin artefacto.
 
 ## Estado
 
-- **No ejecutado.** No existe rama `s11`, tag `s11` ni commit de S11.
+- **Parcialmente ejecutado** el 26/11/2026. No existe rama `s11` ni tag `s11`; el avance está en `docs/S11_Ejecucion.md`.
+- Completados: S11-01, S11-02, S11-05. Parciales: S11-03, S11-06, S11-07. Diferido: S11-04. No solicitado: S11-08.
 - Los ítems S11-01, S11-02 y S11-05 son deuda de trazabilidad/operación; no bloquean el MVP S0–S10.
 - El alcance funcional S10 quedó cerrado con `npm run verify` en verde y `npm audit` en 0.
 

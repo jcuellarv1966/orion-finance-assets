@@ -4,7 +4,7 @@
 
 **Versión:** desde S10, `package.json` declara `0.10.0-sprint10` y `/api/health` responde `sprint: S10`. Los documentos de despliegues anteriores conservan el valor de `sprint` vigente en su fecha; no son una contradicción.
 
-**Trazabilidad:** los hitos están etiquetados en Git como `s0-s8`, `s9`, `s10` y `s10-auditoria`. Las evidencias antes externas están copiadas en `docs/evidencia/`. El trabajo diferido se planifica en `docs/S11_Plan.md` y se secuencia en `docs/S11_Plan_Ejecucion.md` (S11 aún no ejecutado).
+**Trazabilidad:** los hitos están etiquetados en Git como `s0-s8`, `s9`, `s10` y `s10-auditoria`. Las evidencias antes externas están copiadas en `docs/evidencia/`. El trabajo diferido se planifica en `docs/S11_Plan.md`, se secuencia en `docs/S11_Plan_Ejecucion.md` y su avance se registra en `docs/S11_Ejecucion.md` (S11 parcialmente ejecutado; S11-04 diferido a la espera de credenciales externas).
 
 **Pruebas:** `npm test` (169 pasadas + 6 omitidas por credenciales externas) · `npm run test:s10` (75 pasadas + 6 omitidas) · `npm run verify` (lint, tipos, pruebas y build).
 **Stack:** Next.js 16 App Router · React 19 · Tailwind CSS 4 · Supabase autoalojado en VPS Hostinger.

@@ -1,0 +1,18 @@
+{
+  "fecha": "2026-11-26T15:42:02.150Z",
+  "herramienta": "Lighthouse 12 (solo categoria accessibility)",
+  "urls": {
+    "/": {
+      "score": 100,
+      "fallos": []
+    },
+    "/login": {
+      "score": 100,
+      "fallos": []
+    },
+    "/institucional": {
+      "score": 100,
+      "fallos": []
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "fecha": "2026-11-26",
+  "vps": "srv1278626 (62.72.8.25)",
+  "tareas": {
+    "S11-01": {
+      "estado": "completado",
+      "log": "/var/log/orion/alerts.log",
+      "cron": "*/5 * * * * /usr/local/bin/s11_alerts.sh",
+      "ultima_muestra": {"outbox_failed": 0, "outbox_pending": 0, "audit_5m": 0}
+    },
+    "S11-02": {
+      "estado": "completado",
+      "backup": "/var/backups/orion/orion-20261126T153357Z.sql.enc",
+      "cifrado": "AES-256-CBC + PBKDF2",
+      "restauracion_aislada": {
+        "base": "orion_restore_test_1795707295",
+        "app.clients": 0,
+        "app.notification_outbox": 0,
+        "audit.audit_log": 31,
+        "coincide_con_produccion": true
+      },
+      "avisos_no_fatales": ["vault.secrets", "log_min_messages"]
+    },
+    "S11-03": {
+      "estado": "parcial",
+      "lighthouse": "docs/evidencia/lighthouse_accesibilidad_s11.json",
+      "pendiente": ["recorrido solo teclado", "foco no obscurecido", "zoom visual 200/400%", "VoiceOver/NVDA", "forced-colors"]
+    },
+    "S11-04": {
+      "estado": "diferido",
+      "motivo": "credenciales CRM/SAB/ERP/SUNAT y Google OAuth/TOTP no proporcionadas",
+      "tests_omitidos": 6
+    },
+    "S11-05": {
+      "estado": "completado",
+      "tabla": "audit.migration_registry",
+      "migraciones_registradas": 22
+    },
+    "S11-06": {
+      "estado": "borradores",
+      "ruta": "docs/gobernanza/",
+      "pendiente": "aprobación del Oficial de Cumplimiento"
+    },
+    "S11-07": {
+      "estado": "parcial",
+      "variables": {"GOTRUE_MFA_TOTP_ENROLL_ENABLED": "true", "GOTRUE_MFA_TOTP_VERIFY_ENABLED": "true"},
+      "contenedor": "orionfinanceassets-supabase-zvjo8o-auth-1 (healthy)",
+      "pendiente": "borrar cuenta antigua y enrolar nuevo TOTP con el usuario real"
+    },
+    "S11-08": {"estado": "no solicitado"}
+  },
+  "despliegue": {
+    "imagen_anterior": "orion-web:v13",
+    "imagen_actual": "orion-web:v14",
+    "health": "sprint S10, environment production",
+    "CSP": "script-src 'self' 'nonce-…' 'strict-dynamic' (sin unsafe-inline/unsafe-eval)"
+  },
+  "seguridad": {
+    "password_root_rotada": false,
+    "recomendacion": "rotar y migrar a clave SSH"
+  }
+}
