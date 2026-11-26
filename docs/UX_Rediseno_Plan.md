@@ -4,6 +4,8 @@
 
 **Objetivo:** una interfaz elegante, minimalista y responsive, legible y ordenada en PC, tablet y smartphone, con gráficos, iconos y elementos visuales que faciliten la interacción, sin comprometer la accesibilidad WCAG 2.2 ya certificada ni el carácter institucional de ORIÓN.
 
+**Secuencia de ejecución:** `docs/UX_Rediseno_Sprints.md` (sprints S12–S16 derivados de las fases F0–F3).
+
 ---
 
 ## 1. Metodología de la auditoría
