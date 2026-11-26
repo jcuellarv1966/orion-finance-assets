@@ -1,5 +1,13 @@
 import type { Metadata, Viewport } from "next";
+import { Inter } from "next/font/google";
 import "./globals.css";
+
+/** S12 · Inter autohospedada por next/font; variable consumida en globals.css. */
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
 
 /** SC 1.4.10 · Zoom permitido hasta 400 % (sin user-scalable/maximum-scale). */
 export const viewport: Viewport = {
@@ -21,7 +29,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es">
+    <html lang="es" className={inter.variable}>
       <body className="min-h-dvh antialiased">
         <a
           href="#contenido-principal"

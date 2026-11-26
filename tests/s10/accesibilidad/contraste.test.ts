@@ -126,7 +126,7 @@ describe("S10 · contraste no textual y foco (SC 1.4.11 / 2.4.11)", () => {
 
 describe("S10 · verificaciones estáticas sobre app/", () => {
   it("el layout raíz declara lang=\"es\"", () => {
-    expect(fuentes.get(join(appDir, "layout.tsx"))).toMatch(/<html\s+lang="es">/);
+    expect(fuentes.get(join(appDir, "layout.tsx"))).toMatch(/<html[^>]*\blang="es"/);
   });
 
   it("incluye un skip link que apunta al contenido principal de cada layout", () => {

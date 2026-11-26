@@ -5,11 +5,17 @@
   --color-orion: #0047ab;
   --color-orion-light: #6fa3e3; /* Solo sobre cobalto oscuro: 4.57:1 sobre --color-orion-dark. */
   --color-orion-dark: #00337a;
+  --color-orion-soft: #e8f0fb; /* Fondos de callout y estado activo (S12). */
   --color-surface: #eef1f5;
+  --color-surface-2: #f8fafc; /* Paneles alternos y cabeceras de tabla (S12). */
   --color-ink-muted: #5b6675; /* 5.83:1 sobre blanco y 5.15:1 sobre surface (SC 1.4.3). */
   --color-field-border: #7e8b9b; /* 3.47:1 sobre blanco (SC 1.4.11, límites de campos). */
   --color-line: #d5dbe3; /* Decorativo: no usar para delimitar campos interactivos. */
-  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius-card: 16px;
+  --radius-control: 10px;
+  --shadow-card: 0 2px 8px rgba(11, 31, 58, 0.06);
+  --shadow-raised: 0 12px 28px rgba(11, 31, 58, 0.12);
+  --font-sans: var(--font-inter), "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 @layer base {
