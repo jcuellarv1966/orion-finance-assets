@@ -11,7 +11,7 @@
 | Servicio | **ORION Web Frontend** (`orion-web-dokploy-130poi`) |
 | applicationId | `7P-KMf_yHoBEi5bVNBHmo` |
 | Proveedor | Docker (imagen local) |
-| Imagen | `localhost:5000/orion-web:v19` |
+| Imagen | `localhost:5000/orion-web:v20` |
 | Contenedor Dokploy | `orion-web-dokploy-130poi.1.*` (Up) |
 | Dominio | `https://orion-frontend-0db515-62-72-8-25.sslip.io` |
 | HTTPS | **Sí** · Let's Encrypt (válido hasta 24/02/2027); HTTP redirige a HTTPS |
@@ -55,6 +55,18 @@ Corrección:
 Verificado: `GET /auth/callback?code=bad&next=/extranet` devuelve 303 a
 `https://orion-web-.../login?error=...` y
 `https://orion-frontend-.../login?error=...` respectivamente, sin localhost.
+
+### Nota sobre errores de TOTP
+
+Se reportó «No se pudo verificar el código» al ingresar un TOTP. Los logs de
+Supabase Auth mostraban en ese intervalo verificaciones con **status 200** y
+`login_method=mfa`, sin fallos de `verify`, y el reloj del VPS está sincronizado
+por NTP. Por ello se trata de un error transitorio del cliente o de un código
+fuera de ventana.
+
+En `mfa-challenge.tsx` se añadió el **detalle del error** (mensaje real) y se
+limpia el campo para obligar a ingresar un código nuevo. Si vuelve a ocurrir,
+el mensaje mostrará la causa exacta y permitirá reportarla.
 
 ### Incidente resuelto: PKCE en el login
 

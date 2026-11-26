@@ -13,12 +13,14 @@ export function MfaChallenge({ factorId, next }: Props) {
   const router = useRouter();
   const [code, setCode] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [detalle, setDetalle] = useState<string | null>(null);
   const [cargando, setCargando] = useState(false);
 
   async function verificar(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setCargando(true);
     setError(null);
+    setDetalle(null);
     try {
       const supabase = createClient();
       const challenge = await supabase.auth.mfa.challenge({ factorId });
@@ -29,13 +31,18 @@ export function MfaChallenge({ factorId, next }: Props) {
         code: code.trim(),
       });
       if (result.error) {
-        setError("Código inválido o vencido. Intenta nuevamente.");
+        setError("Código inválido o vencido. Genera uno nuevo e inténtalo.");
+        setDetalle(result.error.message);
+        setCode("");
         setCargando(false);
         return;
       }
       router.replace(next);
-    } catch {
+    } catch (causa) {
+      const mensaje = causa instanceof Error ? causa.message : String(causa);
       setError("No se pudo verificar el código. Intenta nuevamente.");
+      setDetalle(mensaje);
+      setCode("");
       setCargando(false);
     }
   }
@@ -81,7 +88,12 @@ export function MfaChallenge({ factorId, next }: Props) {
           className="flex items-start gap-2 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700"
         >
           <AlertCircle size={16} aria-hidden="true" className="mt-0.5 shrink-0" />
-          {error}
+          <span>
+            {error}
+            {detalle ? (
+              <span className="mt-1 block break-words opacity-80">Detalle: {detalle}</span>
+            ) : null}
+          </span>
         </p>
       )}
     </div>
