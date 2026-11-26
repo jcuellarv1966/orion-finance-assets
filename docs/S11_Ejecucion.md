@@ -8,7 +8,7 @@
 |---|---|---|
 | S11-01 | Logging y alertas centralizados | **Completado** |
 | S11-02 | Backups cifrados y prueba de restauración | **Completado** |
-| S11-03 | Validación de accesibilidad | **Casi completado** (Lighthouse 100/100 + axe/teclado/reflow/forced-colors en 3 rutas; falta solo VoiceOver/NVDA) |
+| S11-03 | Validación de accesibilidad | **Casi completado** (Lighthouse 100/100 + axe/teclado/reflow/forced-colors + árbol ARIA; falta solo la escucha con VoiceOver/NVDA) |
 | S11-04 | Credenciales externas y 6 escenarios Gherkin | **Diferido** (CRM_API_URL/TOKEN vacíos; SAB/ERP/SUNAT ausentes; OAuth sí, 1 TOTP verified) |
 | S11-05 | Tabla de control de migraciones | **Completado** |
 | S11-06 | Gobernanza de seguridad | **Borradores** en `docs/gobernanza/`, pendientes de aprobación |
@@ -86,3 +86,10 @@ Se construyó `orion-web:v14` desde el estado actual del repositorio y se recre�
 ## 8. Cierre
 
 S11 queda **parcialmente ejecutado**. La ruta operativa (alertas, backups, control de migraciones, MFA configurable y despliegue de S10) está completa y verificada. Los bloqueos son externos (credenciales) o requieren intervención humana (re-enrol, lector de pantalla, aprobación de gobernanza).
+
+## 9. Preparación dejada para los ítems bloqueados
+
+- `scripts/s11_integrations_check.sh` valida las 10 variables requeridas y, al ejecutarlo en el VPS, devolvió `BLOQUEADO` con la lista exacta de credenciales faltantes (`docs/evidencia/s11_integraciones_check.json`).
+- `docs/S11_TOTP_Reenrol.md` documenta el procedimiento de borrado/enrol/verificación del factor TOTP para la ventana de mantenimiento.
+- `docs/gobernanza/Registro_Aprobaciones.md` deja trazabilidad de las 4 aprobaciones pendientes del Oficial de Cumplimiento.
+- `scripts/s11_aria_snapshot.mjs` y su salida (`docs/evidencia/s11_aria_snapshot.json`) cubren estructuralmente lo que un lector de pantalla anunciaría (nombres de campos, headings y alertas) en rutas públicas.

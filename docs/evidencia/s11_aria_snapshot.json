@@ -1,0 +1,37 @@
+{
+  "fecha": "2026-11-26T16:07:26.870Z",
+  "resultados": {
+    "/": {
+      "alertas": 1,
+      "cuadrosDeTexto": 0,
+      "cuadrosSinNombre": 0,
+      "tablas": 0,
+      "encabezados": 4,
+      "snapshot": "- link \"Saltar al contenido principal\":\n  - /url: \"#contenido-principal\"\n- banner:\n  - link \"ORIÓN Gestión de Inversiones y Patrimonio\":\n    - /url: /\n  - navigation \"Navegación principal\":\n    - link \"Inicio\":\n      - /url: /\n    - link \"Institucional\":\n      - /url: /institucional\n    - link \"Educación\":\n      - /url: /educacion\n    - link \"Seminarios\":\n      - /url: /seminarios\n    - link \"Legal\":\n      - /url: /legal\n    - link \"Acceso clientes\":\n      - /url: /login\n- main:\n  - paragraph: Web pública · ORIÓN\n  - heading \"ORIÓN · Gestión de Inversiones y Patrimonio\" [level=1]\n  - paragraph: Somos una firma de gestión de inversiones y patrimonio con sede en Nuevo Chimbote. Trabajamos con disciplina, transparencia y una visión de largo plazo.\n  - link \"Ver seminarios\":\n    - /url: /seminarios\n  - link \"Biblioteca educativa\":\n    - /url: /educacion\n  - link \"Institucional Quiénes somos, objeto social y sede en Nuevo Chimbote.\":\n    - /url: /institucional\n    - heading \"Institucional\" [level=2]\n    - paragraph: Quiénes somos, objeto social y sede en Nuevo Chimbote.\n  - link \"Educación Material revisado sobre mercados, ahorro y glosario financiero.\":\n    - /url: /educacion\n    - heading \"Educación\" [level=2]\n    - paragraph: Material revisado sobre mercados, ahorro y glosario financiero.\n  - link \"Seminarios Agenda educativa con inscripción y cupos declarados.\":\n    - /url: /seminarios\n    - heading \"Seminarios\" [level=2]\n    - paragraph: Agenda educativa con inscripción y cupos declarados.\n  - paragraph: Este sitio tiene fines informativos. No realiza captación pública ni pagos en línea. El acceso a carteras y documentos se ofrece únicamente en la zona autenticada.\n- contentinfo:\n  - paragraph: ORIÓN · Nuevo Chimbote, Perú · Contenido de uso informativo.\n  - navigation \"Enlaces legales\":\n    - link \"Aviso legal\":\n      - /url: /legal#aviso\n    - link \"Privacidad\":\n      - /url: /legal#privacidad\n    - link \"Reclamaciones\":\n      - /url: /legal#reclamaciones\n- alert"
+    },
+    "/login": {
+      "alertas": 1,
+      "cuadrosDeTexto": 2,
+      "cuadrosSinNombre": 0,
+      "tablas": 0,
+      "encabezados": 1,
+      "snapshot": "- link \"Saltar al contenido principal\":\n  - /url: \"#contenido-principal\"\n- main:\n  - link \"ORIÓN\":\n    - /url: /\n  - paragraph: Gestión de Inversiones y Patrimonio\n  - paragraph: Acceso institucional\n  - heading \"Ingresar a ORIÓN\" [level=1]\n  - paragraph: Usa tu cuenta institucional. El rol y el acceso se validan en el servidor.\n  - button \"Ingresar con Google\"\n  - text: o con tu correo corporativo Correo\n  - textbox \"Correo\"\n  - text: Contraseña\n  - textbox \"Contraseña\"\n  - button \"Ingresar\"\n  - paragraph: ¿Olvidaste tu contraseña? Solicítala a administración. Si tu cuenta no está aprovisionada, contacta al administrador antes de intentar ingresar.\n  - paragraph: Acceso privado. Verificación en dos pasos obligatoria. Sin captación pública ni pagos en línea.\n- alert"
+    },
+    "/institucional": {
+      "alertas": 1,
+      "cuadrosDeTexto": 0,
+      "cuadrosSinNombre": 0,
+      "tablas": 0,
+      "encabezados": 3,
+      "snapshot": "- link \"Saltar al contenido principal\":\n  - /url: \"#contenido-principal\"\n- banner:\n  - link \"ORIÓN Gestión de Inversiones y Patrimonio\":\n    - /url: /\n  - navigation \"Navegación principal\":\n    - link \"Inicio\":\n      - /url: /\n    - link \"Institucional\":\n      - /url: /institucional\n    - link \"Educación\":\n      - /url: /educacion\n    - link \"Seminarios\":\n      - /url: /seminarios\n    - link \"Legal\":\n      - /url: /legal\n    - link \"Acceso clientes\":\n      - /url: /login\n- main:\n  - paragraph: Institucional\n  - heading \"Institucional\" [level=1]\n  - paragraph: ORIÓN ofrece gestión profesional de carteras, cumplimiento normativo y acompañamiento patrimonial a clientes individuales e institucionales. Nuestro objeto social es la administración de inversiones con criterios de riesgo verificables.\n  - article:\n    - heading \"Objeto social\" [level=2]\n    - paragraph: Administración de inversiones y patrimonio con criterios de riesgo verificables y reporte periódico a los clientes.\n  - article:\n    - heading \"Sede\" [level=2]\n    - paragraph: Nuevo Chimbote, Perú. Atención a clientes y visitas por cita previa.\n  - paragraph: La información de esta sección es institucional y no constituye una oferta de inversión ni una recomendación personalizada.\n- contentinfo:\n  - paragraph: ORIÓN · Nuevo Chimbote, Perú · Contenido de uso informativo.\n  - navigation \"Enlaces legales\":\n    - link \"Aviso legal\":\n      - /url: /legal#aviso\n    - link \"Privacidad\":\n      - /url: /legal#privacidad\n    - link \"Reclamaciones\":\n      - /url: /legal#reclamaciones\n- alert"
+    },
+    "/educacion/biblioteca": {
+      "alertas": 0,
+      "cuadrosDeTexto": 0,
+      "cuadrosSinNombre": 0,
+      "tablas": 0,
+      "encabezados": 2,
+      "snapshot": "- link \"Saltar al contenido principal\":\n  - /url: \"#contenido-principal\"\n- heading \"404\" [level=1]\n- heading \"This page could not be found.\" [level=2]"
+    }
+  }
+}

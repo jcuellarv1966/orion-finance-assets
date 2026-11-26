@@ -25,13 +25,16 @@
       "estado": "casi completado",
       "lighthouse": "docs/evidencia/lighthouse_accesibilidad_s11.json",
       "playwright_chrome_axe": "docs/evidencia/s11_accesibilidad_manual.json",
-      "verificado": ["axe WCAG2.0/2.1/2.2 en 3 rutas", "recorrido Tab con foco visible y sin obscurecimiento", "reflow 640/320/256 px", "forced-colors activo sin violaciones"],
+      "aria_snapshot": "docs/evidencia/s11_aria_snapshot.json",
+      "verificado": ["axe WCAG2.0/2.1/2.2 en 3 rutas", "recorrido Tab con foco visible y sin obscurecimiento", "reflow 640/320/256 px", "forced-colors activo sin violaciones", "arbol ARIA: 0 textboxes sin nombre, headings y alertas presentes"],
       "pendiente": ["VoiceOver/NVDA: escucha real de caption, aria-live y etiquetas"]
     },
     "S11-04": {
       "estado": "diferido",
       "motivo": "CRM_API_URL y CRM_API_TOKEN vacíos en el VPS; SAB/ERP/SUNAT ausentes; Google OAuth sí habilitado; 1 factor TOTP verified",
-      "tests_omitidos": 6
+      "tests_omitidos": 6,
+      "check_script": "scripts/s11_integrations_check.sh",
+      "check_output": "docs/evidencia/s11_integraciones_check.json"
     },
     "S11-05": {
       "estado": "completado",
@@ -41,6 +44,7 @@
     "S11-06": {
       "estado": "borradores",
       "ruta": "docs/gobernanza/",
+      "registro": "docs/gobernanza/Registro_Aprobaciones.md",
       "pendiente": "aprobación del Oficial de Cumplimiento"
     },
     "S11-07": {
@@ -48,6 +52,7 @@
       "variables": {"GOTRUE_MFA_TOTP_ENROLL_ENABLED": "true", "GOTRUE_MFA_TOTP_VERIFY_ENABLED": "true"},
       "contenedor": "orionfinanceassets-supabase-zvjo8o-auth-1 (healthy)",
       "factores_en_bd": {"totp_verificados": 1, "usuarios": 1},
+      "procedimiento": "docs/S11_TOTP_Reenrol.md",
       "pendiente": "confirmar con el usuario si el factor actual corresponde a su app autenticadora; de lo contrario borrarlo y enrolar uno nuevo"
     },
     "S11-08": {"estado": "no solicitado"}

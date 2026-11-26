@@ -1,0 +1,1 @@
+{"estado":"BLOQUEADO","faltan":["CRM_API_URL","CRM_API_TOKEN","SAB_HOST","SAB_USER","SAB_PASSWORD","ERP_API_URL","ERP_API_TOKEN","SUNAT_API_URL","SUNAT_API_TOKEN","SUNAT_RUC"],"accion":"inyectar credenciales, recrear orion-web y ejecutar los 5 criterios de docs/S9_Integration_Spec.md"}
