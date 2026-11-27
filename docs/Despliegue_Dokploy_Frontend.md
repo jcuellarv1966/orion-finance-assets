@@ -11,7 +11,7 @@
 | Servicio | **ORION Web Frontend** (`orion-web-dokploy-130poi`) |
 | applicationId | `7P-KMf_yHoBEi5bVNBHmo` |
 | Proveedor | Docker (imagen local) |
-| Imagen | `localhost:5000/orion-web:v20` |
+| Imagen | `localhost:5000/orion-web:v21` |
 | Contenedor Dokploy | `orion-web-dokploy-130poi.1.*` (Up) |
 | Dominio | `https://orion-frontend-0db515-62-72-8-25.sslip.io` |
 | HTTPS | **Sí** · Let's Encrypt (válido hasta 24/02/2027); HTTP redirige a HTTPS |
@@ -67,6 +67,19 @@ fuera de ventana.
 En `mfa-challenge.tsx` se añadió el **detalle del error** (mensaje real) y se
 limpia el campo para obligar a ingresar un código nuevo. Si vuelve a ocurrir,
 el mensaje mostrará la causa exacta y permitirá reportarla.
+
+Con ese detalle se identificó la causa real: «Faltan
+NEXT_PUBLIC_SUPABASE_URL o NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY». Al haber
+excluido `.env.local` del contexto de build con `.dockerignore`, Next.js dejó
+de inlinear esas variables públicas en el bundle del navegador, de modo que
+`readPublicEnv()` fallaba al crear el cliente Supabase en el paso MFA.
+
+Corrección: se restauró `.env.local` en el build (solo las variables
+`NEXT_PUBLIC_*` se inlinan al cliente; la base de redirecciones ya usa
+`APP_BASE_URL`, que no se inlina). Se publicó **`orion-web:v21`** y se
+redeployaron ambas instancias. Verificado: al pulsar «Ingresar con Google» en
+ambos dominios, el navegador es redirigido a `accounts.google.com` sin
+mensajes de error.
 
 ### Incidente resuelto: PKCE en el login
 
