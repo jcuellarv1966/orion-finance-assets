@@ -11,7 +11,7 @@
 | Servicio | **ORION Web Frontend** (`orion-web-dokploy-130poi`) |
 | applicationId | `7P-KMf_yHoBEi5bVNBHmo` |
 | Proveedor | Docker (imagen local) |
-| Imagen | `localhost:5000/orion-web:v21` |
+| Imagen | `localhost:5000/orion-web:v23` |
 | Contenedor Dokploy | `orion-web-dokploy-130poi.1.*` (Up) |
 | Dominio | `https://orion-frontend-0db515-62-72-8-25.sslip.io` |
 | HTTPS | **Sí** · Let's Encrypt (válido hasta 24/02/2027); HTTP redirige a HTTPS |
@@ -80,6 +80,16 @@ Corrección: se restauró `.env.local` en el build (solo las variables
 redeployaron ambas instancias. Verificado: al pulsar «Ingresar con Google» en
 ambos dominios, el navegador es redirigido a `accounts.google.com` sin
 mensajes de error.
+
+### Nota: biblioteca educativa y CSP
+
+La página `/educacion` era prerenderizada, por lo que sus scripts no recibían
+el nonce por petición y la CSP los bloqueaba (quedaba el skeleton de carga).
+Se marcó `export const dynamic = "force-dynamic"` en esa página para que el
+nonce se aplique en servidor. Además, la biblioteca pasó de 6 a **18 tarjetas**
+y cada tarjeta abre un `Modal` accesible con detalle, puntos clave y fuente.
+Verificado en producción: 18 tarjetas, modal funcional, axe 0 y 0 errores de
+consola.
 
 ### Incidente resuelto: PKCE en el login
 

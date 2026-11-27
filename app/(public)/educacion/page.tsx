@@ -4,6 +4,10 @@ import { Biblioteca } from "./biblioteca";
 
 export const metadata: Metadata = { title: "Educación" };
 
+/** La CSP con nonce por petición requiere render en servidor; una página
+ *  prerenderizada no puede recibir el nonce y sus scripts serían bloqueados. */
+export const dynamic = "force-dynamic";
+
 /** S3-04 · Biblioteca educativa pública (FR-W02). S16 · cabecera con imagen libre. */
 export default function EducacionPage() {
   return (
