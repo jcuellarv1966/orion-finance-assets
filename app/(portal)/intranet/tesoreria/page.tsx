@@ -102,14 +102,14 @@ export default async function TesoreriaPage() {
           ["Vencimientos críticos", String(filas.length)],
           ["Total principal", formatearMoneda(filas.reduce((s, f) => s + Number(f.principal), 0))],
         ].map(([titulo, detalle]) => (
-          <article key={titulo} className="rounded-xl border border-line bg-white p-5">
+          <article key={titulo} className="tarjeta-suave rounded-xl border border-line bg-white p-5">
             <h2 className="text-xs font-bold tracking-wide text-orion uppercase">{titulo}</h2>
             <p className="mt-2 text-2xl font-semibold text-orion-dark">{detalle}</p>
           </article>
         ))}
       </div>
 
-      <div className="overflow-hidden rounded-xl border border-line bg-white">
+      <div className="tarjeta-suave overflow-hidden rounded-xl border border-line bg-white">
         <table className="w-full text-left text-sm">
             <caption className="sr-only">Vencimientos de pagarés</caption>
           <thead className="bg-surface text-[11px] uppercase tracking-wide text-ink-muted">

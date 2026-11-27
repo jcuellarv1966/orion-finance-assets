@@ -36,7 +36,7 @@ export default function AprobadorCierres({ cierres }: { cierres: CierrePendiente
   }
 
   return (
-    <div className="rounded-xl border border-line bg-white p-5">
+    <div className="tarjeta-suave rounded-xl border border-line bg-white p-5">
       <h2 className="text-sm font-bold text-orion-dark">Cierres pendientes de aprobación (UC-06)</h2>
       <p className="mt-1 text-xs text-ink-muted">
         Solo los cierres aprobados aparecen en la extranet del cliente. La aprobación exige

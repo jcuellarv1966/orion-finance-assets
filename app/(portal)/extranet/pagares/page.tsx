@@ -59,7 +59,7 @@ export default async function PagaresPage() {
         </p>
       )}
 
-      <div className="overflow-hidden rounded-xl border border-line bg-white">
+      <div className="tarjeta-suave overflow-hidden rounded-xl border border-line bg-white">
         <DataTable
           caption="Pagarés del cliente"
           vacio="No tienes pagarés registrados o no tienes acceso según RLS."

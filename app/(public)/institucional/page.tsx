@@ -59,7 +59,7 @@ export default async function InstitucionalPage() {
         </Card>
       </div>
 
-      <p className="rounded-xl border border-line bg-white px-5 py-4 text-sm leading-6 text-ink-muted">
+      <p className="tarjeta-suave rounded-xl border border-line bg-white px-5 py-4 text-sm leading-6 text-ink-muted">
         La información de esta sección es institucional y no constituye una oferta
         de inversión ni una recomendación personalizada.
       </p>

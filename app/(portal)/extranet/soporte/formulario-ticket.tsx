@@ -51,7 +51,7 @@ export default function FormularioTicket() {
   }
 
   return (
-    <form onSubmit={enviarTicket} className="rounded-xl border border-line bg-white p-5 space-y-4">
+    <form onSubmit={enviarTicket} className="tarjeta-suave rounded-xl border border-line bg-white p-5 space-y-4">
       <div className="space-y-2">
         <label htmlFor="subject" className="text-xs font-semibold text-ink-muted">
           Asunto

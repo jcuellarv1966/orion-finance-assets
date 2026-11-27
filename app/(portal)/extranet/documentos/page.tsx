@@ -47,7 +47,7 @@ export default async function DocumentosClientePage() {
         </p>
       )}
 
-      <div className="overflow-hidden rounded-xl border border-line bg-white">
+      <div className="tarjeta-suave overflow-hidden rounded-xl border border-line bg-white">
         <DataTable
           caption="Documentos disponibles para el cliente"
           vacio="Sin documentos disponibles para tu cliente."

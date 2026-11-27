@@ -11,7 +11,7 @@
 | Servicio | **ORION Web Frontend** (`orion-web-dokploy-130poi`) |
 | applicationId | `7P-KMf_yHoBEi5bVNBHmo` |
 | Proveedor | Docker (imagen local) |
-| Imagen | `localhost:5000/orion-web:v23` |
+| Imagen | `localhost:5000/orion-web:v25` |
 | Contenedor Dokploy | `orion-web-dokploy-130poi.1.*` (Up) |
 | Dominio | `https://orion-frontend-0db515-62-72-8-25.sslip.io` |
 | HTTPS | **Sí** · Let's Encrypt (válido hasta 24/02/2027); HTTP redirige a HTTPS |
@@ -90,6 +90,18 @@ nonce se aplique en servidor. Además, la biblioteca pasó de 6 a **18 tarjetas*
 y cada tarjeta abre un `Modal` accesible con detalle, puntos clave y fuente.
 Verificado en producción: 18 tarjetas, modal funcional, axe 0 y 0 errores de
 consola.
+
+### Hover suave en tarjetas
+
+Se añadió la clase `.tarjeta-suave` en `app/globals.css` (fuera de `@layer`
+para no ser sobrescrita por utilidades Tailwind) y se aplicó al componente
+`Card` y a los contenedores de tarjetas de las páginas. Efecto: elevación de
+3 px, sombra elevada y transición de 280 ms con `cubic-bezier`, desactivada
+automáticamente por `prefers-reduced-motion`.
+
+Verificado en producción: `/` 4 tarjetas, `/educacion` 18 y `/login` 1; en
+todas, `transitionDuration = 0.28s` y `transform = translateY(-3px)` al hacer
+hover.
 
 ### Incidente resuelto: PKCE en el login
 

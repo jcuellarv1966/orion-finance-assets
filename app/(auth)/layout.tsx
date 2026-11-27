@@ -21,7 +21,7 @@ export default function AuthLayout({
             Gestión de Inversiones y Patrimonio
           </p>
         </div>
-        <div className="rounded-2xl border border-line bg-white p-8 shadow-sm">
+        <div className="tarjeta-suave rounded-2xl border border-line bg-white p-8 shadow-sm">
           {children}
         </div>
         <p className="mt-6 text-center text-[11px] leading-5 text-ink-muted">

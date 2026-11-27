@@ -111,7 +111,7 @@ export default async function IntranetPage() {
           <Link
             key={acceso.href}
             href={acceso.href}
-            className="overflow-hidden rounded-[var(--radius-card)] border border-line bg-white shadow-[var(--shadow-card)] transition-shadow hover:shadow-[var(--shadow-raised)] focus-visible:outline-2 focus-visible:outline-orion"
+            className="tarjeta-suave overflow-hidden rounded-[var(--radius-card)] border border-line bg-white shadow-[var(--shadow-card)] transition-shadow hover:shadow-[var(--shadow-raised)] focus-visible:outline-2 focus-visible:outline-orion"
           >
             <div className="relative h-28 overflow-hidden">
               <Image
@@ -130,7 +130,7 @@ export default async function IntranetPage() {
         ))}
       </div>
 
-      <div className="overflow-hidden rounded-xl border border-line bg-white">
+      <div className="tarjeta-suave overflow-hidden rounded-xl border border-line bg-white">
         <div className="flex items-center justify-between border-b border-line px-5 py-4">
           <h2 className="text-sm font-bold text-orion-dark">Expedientes pendientes</h2>
           <span className="text-[11px] tracking-wide text-ink-muted uppercase">

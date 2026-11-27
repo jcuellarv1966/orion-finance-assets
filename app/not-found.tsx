@@ -8,7 +8,7 @@ export default function NotFound() {
       id="contenido-principal"
       className="mx-auto flex min-h-[60vh] w-full max-w-2xl items-center px-6 py-12"
     >
-      <div className="w-full rounded-[var(--radius-card)] border border-line bg-white p-8 text-center shadow-[var(--shadow-card)]">
+      <div className="w-full tarjeta-suave rounded-[var(--radius-card)] border border-line bg-white p-8 text-center shadow-[var(--shadow-card)]">
         <span
           aria-hidden="true"
           className="mx-auto mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-orion-soft text-orion"

@@ -68,7 +68,7 @@ export default async function CumplimientoPage() {
           ["Con GAFI y OFAC", String(conListas)],
           ["DJ ≥ S/ 500,000", String(listosParaPagare)],
         ].map(([titulo, detalle]) => (
-          <article key={titulo} className="rounded-xl border border-line bg-white p-5">
+          <article key={titulo} className="tarjeta-suave rounded-xl border border-line bg-white p-5">
             <h2 className="text-xs font-bold tracking-wide text-orion uppercase">{titulo}</h2>
             <p className="mt-2 text-2xl font-semibold text-orion-dark">{detalle}</p>
           </article>

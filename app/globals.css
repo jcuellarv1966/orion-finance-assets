@@ -57,6 +57,23 @@ form textarea {
   min-height: 24px;
 }
 
+/* S23 · Elevación suave compartida por todas las tarjetas de la app.
+ * Se declara fuera de @layer para que no sea sobrescrita por utilidades
+ * Tailwind como transition-shadow (150 ms). */
+.tarjeta-suave {
+  transition:
+    transform 280ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 280ms ease,
+    border-color 280ms ease;
+  will-change: transform;
+}
+
+.tarjeta-suave:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-raised);
+  border-color: var(--color-line);
+}
+
 /* SC 1.4.12 · El usuario puede desactivar animaciones y transiciones. */
 @media (prefers-reduced-motion: reduce) {
   html {

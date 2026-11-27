@@ -78,7 +78,7 @@ export default async function ExtranetPage() {
           <Link
             key={acceso.href}
             href={acceso.href}
-            className="overflow-hidden rounded-[var(--radius-card)] border border-line bg-white shadow-[var(--shadow-card)] transition-shadow hover:shadow-[var(--shadow-raised)] focus-visible:outline-2 focus-visible:outline-orion"
+            className="tarjeta-suave overflow-hidden rounded-[var(--radius-card)] border border-line bg-white shadow-[var(--shadow-card)] transition-shadow hover:shadow-[var(--shadow-raised)] focus-visible:outline-2 focus-visible:outline-orion"
           >
             <div className="relative h-28 overflow-hidden">
               <Image

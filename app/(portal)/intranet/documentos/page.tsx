@@ -37,7 +37,7 @@ export default async function DocumentosPage() {
 
       <GestorDocumentos documentos={documentos} sinAcceso={Boolean(error)} />
 
-      <div className="overflow-hidden rounded-xl border border-line bg-white">
+      <div className="tarjeta-suave overflow-hidden rounded-xl border border-line bg-white">
         <h2 className="border-b border-line px-5 py-4 text-sm font-bold text-orion-dark">
           Matriz RACI
         </h2>
@@ -68,7 +68,7 @@ export default async function DocumentosPage() {
         </div>
       </div>
 
-      <div className="overflow-hidden rounded-xl border border-line bg-white">
+      <div className="tarjeta-suave overflow-hidden rounded-xl border border-line bg-white">
         <h2 className="border-b border-line px-5 py-4 text-sm font-bold text-orion-dark">
           Inventario operativo
         </h2>

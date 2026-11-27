@@ -81,7 +81,7 @@ export default async function FirmaMandatoPage() {
         </p>
       )}
 
-      <div className="overflow-hidden rounded-xl border border-line bg-white">
+      <div className="tarjeta-suave overflow-hidden rounded-xl border border-line bg-white">
         <table className="w-full text-left text-sm">
             <caption className="sr-only">Mandatos de firma digital</caption>
           <thead className="bg-surface text-[11px] uppercase tracking-wide text-ink-muted">
@@ -107,7 +107,7 @@ export default async function FirmaMandatoPage() {
         </table>
       </div>
 
-      <div className="rounded-xl border border-line bg-white p-5">
+      <div className="tarjeta-suave rounded-xl border border-line bg-white p-5">
         <h2 className="text-sm font-bold text-orion-dark">Información sobre firma digital</h2>
         <p className="mt-2 text-sm text-ink-muted">
           La firma digital de mandato se realiza mediante certificado digital instalado en

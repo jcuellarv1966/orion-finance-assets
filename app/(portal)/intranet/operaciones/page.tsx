@@ -156,7 +156,7 @@ export default async function OperacionesPage() {
             label: "Conciliación",
             content: (
               <>
-      <div className="overflow-hidden rounded-xl border border-line bg-white">
+      <div className="tarjeta-suave overflow-hidden rounded-xl border border-line bg-white">
         <h2 className="border-b border-line px-5 py-4 text-sm font-bold text-orion-dark">
           Conciliación diaria (PMS vs SAB)
         </h2>
@@ -210,7 +210,7 @@ export default async function OperacionesPage() {
             content: (
               <>
       <div className="grid gap-4 lg:grid-cols-2">
-        <div className="overflow-hidden rounded-xl border border-line bg-white">
+        <div className="tarjeta-suave overflow-hidden rounded-xl border border-line bg-white">
           <h2 className="border-b border-line px-5 py-4 text-sm font-bold text-orion-dark">
             TWR compuesto ∏(1+r) − 1
           </h2>
@@ -245,7 +245,7 @@ export default async function OperacionesPage() {
           </table>
         </div>
 
-        <div className="overflow-hidden rounded-xl border border-line bg-white">
+        <div className="tarjeta-suave overflow-hidden rounded-xl border border-line bg-white">
           <h2 className="border-b border-line px-5 py-4 text-sm font-bold text-orion-dark">
             Conciliaciones programadas
           </h2>
@@ -318,7 +318,7 @@ export default async function OperacionesPage() {
             vacio: "Sin posiciones visibles.",
           },
         ].map((bloque) => (
-          <div key={bloque.titulo} className="overflow-hidden rounded-xl border border-line bg-white">
+          <div key={bloque.titulo} className="tarjeta-suave overflow-hidden rounded-xl border border-line bg-white">
             <h2 className="border-b border-line px-5 py-4 text-sm font-bold text-orion-dark">
               {bloque.titulo}
             </h2>

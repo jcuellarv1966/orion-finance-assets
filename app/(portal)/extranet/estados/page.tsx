@@ -39,7 +39,7 @@ export default async function EstadosPage() {
         </p>
       )}
 
-      <div className="overflow-hidden rounded-xl border border-line bg-white">
+      <div className="tarjeta-suave overflow-hidden rounded-xl border border-line bg-white">
         <DataTable
           caption="Estados de cuenta aprobados"
           vacio="Aún no hay cierres aprobados disponibles."

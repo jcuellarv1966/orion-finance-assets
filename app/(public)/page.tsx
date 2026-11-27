@@ -118,7 +118,7 @@ export default async function InicioPage() {
         ))}
       </div>
 
-      <p className="rounded-xl border border-line bg-white px-5 py-4 text-sm leading-6 text-ink-muted">
+      <p className="tarjeta-suave rounded-xl border border-line bg-white px-5 py-4 text-sm leading-6 text-ink-muted">
         Este sitio tiene fines informativos. No realiza captación pública ni pagos en línea.
         El acceso a carteras y documentos se ofrece únicamente en la zona autenticada.
       </p>

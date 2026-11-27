@@ -136,7 +136,7 @@ export default function GestorDocumentos({
 
   return (
     <section className="space-y-4">
-      <div className="rounded-xl border border-line bg-white p-5">
+      <div className="tarjeta-suave rounded-xl border border-line bg-white p-5">
         <h2 className="text-sm font-bold text-orion-dark">Registrar documento</h2>
         <p className="mt-1 text-xs text-ink-muted">
           Sube un archivo al bucket privado o registra solo sus metadatos. Si omites la
@@ -225,7 +225,7 @@ export default function GestorDocumentos({
         )}
       </div>
 
-      <div className="overflow-hidden rounded-xl border border-line bg-white">
+      <div className="tarjeta-suave overflow-hidden rounded-xl border border-line bg-white">
         <h2 className="border-b border-line px-5 py-4 text-sm font-bold text-orion-dark">
           Versiones registradas
         </h2>

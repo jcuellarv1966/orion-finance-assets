@@ -71,7 +71,7 @@ export default async function CarteraPage() {
       )}
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <div className="overflow-hidden rounded-xl border border-line bg-white">
+        <div className="tarjeta-suave overflow-hidden rounded-xl border border-line bg-white">
           <h2 className="border-b border-line px-5 py-4 text-sm font-bold text-orion-dark">
             Distribución por instrumento
           </h2>
@@ -99,7 +99,7 @@ export default async function CarteraPage() {
           </div>
         </div>
 
-        <div className="overflow-hidden rounded-xl border border-line bg-white">
+        <div className="tarjeta-suave overflow-hidden rounded-xl border border-line bg-white">
           <h2 className="border-b border-line px-5 py-4 text-sm font-bold text-orion-dark">
             Detalle de posiciones
           </h2>
